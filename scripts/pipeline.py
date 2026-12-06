@@ -23,7 +23,6 @@ from pathlib import Path
 from common import FINAL, ROOT, SCRIPTS, emit, fail, log, read_json, write_json
 
 PY = sys.executable
-POWERSHELL = r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
 STEPS = ["script", "voice", "render", "mix", "upload", "tiktok", "done"]
 
 
@@ -61,7 +60,7 @@ def run_tool(run: Path, step: str, cmd: list[str], timeout: int) -> dict:
 
 def load(run: Path) -> tuple[dict, dict]:
     if not (run / "topic.json").exists():
-        fail(f"{run}\\topic.json introuvable (dossier de travail invalide)")
+        fail(f"{run}/topic.json introuvable (dossier de travail invalide)")
     state = read_json(run / "state.json") if (run / "state.json").exists() else {}
     return read_json(run / "topic.json"), state
 
@@ -78,9 +77,8 @@ def do_step(step: str, run: Path) -> dict:
     final = FINAL / f"{topic['run_id']}.mp4"
 
     if step == "script":
-        res = run_tool(run, step, [POWERSHELL, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
-                                   s("generate_script.ps1"), "-Sujet", topic["sujet"], "-Type", topic["type"],
-                                   "-OutDir", str(run)], 700)
+        res = run_tool(run, step, [PY, s("generate_script.py"), "--sujet", topic["sujet"], "--type", topic["type"],
+                                   "--out", str(run)], 700)
     elif step == "voice":
         res = run_tool(run, step, [PY, s("tts.py"), "--script", str(run / "script.json"), "--out", str(run)], 900)
     elif step == "render":

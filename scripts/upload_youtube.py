@@ -15,6 +15,8 @@ passer youtube.privacy à "public".
 from __future__ import annotations
 
 import argparse
+import json
+import os
 import random
 import time
 from pathlib import Path
@@ -55,8 +57,20 @@ def get_credentials():
     from google.auth.exceptions import RefreshError
     from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
+    env_token = os.environ.get("YOUTUBE_TOKEN_JSON", "").strip()  # GitHub Actions : contenu de youtube_token.json
+    if env_token:
+        try:
+            creds = Credentials.from_authorized_user_info(json.loads(env_token), SCOPES)
+        except Exception as e:
+            fail(f"secret YOUTUBE_TOKEN_JSON invalide ({e}) : recopie tout le contenu de secrets/youtube_token.json")
+        try:
+            creds.refresh(Request())
+        except RefreshError as e:
+            fail(f"le jeton YouTube a expiré ou a été révoqué ({e}) : relance --auth sur le PC puis mets à jour "
+                 "le secret YOUTUBE_TOKEN_JSON (et vérifie que l'appli Google est 'En production')")
+        return creds
     if not TOKEN.exists():
-        fail(f"pas de jeton ({TOKEN}) : lance d'abord  python scripts\\upload_youtube.py --auth")
+        fail(f"pas de jeton ({TOKEN}) : lance d'abord  python scripts/upload_youtube.py --auth")
     creds = Credentials.from_authorized_user_file(str(TOKEN), SCOPES)
     if not creds.valid:
         if not creds.refresh_token:

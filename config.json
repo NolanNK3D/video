@@ -13,8 +13,7 @@
     }
   },
   "script": {
-    "model": "sonnet",
-    "claude": "C:\\Users\\nolan\\.local\\bin\\claude.exe"
+    "model": "sonnet"
   },
   "youtube": {
     "privacy": "private",
