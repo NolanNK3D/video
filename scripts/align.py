@@ -23,7 +23,11 @@ import site
 import time
 from pathlib import Path
 
-from common import emit, log, norm, read_json, write_json
+import subprocess
+
+import numpy as np
+
+from common import emit, ffmpeg_bin, log, norm, read_json, write_json
 
 MODEL = os.environ.get("VF_WHISPER_MODEL", "large-v3-turbo")
 
@@ -134,7 +138,11 @@ def run(run_dir) -> dict:
     model, device = load_model()
     t0 = time.time()
     prompt = " ".join(s["text"] for s in segs)[:800]  # aide Whisper à reconnaître le vocabulaire
-    result, _info = model.transcribe(str(wav), language="fr", word_timestamps=True, beam_size=1,
+    # Décodage par ffmpeg (16 kHz mono) plutôt que par PyAV : évite les incompatibilités de versions.
+    pcm = subprocess.run([ffmpeg_bin(), "-v", "error", "-i", str(wav), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    audio = np.frombuffer(pcm, dtype=np.float32)
+    result, _info = model.transcribe(audio, language="fr", word_timestamps=True, beam_size=1,
                                      condition_on_previous_text=False, initial_prompt=prompt,
                                      hallucination_silence_threshold=0.5)
     heard = [{"word": w.word.strip(), "start": w.start, "end": w.end, "k": key(w.word)}
