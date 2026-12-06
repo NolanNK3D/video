@@ -1,0 +1,48 @@
+import React from 'react';
+import {CalculateMetadataFunction, Composition, staticFile} from 'remotion';
+import {getAudioDurationInSeconds} from '@remotion/media-utils';
+import {Explication} from './Explication';
+import {Histoire} from './Histoire';
+import {FPS, H, W} from './common/layout';
+import type {VideoProps} from './types';
+import sample from './sample-props.json';
+
+/** Durée de la vidéo = durée réelle du fichier audio (props.duration en secours). */
+const calculateMetadata: CalculateMetadataFunction<VideoProps> = async ({props}) => {
+  let seconds = props.duration;
+  if (props.audio) {
+    try {
+      seconds = await getAudioDurationInSeconds(staticFile(props.audio));
+    } catch (e) {
+      console.warn(`Durée audio illisible (${props.audio}), utilisation de props.duration`, e);
+    }
+  }
+  return {durationInFrames: Math.max(FPS, Math.ceil(seconds * FPS))};
+};
+
+const defaults = sample as unknown as VideoProps;
+
+export const RemotionRoot: React.FC = () => (
+  <>
+    <Composition
+      id="Explication"
+      component={Explication}
+      width={W}
+      height={H}
+      fps={FPS}
+      durationInFrames={FPS * 30}
+      defaultProps={{...defaults, script: {...defaults.script, type: 'explication' as const}}}
+      calculateMetadata={calculateMetadata}
+    />
+    <Composition
+      id="Histoire"
+      component={Histoire}
+      width={W}
+      height={H}
+      fps={FPS}
+      durationInFrames={FPS * 30}
+      defaultProps={{...defaults, script: {...defaults.script, type: 'histoire' as const}}}
+      calculateMetadata={calculateMetadata}
+    />
+  </>
+);

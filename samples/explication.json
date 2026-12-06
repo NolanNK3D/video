@@ -1,0 +1,35 @@
+{
+  "title": "Pourquoi le ciel est bleu ? (et pas violet)",
+  "hook": "Le ciel devrait être violet. Alors pourquoi il est bleu ?",
+  "type": "explication",
+  "scenes": [
+    {
+      "on_screen_text": "La lumière blanche = toutes les couleurs",
+      "voiceover_text": "La lumière du Soleil paraît blanche, mais elle contient toutes les couleurs de l'arc-en-ciel.",
+      "visual_hint": "🌈 prisme qui sépare la lumière"
+    },
+    {
+      "on_screen_text": "L'air diffuse le bleu",
+      "voiceover_text": "Quand elle traverse l'atmosphère, les molécules d'air dispersent surtout les couleurs à courte longueur d'onde : le bleu et le violet.",
+      "visual_hint": "💨 rayons qui rebondissent sur des molécules"
+    },
+    {
+      "on_screen_text": "Le violet ? Absorbé + nos yeux",
+      "voiceover_text": "Le violet est encore plus dispersé, mais le Soleil en émet moins, une partie est absorbée en altitude, et nos yeux y sont peu sensibles.",
+      "visual_hint": "👁️ œil et courbe de sensibilité"
+    },
+    {
+      "on_screen_text": "Résultat : un ciel bleu",
+      "voiceover_text": "Résultat : notre cerveau voit un ciel bleu. Et au coucher du soleil, la lumière traverse plus d'air, donc il ne reste que l'orange et le rouge.",
+      "visual_hint": "🌅 coucher de soleil orange"
+    }
+  ],
+  "description": "Pourquoi le ciel est bleu et pas violet ? La réponse en 40 secondes.",
+  "hashtags": [
+    "#science",
+    "#ciel",
+    "#physique",
+    "#lesaviezvous",
+    "#shorts"
+  ]
+}

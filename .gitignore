@@ -1,0 +1,50 @@
+# --- Secrets, jetons, identifiants ---
+secrets/
+youtube_token.json
+*token*.json
+client_secret*.json
+credentials*.json
+service_account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+
+# --- Sorties générées ---
+output/
+remotion/public/run/
+remotion/out/
+
+# --- Dépendances / environnements ---
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# --- Modèles téléchargés (Whisper, Piper, Kokoro) ---
+assets/voices/
+models/
+*.onnx
+*.onnx.json
+*.pt
+*.bin
+*.safetensors
+*.gguf
+ggml-*.bin
+kokoro*
+voices*.bin
+voices*.json
+
+# --- Fichiers volumineux (> 50 Mo) ---
+# Git ne sait pas filtrer par taille : on exclut les types lourds,
+# et tout autre fichier > 50 Mo doit être ajouté ici nommément.
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.zip
+*.7z

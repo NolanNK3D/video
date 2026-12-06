@@ -1,0 +1,23 @@
+{
+  "tts": {
+    "order": [
+      "edge",
+      "piper",
+      "kokoro"
+    ],
+    "speed": 1.1,
+    "voices": {
+      "edge": "fr-FR-RemyMultilingualNeural",
+      "piper": "fr_FR-tom-medium",
+      "kokoro": "ff_siwis"
+    }
+  },
+  "script": {
+    "model": "sonnet",
+    "claude": "C:\\Users\\nolan\\.local\\bin\\claude.exe"
+  },
+  "youtube": {
+    "privacy": "private",
+    "synthetic_media": false
+  }
+}

@@ -1,0 +1,412 @@
+{
+  "id": "vfDailyShorts001",
+  "name": "Video Factory - Shorts quotidiens",
+  "active": false,
+  "nodes": [
+    {
+      "id": "587d9e04-cf44-5330-a83d-37390344575a",
+      "name": "Déclenchement manuel",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "7bc208bf-fe2b-5948-bffa-79c4682b1506",
+      "name": "Chaque jour",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        220
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 10
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "70bd0ab8-5cc5-5aaf-962a-ec535d77cec9",
+      "name": "Choisir le sujet",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        240,
+        100
+      ],
+      "parameters": {
+        "command": "=\"C:\\Users\\nolan\\video-factory\\.venv\\Scripts\\python.exe\" \"C:\\Users\\nolan\\video-factory\\scripts\\pipeline.py\" pick"
+      }
+    },
+    {
+      "id": "d0e26ecc-d397-5085-bea1-e8261e25f3eb",
+      "name": "Sujet trouvé ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cbc78727-6e98-5531-923d-ceb35010812b",
+              "leftValue": "={{ JSON.parse($json.stdout).found }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "050cd01d-5ce1-5a9b-bedd-2d260f23485b",
+      "name": "Aucun sujet à faire",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        720,
+        320
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "2c987b93-0479-54e7-8867-3954ed0540e7",
+      "name": "Marquer en erreur",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1500,
+        420
+      ],
+      "parameters": {
+        "command": "=\"C:\\Users\\nolan\\video-factory\\.venv\\Scripts\\python.exe\" \"C:\\Users\\nolan\\video-factory\\scripts\\pipeline.py\" fail --run \"{{ JSON.parse($('Choisir le sujet').item.json.stdout).run_dir }}\" --step \"{{ $prevNode.name }}\""
+      }
+    },
+    {
+      "id": "2e3564e4-7806-5d76-aec7-753a5fed35f5",
+      "name": "Échec",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1740,
+        420
+      ],
+      "parameters": {
+        "errorMessage": "=Échec du pipeline, détails : {{ JSON.parse($('Choisir le sujet').item.json.stdout).run_dir }}\\pipeline.log"
+      }
+    },
+    {
+      "id": "6871f741-03fb-503b-bc7c-a4ef8c4f281d",
+      "name": "Script Claude",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        720,
+        100
+      ],
+      "parameters": {
+        "command": "=\"C:\\Users\\nolan\\video-factory\\.venv\\Scripts\\python.exe\" \"C:\\Users\\nolan\\video-factory\\scripts\\pipeline.py\" script --run \"{{ JSON.parse($('Choisir le sujet').item.json.stdout).run_dir }}\""
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "c6dfa701-3b18-5963-96b1-1235331583e5",
+      "name": "Voix + sous-titres",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        960,
+        100
+      ],
+      "parameters": {
+        "command": "=\"C:\\Users\\nolan\\video-factory\\.venv\\Scripts\\python.exe\" \"C:\\Users\\nolan\\video-factory\\scripts\\pipeline.py\" voice --run \"{{ JSON.parse($('Choisir le sujet').item.json.stdout).run_dir }}\""
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "5e6d94ab-1dcd-5167-8844-5454640dc451",
+      "name": "Rendu Remotion",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        100
+      ],
+      "parameters": {
+        "command": "=\"C:\\Users\\nolan\\video-factory\\.venv\\Scripts\\python.exe\" \"C:\\Users\\nolan\\video-factory\\scripts\\pipeline.py\" render --run \"{{ JSON.parse($('Choisir le sujet').item.json.stdout).run_dir }}\""
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "25f04cb0-300d-5801-9a1e-e0f278d67c84",
+      "name": "Mixage musique",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1440,
+        100
+      ],
+      "parameters": {
+        "command": "=\"C:\\Users\\nolan\\video-factory\\.venv\\Scripts\\python.exe\" \"C:\\Users\\nolan\\video-factory\\scripts\\pipeline.py\" mix --run \"{{ JSON.parse($('Choisir le sujet').item.json.stdout).run_dir }}\""
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "d42e4a2f-6322-5a9f-8a3e-ec7cbbd55f60",
+      "name": "Upload YouTube",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1680,
+        100
+      ],
+      "parameters": {
+        "command": "=\"C:\\Users\\nolan\\video-factory\\.venv\\Scripts\\python.exe\" \"C:\\Users\\nolan\\video-factory\\scripts\\pipeline.py\" upload --run \"{{ JSON.parse($('Choisir le sujet').item.json.stdout).run_dir }}\""
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "ccc53e8a-c359-5367-9d41-cfd38199a9ad",
+      "name": "Copie TikTok",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1920,
+        100
+      ],
+      "parameters": {
+        "command": "=\"C:\\Users\\nolan\\video-factory\\.venv\\Scripts\\python.exe\" \"C:\\Users\\nolan\\video-factory\\scripts\\pipeline.py\" tiktok --run \"{{ JSON.parse($('Choisir le sujet').item.json.stdout).run_dir }}\""
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "b32b15f7-b2ea-5bdc-a66b-986fca0455b9",
+      "name": "Sujet fait",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        2160,
+        100
+      ],
+      "parameters": {
+        "command": "=\"C:\\Users\\nolan\\video-factory\\.venv\\Scripts\\python.exe\" \"C:\\Users\\nolan\\video-factory\\scripts\\pipeline.py\" done --run \"{{ JSON.parse($('Choisir le sujet').item.json.stdout).run_dir }}\""
+      },
+      "onError": "continueErrorOutput"
+    }
+  ],
+  "connections": {
+    "Déclenchement manuel": {
+      "main": [
+        [
+          {
+            "node": "Choisir le sujet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chaque jour": {
+      "main": [
+        [
+          {
+            "node": "Choisir le sujet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choisir le sujet": {
+      "main": [
+        [
+          {
+            "node": "Sujet trouvé ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sujet trouvé ?": {
+      "main": [
+        [
+          {
+            "node": "Script Claude",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Aucun sujet à faire",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marquer en erreur": {
+      "main": [
+        [
+          {
+            "node": "Échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Script Claude": {
+      "main": [
+        [
+          {
+            "node": "Voix + sous-titres",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Marquer en erreur",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Voix + sous-titres": {
+      "main": [
+        [
+          {
+            "node": "Rendu Remotion",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Marquer en erreur",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rendu Remotion": {
+      "main": [
+        [
+          {
+            "node": "Mixage musique",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Marquer en erreur",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mixage musique": {
+      "main": [
+        [
+          {
+            "node": "Upload YouTube",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Marquer en erreur",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload YouTube": {
+      "main": [
+        [
+          {
+            "node": "Copie TikTok",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Marquer en erreur",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Copie TikTok": {
+      "main": [
+        [
+          {
+            "node": "Sujet fait",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Marquer en erreur",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sujet fait": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Marquer en erreur",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Paris",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "tags": []
+}

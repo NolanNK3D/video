@@ -1,0 +1,35 @@
+{
+  "title": "Le soldat qui a refusé d'arrêter la guerre pendant 29 ans",
+  "hook": "Il a continué la guerre... 29 ans après sa fin.",
+  "type": "histoire",
+  "scenes": [
+    {
+      "on_screen_text": "1944, Philippines",
+      "voiceover_text": "En 1944, le lieutenant japonais Hiroo Onoda est envoyé sur l'île de Lubang, aux Philippines, avec un ordre : ne jamais se rendre.",
+      "visual_hint": "🌴 jungle tropicale, carte des Philippines"
+    },
+    {
+      "on_screen_text": "La guerre est finie… pas pour lui",
+      "voiceover_text": "En 1945, la guerre se termine. Des tracts l'annoncent, mais Onoda est persuadé que c'est un piège de l'ennemi.",
+      "visual_hint": "📜 tracts qui tombent du ciel"
+    },
+    {
+      "on_screen_text": "29 ans dans la jungle",
+      "voiceover_text": "Pendant vingt-neuf ans, il vit caché dans la jungle, persuadé que la guerre continue.",
+      "visual_hint": "⏳ calendrier qui défile"
+    },
+    {
+      "on_screen_text": "1974 : le seul ordre qu'il accepte",
+      "voiceover_text": "En 1974, il faut faire venir son ancien commandant pour lui ordonner en personne de déposer les armes. Il obéit, enfin.",
+      "visual_hint": "🎖️ vieil officier qui tend un ordre écrit"
+    }
+  ],
+  "description": "L'incroyable histoire de Hiroo Onoda, le soldat qui a continué la guerre 29 ans après sa fin.",
+  "hashtags": [
+    "#histoire",
+    "#onoda",
+    "#japon",
+    "#incroyable",
+    "#shorts"
+  ]
+}

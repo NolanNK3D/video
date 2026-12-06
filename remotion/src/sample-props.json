@@ -1,0 +1,686 @@
+{
+ "script": {
+  "title": "Pourquoi le ciel est bleu ? (et pas violet)",
+  "hook": "Le ciel devrait être violet. Alors pourquoi il est bleu ?",
+  "type": "explication",
+  "scenes": [
+   {
+    "on_screen_text": "La lumière blanche = toutes les couleurs",
+    "voiceover_text": "La lumière du Soleil paraît blanche, mais elle contient toutes les couleurs de l'arc-en-ciel.",
+    "visual_hint": "prisme qui sépare la lumière"
+   },
+   {
+    "on_screen_text": "L'air diffuse le bleu",
+    "voiceover_text": "Quand elle traverse l'atmosphère, les molécules d'air dispersent surtout les couleurs à courte longueur d'onde : le bleu et le violet.",
+    "visual_hint": "rayons qui rebondissent sur des molécules"
+   },
+   {
+    "on_screen_text": "Le violet ? Absorbé + nos yeux",
+    "voiceover_text": "Le violet est encore plus dispersé, mais le Soleil en émet moins, une partie est absorbée en altitude, et nos yeux y sont peu sensibles.",
+    "visual_hint": "œil et courbe de sensibilité"
+   },
+   {
+    "on_screen_text": "Résultat : un ciel bleu",
+    "voiceover_text": "Résultat : notre cerveau voit un ciel bleu. Et au coucher du soleil, la lumière traverse plus d'air, donc il ne reste que l'orange et le rouge.",
+    "visual_hint": "coucher de soleil orange"
+   }
+  ],
+  "description": "Pourquoi le ciel est bleu et pas violet ? La réponse en 40 secondes.",
+  "hashtags": [
+   "#science",
+   "#ciel",
+   "#physique",
+   "#lesaviezvous",
+   "#shorts"
+  ]
+ },
+ "audio": null,
+ "duration": 29.649,
+ "segments": [
+  {
+   "kind": "hook",
+   "text": "Le ciel devrait être violet. Alors pourquoi il est bleu ?",
+   "index": 0,
+   "start": 0.05,
+   "end": 2.808,
+   "scene_end": 2.928,
+   "duration": 2.928,
+   "scene_start": 0.0
+  },
+  {
+   "kind": "scene",
+   "scene": 0,
+   "text": "La lumière du Soleil paraît blanche, mais elle contient toutes les couleurs de l'arc-en-ciel.",
+   "index": 1,
+   "start": 2.928,
+   "end": 7.375,
+   "scene_end": 7.495,
+   "duration": 4.567,
+   "scene_start": 2.928
+  },
+  {
+   "kind": "scene",
+   "scene": 1,
+   "text": "Quand elle traverse l'atmosphère, les molécules d'air dispersent surtout les couleurs à courte longueur d'onde : le bleu et le violet.",
+   "index": 2,
+   "start": 7.495,
+   "end": 13.937,
+   "scene_end": 14.057,
+   "duration": 6.562,
+   "scene_start": 7.495
+  },
+  {
+   "kind": "scene",
+   "scene": 2,
+   "text": "Le violet est encore plus dispersé, mais le Soleil en émet moins, une partie est absorbée en altitude, et nos yeux y sont peu sensibles.",
+   "index": 3,
+   "start": 14.057,
+   "end": 21.589,
+   "scene_end": 21.709,
+   "duration": 7.652,
+   "scene_start": 14.057
+  },
+  {
+   "kind": "scene",
+   "scene": 3,
+   "text": "Résultat : notre cerveau voit un ciel bleu. Et au coucher du soleil, la lumière traverse plus d'air, donc il ne reste que l'orange et le rouge.",
+   "index": 4,
+   "start": 21.709,
+   "end": 29.249,
+   "scene_end": 29.649,
+   "duration": 7.94,
+   "scene_start": 21.709
+  }
+ ],
+ "words": [
+  {
+   "word": "Le",
+   "start": 0.0,
+   "end": 0.2,
+   "seg": 0
+  },
+  {
+   "word": "ciel",
+   "start": 0.2,
+   "end": 0.48,
+   "seg": 0
+  },
+  {
+   "word": "devrait",
+   "start": 0.48,
+   "end": 0.78,
+   "seg": 0
+  },
+  {
+   "word": "être",
+   "start": 0.78,
+   "end": 1.04,
+   "seg": 0
+  },
+  {
+   "word": "violet.",
+   "start": 1.04,
+   "end": 1.38,
+   "seg": 0
+  },
+  {
+   "word": "Alors",
+   "start": 1.64,
+   "end": 1.92,
+   "seg": 0
+  },
+  {
+   "word": "pourquoi",
+   "start": 1.92,
+   "end": 2.28,
+   "seg": 0
+  },
+  {
+   "word": "il",
+   "start": 2.28,
+   "end": 2.44,
+   "seg": 0
+  },
+  {
+   "word": "est",
+   "start": 2.44,
+   "end": 2.5,
+   "seg": 0
+  },
+  {
+   "word": "bleu",
+   "start": 2.5,
+   "end": 2.76,
+   "seg": 0
+  },
+  {
+   "word": "?",
+   "start": 2.76,
+   "end": 2.858,
+   "seg": 0
+  },
+  {
+   "word": "La",
+   "start": 2.88,
+   "end": 3.06,
+   "seg": 1
+  },
+  {
+   "word": "lumière",
+   "start": 3.06,
+   "end": 3.4,
+   "seg": 1
+  },
+  {
+   "word": "du",
+   "start": 3.4,
+   "end": 3.6,
+   "seg": 1
+  },
+  {
+   "word": "Soleil",
+   "start": 3.6,
+   "end": 3.98,
+   "seg": 1
+  },
+  {
+   "word": "paraît",
+   "start": 3.98,
+   "end": 4.26,
+   "seg": 1
+  },
+  {
+   "word": "blanche,",
+   "start": 4.26,
+   "end": 4.72,
+   "seg": 1
+  },
+  {
+   "word": "mais",
+   "start": 5.0,
+   "end": 5.18,
+   "seg": 1
+  },
+  {
+   "word": "elle",
+   "start": 5.18,
+   "end": 5.34,
+   "seg": 1
+  },
+  {
+   "word": "contient",
+   "start": 5.34,
+   "end": 5.78,
+   "seg": 1
+  },
+  {
+   "word": "toutes",
+   "start": 5.78,
+   "end": 6.08,
+   "seg": 1
+  },
+  {
+   "word": "les",
+   "start": 6.08,
+   "end": 6.22,
+   "seg": 1
+  },
+  {
+   "word": "couleurs",
+   "start": 6.22,
+   "end": 6.52,
+   "seg": 1
+  },
+  {
+   "word": "de",
+   "start": 6.52,
+   "end": 6.62,
+   "seg": 1
+  },
+  {
+   "word": "l'arc-en-ciel.",
+   "start": 6.62,
+   "end": 7.26,
+   "seg": 1
+  },
+  {
+   "word": "Quand",
+   "start": 7.445,
+   "end": 7.64,
+   "seg": 2
+  },
+  {
+   "word": "elle",
+   "start": 7.64,
+   "end": 7.84,
+   "seg": 2
+  },
+  {
+   "word": "traverse",
+   "start": 7.84,
+   "end": 8.24,
+   "seg": 2
+  },
+  {
+   "word": "l'atmosphère,",
+   "start": 8.24,
+   "end": 9.04,
+   "seg": 2
+  },
+  {
+   "word": "les",
+   "start": 9.24,
+   "end": 9.42,
+   "seg": 2
+  },
+  {
+   "word": "molécules",
+   "start": 9.42,
+   "end": 9.88,
+   "seg": 2
+  },
+  {
+   "word": "d'air",
+   "start": 9.88,
+   "end": 10.12,
+   "seg": 2
+  },
+  {
+   "word": "dispersent",
+   "start": 10.12,
+   "end": 10.64,
+   "seg": 2
+  },
+  {
+   "word": "surtout",
+   "start": 10.64,
+   "end": 10.92,
+   "seg": 2
+  },
+  {
+   "word": "les",
+   "start": 10.92,
+   "end": 11.08,
+   "seg": 2
+  },
+  {
+   "word": "couleurs",
+   "start": 11.08,
+   "end": 11.46,
+   "seg": 2
+  },
+  {
+   "word": "à",
+   "start": 11.46,
+   "end": 11.62,
+   "seg": 2
+  },
+  {
+   "word": "courte",
+   "start": 11.62,
+   "end": 11.86,
+   "seg": 2
+  },
+  {
+   "word": "longueur",
+   "start": 11.86,
+   "end": 12.24,
+   "seg": 2
+  },
+  {
+   "word": "d'onde",
+   "start": 12.24,
+   "end": 12.507,
+   "seg": 2
+  },
+  {
+   "word": ":",
+   "start": 12.507,
+   "end": 12.56,
+   "seg": 2
+  },
+  {
+   "word": "le",
+   "start": 12.72,
+   "end": 12.98,
+   "seg": 2
+  },
+  {
+   "word": "bleu",
+   "start": 12.98,
+   "end": 13.26,
+   "seg": 2
+  },
+  {
+   "word": "et",
+   "start": 13.26,
+   "end": 13.42,
+   "seg": 2
+  },
+  {
+   "word": "le",
+   "start": 13.42,
+   "end": 13.54,
+   "seg": 2
+  },
+  {
+   "word": "violet.",
+   "start": 13.54,
+   "end": 13.8,
+   "seg": 2
+  },
+  {
+   "word": "Le",
+   "start": 14.007,
+   "end": 14.2,
+   "seg": 3
+  },
+  {
+   "word": "violet",
+   "start": 14.2,
+   "end": 14.52,
+   "seg": 3
+  },
+  {
+   "word": "est",
+   "start": 14.52,
+   "end": 14.78,
+   "seg": 3
+  },
+  {
+   "word": "encore",
+   "start": 14.78,
+   "end": 15.08,
+   "seg": 3
+  },
+  {
+   "word": "plus",
+   "start": 15.08,
+   "end": 15.34,
+   "seg": 3
+  },
+  {
+   "word": "dispersé,",
+   "start": 15.34,
+   "end": 16.0,
+   "seg": 3
+  },
+  {
+   "word": "mais",
+   "start": 16.14,
+   "end": 16.38,
+   "seg": 3
+  },
+  {
+   "word": "le",
+   "start": 16.38,
+   "end": 16.52,
+   "seg": 3
+  },
+  {
+   "word": "Soleil",
+   "start": 16.52,
+   "end": 16.88,
+   "seg": 3
+  },
+  {
+   "word": "en",
+   "start": 16.88,
+   "end": 17.02,
+   "seg": 3
+  },
+  {
+   "word": "émet",
+   "start": 17.02,
+   "end": 17.2,
+   "seg": 3
+  },
+  {
+   "word": "moins,",
+   "start": 17.2,
+   "end": 17.48,
+   "seg": 3
+  },
+  {
+   "word": "une",
+   "start": 17.7,
+   "end": 17.9,
+   "seg": 3
+  },
+  {
+   "word": "partie",
+   "start": 17.9,
+   "end": 18.24,
+   "seg": 3
+  },
+  {
+   "word": "est",
+   "start": 18.24,
+   "end": 18.46,
+   "seg": 3
+  },
+  {
+   "word": "absorbée",
+   "start": 18.46,
+   "end": 18.96,
+   "seg": 3
+  },
+  {
+   "word": "en",
+   "start": 18.96,
+   "end": 19.1,
+   "seg": 3
+  },
+  {
+   "word": "altitude,",
+   "start": 19.1,
+   "end": 19.5,
+   "seg": 3
+  },
+  {
+   "word": "et",
+   "start": 19.82,
+   "end": 20.02,
+   "seg": 3
+  },
+  {
+   "word": "nos",
+   "start": 20.02,
+   "end": 20.2,
+   "seg": 3
+  },
+  {
+   "word": "yeux",
+   "start": 20.2,
+   "end": 20.44,
+   "seg": 3
+  },
+  {
+   "word": "y",
+   "start": 20.44,
+   "end": 20.64,
+   "seg": 3
+  },
+  {
+   "word": "sont",
+   "start": 20.64,
+   "end": 20.78,
+   "seg": 3
+  },
+  {
+   "word": "peu",
+   "start": 20.78,
+   "end": 20.92,
+   "seg": 3
+  },
+  {
+   "word": "sensibles.",
+   "start": 20.92,
+   "end": 21.48,
+   "seg": 3
+  },
+  {
+   "word": "Résultat",
+   "start": 21.9,
+   "end": 22.34,
+   "seg": 4
+  },
+  {
+   "word": ":",
+   "start": 22.34,
+   "end": 22.48,
+   "seg": 4
+  },
+  {
+   "word": "notre",
+   "start": 22.48,
+   "end": 22.72,
+   "seg": 4
+  },
+  {
+   "word": "cerveau",
+   "start": 22.72,
+   "end": 23.2,
+   "seg": 4
+  },
+  {
+   "word": "voit",
+   "start": 23.2,
+   "end": 23.38,
+   "seg": 4
+  },
+  {
+   "word": "un",
+   "start": 23.38,
+   "end": 23.5,
+   "seg": 4
+  },
+  {
+   "word": "ciel",
+   "start": 23.5,
+   "end": 23.68,
+   "seg": 4
+  },
+  {
+   "word": "bleu.",
+   "start": 23.68,
+   "end": 24.02,
+   "seg": 4
+  },
+  {
+   "word": "Et",
+   "start": 24.1,
+   "end": 24.38,
+   "seg": 4
+  },
+  {
+   "word": "au",
+   "start": 24.38,
+   "end": 24.52,
+   "seg": 4
+  },
+  {
+   "word": "coucher",
+   "start": 24.52,
+   "end": 24.76,
+   "seg": 4
+  },
+  {
+   "word": "du",
+   "start": 24.76,
+   "end": 24.88,
+   "seg": 4
+  },
+  {
+   "word": "soleil,",
+   "start": 24.88,
+   "end": 25.34,
+   "seg": 4
+  },
+  {
+   "word": "la",
+   "start": 25.5,
+   "end": 25.66,
+   "seg": 4
+  },
+  {
+   "word": "lumière",
+   "start": 25.66,
+   "end": 25.98,
+   "seg": 4
+  },
+  {
+   "word": "traverse",
+   "start": 25.98,
+   "end": 26.4,
+   "seg": 4
+  },
+  {
+   "word": "plus",
+   "start": 26.4,
+   "end": 26.66,
+   "seg": 4
+  },
+  {
+   "word": "d'air,",
+   "start": 26.66,
+   "end": 27.04,
+   "seg": 4
+  },
+  {
+   "word": "donc",
+   "start": 27.18,
+   "end": 27.42,
+   "seg": 4
+  },
+  {
+   "word": "il",
+   "start": 27.42,
+   "end": 27.6,
+   "seg": 4
+  },
+  {
+   "word": "ne",
+   "start": 27.6,
+   "end": 27.72,
+   "seg": 4
+  },
+  {
+   "word": "reste",
+   "start": 27.72,
+   "end": 28.02,
+   "seg": 4
+  },
+  {
+   "word": "que",
+   "start": 28.02,
+   "end": 28.18,
+   "seg": 4
+  },
+  {
+   "word": "l'orange",
+   "start": 28.18,
+   "end": 28.58,
+   "seg": 4
+  },
+  {
+   "word": "et",
+   "start": 28.58,
+   "end": 28.68,
+   "seg": 4
+  },
+  {
+   "word": "le",
+   "start": 28.68,
+   "end": 28.8,
+   "seg": 4
+  },
+  {
+   "word": "rouge.",
+   "start": 28.8,
+   "end": 29.1,
+   "seg": 4
+  }
+ ],
+ "showSafeZones": false
+}

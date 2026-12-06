@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "properties": {
+    "title": {"type": "string", "description": "Titre YouTube accrocheur, 100 caractères max, sans < ni >"},
+    "hook": {"type": "string", "description": "Phrase d'accroche dite et affichée dans les 2 premières secondes, 6 à 14 mots"},
+    "type": {"type": "string", "enum": ["explication", "histoire"]},
+    "scenes": {
+      "type": "array",
+      "description": "3 à 6 scènes, dans l'ordre",
+      "items": {
+        "type": "object",
+        "properties": {
+          "on_screen_text": {"type": "string", "description": "Titre de scène affiché à l'écran, 2 à 6 mots, 40 caractères max"},
+          "voiceover_text": {"type": "string", "description": "Texte lu par la voix off pour cette scène, 15 à 45 mots"},
+          "visual_hint": {"type": "string", "description": "UN emoji en premier caractère, puis une courte description visuelle"}
+        },
+        "required": ["on_screen_text", "voiceover_text", "visual_hint"],
+        "additionalProperties": false
+      }
+    },
+    "description": {"type": "string", "description": "Description YouTube de 1 à 3 phrases, sans hashtags"},
+    "hashtags": {"type": "array", "items": {"type": "string"}, "description": "4 à 6 hashtags commençant par #, dont #shorts"}
+  },
+  "required": ["title", "hook", "type", "scenes", "description", "hashtags"],
+  "additionalProperties": false
+}

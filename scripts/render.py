@@ -1,0 +1,93 @@
+"""Rendu Remotion d'un dossier de travail.
+
+  python render.py --dir DOSSIER [--script script.json] [--out video.mp4] [--safe-zones] [--still SECONDES]
+
+Lit script.json + segments.json + words.json + voice.wav dans DOSSIER, écrit props.json,
+puis lance `remotion render` avec --public-dir=DOSSIER (staticFile("voice.wav") pointe dessus).
+La composition ("Explication" ou "Histoire") est choisie d'après script.type.
+--still N : rend seulement l'image à N secondes en PNG (contrôle visuel rapide).
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import shutil
+import subprocess
+import time
+from pathlib import Path
+
+from common import REMOTION, emit, fail, log, read_json, write_json
+
+COMPOSITIONS = {"explication": "Explication", "histoire": "Histoire"}
+
+
+def node_bin() -> str:
+    p = os.environ.get("VF_NODE") or shutil.which("node") or r"C:\Program Files\nodejs\node.exe"
+    if not Path(p).exists():
+        fail("node.exe introuvable")
+    return p
+
+
+def build_props(run_dir: Path, script_path: Path, safe_zones: bool) -> dict:
+    script = read_json(script_path)
+    meta = read_json(run_dir / "segments.json")
+    words = read_json(run_dir / "words.json")
+    return {
+        "script": script,
+        "audio": "voice.wav",
+        "duration": meta["duration"],
+        "segments": meta["segments"],
+        "words": words,
+        "showSafeZones": safe_zones,
+    }
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--dir", required=True)
+    ap.add_argument("--script", help="défaut : DOSSIER/script.json")
+    ap.add_argument("--out", help="défaut : DOSSIER/video.mp4")
+    ap.add_argument("--safe-zones", action="store_true", help="affiche les zones de l'interface (debug)")
+    ap.add_argument("--still", type=float, help="rend une seule image (PNG) à ce temps en secondes")
+    ap.add_argument("--concurrency", default=os.environ.get("VF_RENDER_CONCURRENCY", "50%"))
+    args = ap.parse_args()
+
+    run_dir = Path(args.dir).resolve()
+    script_path = Path(args.script).resolve() if args.script else run_dir / "script.json"
+    for f in (script_path, run_dir / "segments.json", run_dir / "words.json", run_dir / "voice.wav"):
+        if not f.exists():
+            fail(f"fichier manquant : {f}")
+
+    props = build_props(run_dir, script_path, args.safe_zones)
+    comp = COMPOSITIONS.get(props["script"].get("type", ""))
+    if not comp:
+        fail(f"type inconnu : {props['script'].get('type')!r} (attendu : explication|histoire)")
+    props_path = run_dir / "props.json"
+    write_json(props_path, props)
+
+    cli = REMOTION / "node_modules" / "@remotion" / "cli" / "remotion-cli.js"
+    if not cli.exists():
+        fail(f"Remotion non installé ({cli}) : lance `npm install` dans {REMOTION}")
+
+    if args.still is not None:
+        out = Path(args.out).resolve() if args.out else run_dir / f"still_{args.still:g}s.png"
+        cmd = [node_bin(), str(cli), "still", "src/index.ts", comp, str(out),
+               f"--props={props_path}", f"--public-dir={run_dir}", f"--frame={round(args.still * 30)}"]
+    else:
+        out = Path(args.out).resolve() if args.out else run_dir / "video.mp4"
+        cmd = [node_bin(), str(cli), "render", "src/index.ts", comp, str(out),
+               f"--props={props_path}", f"--public-dir={run_dir}", f"--concurrency={args.concurrency}"]
+
+    log(f"Rendu {comp} -> {out}")
+    t0 = time.time()
+    proc = subprocess.run(cmd, cwd=REMOTION, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                          text=True, encoding="utf-8", errors="replace")
+    tail = "\n".join(proc.stdout.strip().splitlines()[-25:])
+    log(tail)
+    if proc.returncode != 0 or not out.exists():
+        fail(f"échec du rendu Remotion (code {proc.returncode}) : {tail[-600:]}")
+    emit({"ok": True, "composition": comp, "video": str(out), "render_seconds": round(time.time() - t0, 1)})
+
+
+if __name__ == "__main__":
+    main()

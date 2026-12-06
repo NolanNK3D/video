@@ -1,0 +1,235 @@
+"""Voix off scène par scène, puis alignement mot par mot.
+
+  python tts.py --script script.json --out DOSSIER [--engine auto|kokoro|piper|edge] [--speed 1.1] [--no-align]
+
+Segments lus : [hook] + scenes[].voiceover_text. Chaque segment est synthétisé séparément,
+les silences de début/fin sont rognés, puis tout est concaténé avec une courte pause.
+
+Sorties dans DOSSIER :
+  voice.wav       voix complète (mono)
+  segments.json   moteur, durée totale, début/fin/durée de chaque segment
+  words.json      (via align.py) [{word, start, end, seg}]
+
+Moteurs (dans l'ordre en mode auto ; le même moteur est utilisé pour toute la vidéo) :
+  1. Kokoro, voix ff_siwis (local)
+  2. Piper, voix fr_FR-siwis-medium (local, téléchargée au 1er usage)
+  3. edge-tts, voix fr-FR-DeniseNeural (gratuit mais nécessite Internet)
+"""
+from __future__ import annotations
+
+import os
+
+os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+
+import argparse
+import asyncio
+import subprocess
+import tempfile
+import time
+import traceback
+import urllib.request
+import warnings
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+
+from common import ROOT, emit, espeak_dir, fail, ffmpeg_bin, log, read_json, write_json
+
+warnings.filterwarnings("ignore")
+
+GAP_S = 0.12        # pause entre segments
+LEAD_S = 0.05       # silence au tout début
+TAIL_S = 0.40       # silence à la fin (laisse respirer la dernière phrase)
+VOICES_DIR = ROOT / "assets" / "voices"
+
+
+# ---------------------------------------------------------------- moteurs ---
+
+class KokoroEngine:
+    name = "kokoro"
+    sr = 24000
+
+    def __init__(self, speed: float, voice: str | None = None):
+        self.voice = voice or "ff_siwis"
+        d = espeak_dir()
+        if d:  # espeak-ng système (sinon misaki utilise espeakng-loader embarqué)
+            os.environ.setdefault("PHONEMIZER_ESPEAK_LIBRARY", str(Path(d, "libespeak-ng.dll")))
+            os.environ.setdefault("PHONEMIZER_ESPEAK_PATH", str(Path(d, "espeak-ng.exe")))
+        from kokoro import KPipeline
+        self.pipe = KPipeline(lang_code="f", repo_id="hexgrad/Kokoro-82M")
+        self.speed = speed
+
+    def synth(self, text: str) -> np.ndarray:
+        parts = [a.numpy() if hasattr(a, "numpy") else np.asarray(a)
+                 for _, _, a in self.pipe(text, voice=self.voice, speed=self.speed)]
+        if not parts:
+            raise RuntimeError(f"Kokoro n'a rien produit pour : {text!r}")
+        return np.concatenate(parts).astype(np.float32)
+
+
+class PiperEngine:
+    name = "piper"
+    BASE = "https://huggingface.co/rhasspy/piper-voices/resolve/main/"
+
+    def __init__(self, speed: float, voice: str | None = None):
+        # format "fr_FR-tom-medium" ou "fr_FR-upmc-medium:1" (numéro de locuteur)
+        name, _, spk = (voice or "fr_FR-siwis-medium").partition(":")
+        locale, ident, quality = name.split("-")
+        VOICES_DIR.mkdir(parents=True, exist_ok=True)
+        model = VOICES_DIR / f"{name}.onnx"
+        for f in (model, Path(str(model) + ".json")):
+            if not f.exists():
+                log(f"Téléchargement voix Piper : {f.name}")
+                url = f"{self.BASE}{locale.split('_')[0]}/{locale}/{ident}/{quality}/{f.name}"
+                urllib.request.urlretrieve(url, f)
+        from piper import PiperVoice, SynthesisConfig
+        self.voice = PiperVoice.load(str(model))
+        self.sr = self.voice.config.sample_rate
+        self.cfg = SynthesisConfig(length_scale=1.0 / speed, speaker_id=int(spk) if spk else None)
+
+    def synth(self, text: str) -> np.ndarray:
+        chunks = [c.audio_float_array for c in self.voice.synthesize(text, syn_config=self.cfg)]
+        if not chunks:
+            raise RuntimeError(f"Piper n'a rien produit pour : {text!r}")
+        return np.concatenate(chunks).astype(np.float32)
+
+
+class EdgeEngine:
+    name = "edge"
+    sr = 24000
+    def __init__(self, speed: float, voice: str | None = None):
+        import edge_tts  # noqa: F401
+        self.VOICE = voice or "fr-FR-HenriNeural"
+        self.rate = f"{round((speed - 1) * 100):+d}%"
+        self.ffmpeg = ffmpeg_bin()
+
+    def synth(self, text: str) -> np.ndarray:
+        import edge_tts
+        with tempfile.TemporaryDirectory() as td:
+            mp3, wav = Path(td, "a.mp3"), Path(td, "a.wav")
+            asyncio.run(edge_tts.Communicate(text, self.VOICE, rate=self.rate).save(str(mp3)))
+            subprocess.run([self.ffmpeg, "-v", "error", "-y", "-i", str(mp3), "-ac", "1", "-ar", str(self.sr), str(wav)],
+                           check=True)
+            a, _ = sf.read(wav, dtype="float32")
+        return a
+
+
+ENGINES = {"kokoro": KokoroEngine, "piper": PiperEngine, "edge": EdgeEngine}
+
+
+def load_config() -> dict:
+    """Section "tts" de config.json (ordre des moteurs, voix, débit)."""
+    p = ROOT / "config.json"
+    return read_json(p).get("tts", {}) if p.exists() else {}
+
+
+# ------------------------------------------------------------------ audio ---
+
+def trim(a: np.ndarray, sr: int, thresh: float = 0.01, pad_s: float = 0.03) -> np.ndarray:
+    idx = np.where(np.abs(a) > thresh)[0]
+    if len(idx) == 0:
+        return a
+    pad = int(pad_s * sr)
+    return a[max(0, idx[0] - pad): min(len(a), idx[-1] + pad)]
+
+
+def build_segments(script: dict) -> list[dict]:
+    segs = []
+    if (script.get("hook") or "").strip():
+        segs.append({"kind": "hook", "text": script["hook"].strip()})
+    for i, sc in enumerate(script.get("scenes", [])):
+        t = (sc.get("voiceover_text") or "").strip()
+        if t:
+            segs.append({"kind": "scene", "scene": i, "text": t})
+    if not segs:
+        fail("script sans hook ni voiceover_text")
+    return segs
+
+
+def synthesize_all(engine, segs: list[dict]) -> tuple[np.ndarray, list[dict]]:
+    sr = engine.sr
+    out = [np.zeros(int(LEAD_S * sr), np.float32)]
+    t = LEAD_S
+    for i, s in enumerate(segs):
+        t0 = time.time()
+        a = trim(engine.synth(s["text"]), sr)
+        dur = len(a) / sr
+        s.update(index=i, start=round(t, 3), end=round(t + dur, 3))
+        log(f"  [{engine.name}] seg {i} ({s['kind']}) {dur:5.2f}s  calcul {time.time() - t0:4.1f}s  {s['text'][:60]}")
+        out.append(a)
+        t += dur
+        gap = TAIL_S if i == len(segs) - 1 else GAP_S
+        out.append(np.zeros(int(gap * sr), np.float32))
+        t += gap
+    # Chaque segment "possède" aussi la pause qui le suit : les scènes se touchent sans trou.
+    for i, s in enumerate(segs):
+        s["scene_end"] = segs[i + 1]["start"] if i + 1 < len(segs) else round(t, 3)
+        s["duration"] = round(s["scene_end"] - (s["start"] if i else 0.0), 3)
+    segs[0]["scene_start"] = 0.0
+    for i in range(1, len(segs)):
+        segs[i]["scene_start"] = segs[i]["start"]
+    audio = np.concatenate(out)
+    peak = float(np.max(np.abs(audio))) or 1.0
+    audio = (audio / peak * 0.89).astype(np.float32)  # normalisation crête ~ -1 dBFS
+    return audio, segs
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--script", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--engine", default="auto", choices=["auto", *ENGINES])
+    ap.add_argument("--voice", help="voix pour --engine (ex. fr-FR-HenriNeural, fr_FR-tom-medium)")
+    ap.add_argument("--speed", type=float, help="débit (défaut : config.json, sinon 1.1)")
+    ap.add_argument("--no-align", action="store_true")
+    args = ap.parse_args()
+
+    cfg = load_config()
+    speed = args.speed or cfg.get("speed", 1.1)
+    voices = dict(cfg.get("voices", {}))
+    if args.engine == "auto":
+        order = cfg.get("order", list(ENGINES))
+    else:
+        order = [args.engine]
+        if args.voice:
+            voices[args.engine] = args.voice
+
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    script = read_json(args.script)
+
+    audio = segs = engine = None
+    errors = []
+    for name in order:
+        try:
+            log(f"Moteur TTS : {name} ({voices.get(name, 'voix par défaut')}, débit {speed})")
+            t0 = time.time()
+            engine = ENGINES[name](speed, voices.get(name))
+            audio, segs = synthesize_all(engine, build_segments(script))
+            log(f"Voix générée avec {name} en {time.time() - t0:.1f}s")
+            break
+        except Exception as e:
+            log(traceback.format_exc())
+            errors.append(f"{name}: {e}")
+            log(f"Échec {name} -> moteur suivant")
+    if audio is None:
+        fail("tous les moteurs TTS ont échoué : " + " | ".join(errors))
+
+    wav = out / "voice.wav"
+    sf.write(wav, audio, engine.sr, subtype="PCM_16")
+    duration = round(len(audio) / engine.sr, 3)
+    meta = {"engine": engine.name, "voice": voices.get(engine.name), "sample_rate": engine.sr, "duration": duration,
+            "fallback_errors": errors, "segments": segs}
+    write_json(out / "segments.json", meta)
+    result = {"ok": True, "engine": engine.name, "voice": str(wav), "duration": duration,
+              "segments": str(out / "segments.json"), "n_segments": len(segs)}
+
+    if not args.no_align:
+        import align
+        result.update(align.run(out))
+    emit(result)
+
+
+if __name__ == "__main__":
+    main()
