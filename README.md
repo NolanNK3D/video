@@ -18,7 +18,9 @@ video-factory/
 ├─ scripts/
 │  ├─ common.py            chemins absolus, détection ffmpeg/espeak, helpers JSON
 │  ├─ pick_topic.py        choix du sujet + mise à jour du CSV
-│  ├─ generate_script.ps1  claude -p → script.json validé (étape 5)
+│  ├─ generate_script.py   claude -p → script.json validé (étape 5)
+│  ├─ gen_topics.py        nouveaux sujets via Claude quand la liste se vide
+│  ├─ nightly.py           lot de nuit (N vidéos) pour GitHub Actions
 │  ├─ tts.py               voix scène par scène : Kokoro → Piper → edge-tts (étape 3)
 │  ├─ align.py             faster-whisper → words.json (étape 3)
 │  ├─ mix.py               musique + ducking (étape 7)
@@ -109,7 +111,7 @@ La consigne est dans `scripts/prompt_script.md` (modifiable). Le résultat est v
 des erreurs et régénère (2 essais max).
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts\generate_script.ps1 -Sujet "Comment fonctionne le GPS" -Type explication -OutDir output\runs\essai
+.\.venv\Scripts\python.exe scripts\generate_script.py --sujet "Comment fonctionne le GPS" --type explication --out output\runs\essai
 # valider un JSON à la main
 .\.venv\Scripts\python.exe scripts\validate_script.py --in output\runs\essai\script.json --type explication --out output\runs\essai\script.json
 ```
@@ -135,6 +137,19 @@ Niveaux réglables dans `config.json` → `mix` (`music_lufs`, `duck_threshold`,
 ```
 
 Chaque vidéo est copiée dans `output\a_poster_tiktok\` avec un `.txt` (légende + hashtags à coller).
+
+## Publication automatique la nuit (GitHub Actions, PC éteint)
+
+`.github/workflows/nightly.yml` lance chaque nuit (01:17 UTC) `scripts/nightly.py` : 3 vidéos d'affilée,
+sujets complétés automatiquement par Claude quand il en reste moins de 6, `sujets.csv` réenregistré dans le dépôt.
+Les MP4 (pour TikTok) sont téléchargeables 3 jours dans l'onglet **Actions** → le lancement → **Artifacts**.
+
+Secrets à créer (Settings → Secrets and variables → Actions) :
+- `CLAUDE_CODE_OAUTH_TOKEN` : sortie de `claude setup-token` (utilise ton abonnement Claude) ;
+- `YOUTUBE_TOKEN_JSON` : contenu de `secrets/youtube_token.json` créé par `upload_youtube.py --auth`.
+
+Lancer à la main : Actions → « Shorts de nuit » → Run workflow. Nombre de vidéos : `VF_VIDEOS_PER_NIGHT`.
+Sur GitHub : voix edge-tts (secours Piper), Whisper `small` sur CPU, sans Kokoro.
 
 ## Pipeline complet
 
