@@ -118,6 +118,10 @@ class EdgeEngine:
         return a
 
 
+class NoAudio(RuntimeError):
+    pass
+
+
 class GeminiEngine:
     """Voix Gemini (Google AI Studio, gratuite avec une clé) : très expressive, dirigée par une consigne de ton.
 
@@ -152,16 +156,18 @@ class GeminiEngine:
             data=_json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": self.key})
         with urllib.request.urlopen(req, timeout=240) as r:
             data = _json.loads(r.read())
-        for part in data["candidates"][0]["content"]["parts"]:
+        cand = (data.get("candidates") or [{}])[0]
+        for part in (cand.get("content") or {}).get("parts", []):
             if "inlineData" in part:
                 return base64.b64decode(part["inlineData"]["data"])
-        raise RuntimeError(f"pas d'audio dans la réponse Gemini : {str(data)[:300]}")
+        # arrive de temps en temps avec les modèles TTS en préversion (finishReason OTHER) : on réessaie
+        raise NoAudio(f"pas d'audio (finishReason={cand.get('finishReason')}) {str(data)[:200]}")
 
     def synth(self, text: str) -> np.ndarray:
         import urllib.error
         last = None
         for model in self.models:
-            for attempt in range(3):
+            for attempt in range(4):
                 try:
                     pcm = self._call(model, text)
                     a = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768.0
@@ -174,6 +180,10 @@ class GeminiEngine:
                         time.sleep(40)  # quota par minute : on attend
                         continue
                     break  # 404 (modèle inconnu), 400… : modèle suivant
+                except (NoAudio, urllib.error.URLError, TimeoutError) as e:
+                    last = f"{model} {str(e)[:200]}"
+                    log(f"  {last} (essai {attempt + 1})")
+                    time.sleep(5)
         raise RuntimeError(f"Gemini indisponible : {last}")
 
     def _tempo(self, a: np.ndarray) -> np.ndarray:
