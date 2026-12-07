@@ -12,7 +12,15 @@ export type Segment = {
   duration: number;
 };
 
-export type Scene = {on_screen_text: string; voiceover_text: string; visual_hint: string};
+export type Stat = {icon: string; value: string; label: string};
+
+export type Scene = {
+  on_screen_text: string;
+  voiceover_text: string;
+  visual_hint: string;
+  illustration?: string;
+  stat?: Stat;
+};
 
 export type VideoScript = {
   title: string;
@@ -30,4 +38,5 @@ export type VideoProps = {
   segments: Segment[];
   words: Word[];
   showSafeZones?: boolean;
+  images?: {hook: string; scenes: string[]} | null; // illustrations (relatives au --public-dir)
 };

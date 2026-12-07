@@ -1,7 +1,7 @@
 """Orchestration des étapes, appelée par n8n (une étape par nœud) ou en entier à la main.
 
   python pipeline.py pick                         choisit le sujet, crée le dossier (JSON avec run_dir)
-  python pipeline.py <étape> --run DOSSIER        script | voice | render | mix | upload | tiktok | done
+  python pipeline.py <étape> --run DOSSIER        script | illustrate | voice | render | mix | upload | tiktok | done
   python pipeline.py fail --run DOSSIER [--step X] [--error "..."]   passe le sujet en "erreur"
   python pipeline.py all [--run DOSSIER]          enchaîne tout (sans n8n), "erreur" en cas d'échec
 
@@ -23,7 +23,7 @@ from pathlib import Path
 from common import FINAL, ROOT, SCRIPTS, emit, fail, log, read_json, write_json
 
 PY = sys.executable
-STEPS = ["script", "voice", "render", "mix", "upload", "tiktok", "done"]
+STEPS = ["script", "illustrate", "voice", "render", "mix", "upload", "tiktok", "done"]
 
 
 def logfile(run: Path, msg: str) -> None:
@@ -79,6 +79,8 @@ def do_step(step: str, run: Path) -> dict:
     if step == "script":
         res = run_tool(run, step, [PY, s("generate_script.py"), "--sujet", topic["sujet"], "--type", topic["type"],
                                    "--out", str(run)], 700)
+    elif step == "illustrate":
+        res = run_tool(run, step, [PY, s("illustrate.py"), "--dir", str(run)], 1500)
     elif step == "voice":
         res = run_tool(run, step, [PY, s("tts.py"), "--script", str(run / "script.json"), "--out", str(run)], 900)
     elif step == "render":

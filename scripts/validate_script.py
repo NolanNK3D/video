@@ -85,6 +85,11 @@ def validate(d: dict, expected_type: str) -> list[str]:
         for k in ("on_screen_text", "voiceover_text", "visual_hint"):
             if not isinstance(sc.get(k), str) or not sc[k].strip():
                 e.append(f"scène {i} : '{k}' manquant")
+        if not isinstance(sc.get("illustration"), str) or len(sc.get("illustration", "").split()) < 8:
+            e.append(f"scène {i} : 'illustration' manquante ou trop courte")
+        st = sc.get("stat")
+        if isinstance(st, dict) and st.get("value") and (len(st["value"]) > 12 or len(st.get("label", "")) > 40):
+            e.append(f"scène {i} : stat trop longue (valeur 12 car. max, légende 40 car. max)")
         ost, vo, vh = sc.get("on_screen_text", ""), sc.get("voiceover_text", ""), sc.get("visual_hint", "")
         if len(ost) > 45 or n_words(ost) > 8:
             e.append(f"scène {i} : on_screen_text trop long ({len(ost)} car., {n_words(ost)} mots ; max 40 car. / 6 mots)")

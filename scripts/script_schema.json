@@ -1,26 +1,107 @@
 {
   "type": "object",
   "properties": {
-    "title": {"type": "string", "description": "Titre YouTube accrocheur, 100 caractères max, sans < ni >"},
-    "hook": {"type": "string", "description": "Phrase d'accroche dite et affichée dans les 2 premières secondes, 6 à 14 mots"},
-    "type": {"type": "string", "enum": ["explication", "histoire"]},
+    "title": {
+      "type": "string",
+      "description": "Titre YouTube accrocheur, 100 caractères max, sans < ni >"
+    },
+    "hook": {
+      "type": "string",
+      "description": "Phrase d'accroche dite et affichée dans les 2 premières secondes, 6 à 14 mots"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "explication",
+        "histoire"
+      ]
+    },
     "scenes": {
       "type": "array",
       "description": "3 à 6 scènes, dans l'ordre",
       "items": {
         "type": "object",
         "properties": {
-          "on_screen_text": {"type": "string", "description": "Titre de scène affiché à l'écran, 2 à 6 mots, 40 caractères max"},
-          "voiceover_text": {"type": "string", "description": "Texte lu par la voix off pour cette scène, 15 à 45 mots"},
-          "visual_hint": {"type": "string", "description": "UN emoji en premier caractère, puis une courte description visuelle"}
+          "on_screen_text": {
+            "type": "string",
+            "description": "Titre de scène affiché à l'écran, 2 à 6 mots, 40 caractères max"
+          },
+          "voiceover_text": {
+            "type": "string",
+            "description": "Texte lu par la voix off pour cette scène, 15 à 45 mots"
+          },
+          "visual_hint": {
+            "type": "string",
+            "description": "UN emoji en premier caractère, puis une courte description visuelle"
+          },
+          "illustration": {
+            "type": "string",
+            "description": "Description précise de l'illustration cartoon de la scène : décor, personnage(s), action, expression, objets. 25 à 70 mots. Jamais de texte écrit dans l'image."
+          },
+          "stat": {
+            "type": "object",
+            "description": "Encart infographique facultatif (chiffre clé de la scène). Mettre value vide s'il n'y en a pas.",
+            "properties": {
+              "icon": {
+                "type": "string",
+                "description": "UN emoji"
+              },
+              "value": {
+                "type": "string",
+                "description": "Chiffre ou mot très court, 1 à 10 caractères (ex. 1944, 93 °C, 29 ans)"
+              },
+              "label": {
+                "type": "string",
+                "description": "Légende courte, 2 à 5 mots"
+              }
+            },
+            "required": [
+              "icon",
+              "value",
+              "label"
+            ],
+            "additionalProperties": false
+          }
         },
-        "required": ["on_screen_text", "voiceover_text", "visual_hint"],
+        "required": [
+          "on_screen_text",
+          "voiceover_text",
+          "visual_hint",
+          "illustration",
+          "stat"
+        ],
         "additionalProperties": false
       }
     },
-    "description": {"type": "string", "description": "Description YouTube de 1 à 3 phrases, sans hashtags"},
-    "hashtags": {"type": "array", "items": {"type": "string"}, "description": "4 à 6 hashtags commençant par #, dont #shorts"}
+    "description": {
+      "type": "string",
+      "description": "Description YouTube de 1 à 3 phrases, sans hashtags"
+    },
+    "hashtags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "4 à 6 hashtags commençant par #, dont #shorts"
+    },
+    "character": {
+      "type": "string",
+      "description": "Description visuelle FIXE du personnage principal (âge, coiffure, couleur des cheveux, vêtements et couleurs), réutilisée dans toutes les illustrations. 20 à 50 mots."
+    },
+    "hook_illustration": {
+      "type": "string",
+      "description": "Ce que montre l'illustration du hook (plan accrocheur), 20 à 60 mots"
+    }
   },
-  "required": ["title", "hook", "type", "scenes", "description", "hashtags"],
+  "required": [
+    "title",
+    "hook",
+    "type",
+    "scenes",
+    "description",
+    "hashtags",
+    "character",
+    "hook_illustration"
+  ],
   "additionalProperties": false
 }
