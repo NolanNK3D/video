@@ -76,7 +76,10 @@ jobs:
         run: python scripts/upload_youtube.py --check
 
       - name: Générer et publier
-        run: python scripts/nightly.py --count "$VF_VIDEOS_PER_NIGHT"
+        run: |
+          n="$VF_VIDEOS_PER_NIGHT"
+          if [ "${{ github.event_name }}" = "push" ]; then n=$(grep -o '^[0-9]\+' .github/run-now | head -1); fi
+          python scripts/nightly.py --count "${n:-2}"
 
       - name: Enregistrer sujets.csv
         if: always()
