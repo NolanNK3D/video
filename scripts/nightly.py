@@ -45,6 +45,8 @@ def main() -> None:
         print(f"Lot du {today} déjà fait : rien à faire.")
         return
 
+    stats = run([py, str(SCRIPTS / "analytics.py")], 180)  # ce qui marche sur la chaîne (facultatif)
+    log(f"Stats : {stats}")
     topics = run([py, str(SCRIPTS / "gen_topics.py"), "--min", str(args.count * 2)], 400)
     log(f"Sujets : {topics}")
 

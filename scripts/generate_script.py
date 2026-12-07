@@ -18,7 +18,7 @@ import sys
 import time
 from pathlib import Path
 
-from common import ROOT, SCRIPTS, emit, fail, log, read_json, write_json
+from common import ROOT, SCRIPTS, emit, fail, load_stats, log, read_json, write_json
 
 
 def claude_bin() -> str:
@@ -94,6 +94,10 @@ def main() -> None:
     schema = read_json(SCRIPTS / ("script_schema_ville.json" if ville else "script_schema.json"))
     base = (SCRIPTS / ("prompt_ville.md" if ville else "prompt_script.md")).read_text(encoding="utf-8-sig")
     base = base.replace("{{SUJET}}", args.sujet).replace("{{TYPE}}", args.type)
+    best = load_stats().get("best_hashtags")
+    if best:
+        base += ("\n\nHashtags qui marchent le mieux sur la chaîne (d'après ses statistiques) : " + " ".join(best)
+                 + ". Reprends ceux qui correspondent au sujet, complète avec des hashtags précis du sujet.\n")
     script_path = out / "script.json"
 
     errors: list[str] = []

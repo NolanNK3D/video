@@ -105,3 +105,14 @@ def espeak_dir() -> str | None:
         if d and Path(d, "libespeak-ng.dll").exists():
             return d
     return None
+
+
+STATS = ROOT / (f"stats_{CHANNEL}.json" if CHANNEL else "stats.json")  # écrit par analytics.py
+
+
+def load_stats() -> dict:
+    """Statistiques de la chaîne (vide si pas encore assez de recul)."""
+    try:
+        return read_json(STATS) if STATS.exists() else {}
+    except Exception:
+        return {}

@@ -26,6 +26,7 @@ from common import CHANNEL, SECRETS, emit, fail, log, read_json
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",
+    "https://www.googleapis.com/auth/yt-analytics.readonly",  # stats (analytics.py)
 ]
 CLIENT_SECRET = SECRETS / "client_secret.json"
 TOKEN = SECRETS / (f"youtube_token_{CHANNEL}.json" if CHANNEL else "youtube_token.json")  # un jeton par chaîne
@@ -80,7 +81,7 @@ def get_credentials():
     env_token = os.environ.get("YOUTUBE_TOKEN_JSON", "").strip()  # GitHub Actions : contenu de youtube_token.json
     if env_token:
         try:
-            creds = Credentials.from_authorized_user_info(json.loads(env_token), SCOPES)
+            creds = Credentials.from_authorized_user_info(json.loads(env_token))
         except Exception as e:
             fail(f"secret YOUTUBE_TOKEN_JSON invalide ({e}) : recopie tout le contenu de secrets/youtube_token.json")
         try:
@@ -91,7 +92,7 @@ def get_credentials():
         return creds
     if not TOKEN.exists():
         fail(f"pas de jeton ({TOKEN}) : lance d'abord  python scripts/upload_youtube.py --auth")
-    creds = Credentials.from_authorized_user_file(str(TOKEN), SCOPES)
+    creds = Credentials.from_authorized_user_file(str(TOKEN))
     if not creds.valid:
         if not creds.refresh_token:
             fail("jeton sans refresh_token : relance --auth")

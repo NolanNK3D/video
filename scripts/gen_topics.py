@@ -15,6 +15,7 @@ import subprocess
 from common import CHANNEL, SCRIPTS, emit, fail, log, norm
 from generate_script import claude_bin
 from pick_topic import TYPES, load, save
+from common import load_stats
 
 SCHEMA = {
     "type": "object",
@@ -93,6 +94,12 @@ def main() -> None:
 
     existing = "\n".join(f"- {r['sujet']}" for r in rows[-300:]) or "- (aucun)"
     prompt = (PROMPT_VILLE if CHANNEL == "ville" else PROMPT).format(count=args.count, existing=existing)
+    st = load_stats()
+    if st.get("top"):
+        prompt += ("\nStatistiques de la chaîne. Vidéos qui ont LE MIEUX marché :\n" + "\n".join(f"- {t}" for t in st["top"])
+                   + "\nVidéos qui ont le MOINS marché :\n" + "\n".join(f"- {t}" for t in st["flop"])
+                   + "\nPropose davantage de sujets dans l'esprit des meilleures (thème, ton, type d'intrigue), "
+                     "évite l'esprit des moins bonnes, sans jamais reprendre un sujet déjà traité.\n")
     log(f"{todo} sujet(s) à faire : demande de {args.count} nouveaux sujets à Claude")
     p = subprocess.run([claude_bin(), "-p", "--output-format", "json", "--json-schema", json.dumps(SCHEMA),
                         "--model", args.model, "--system-prompt-file", str(SCRIPTS / "prompt_system.md"),

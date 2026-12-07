@@ -127,7 +127,7 @@ jobs:
         run: |
           git config user.name "video-factory-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sujets*.csv last_batch*.txt 2>/dev/null || git add sujets*.csv
+          for f in sujets*.csv last_batch*.txt stats*.json; do [ ! -e "$f" ] || git add "$f"; done
           git diff --cached --quiet && exit 0
           git commit -m "Sujets : mise à jour du lot de nuit"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
