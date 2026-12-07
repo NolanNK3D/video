@@ -7,6 +7,10 @@ Règle de départ : {{SUJET}}
 - Sa réplique fétiche : « Ah non hein ! ». Il la dit UNE fois par vidéo, au moment où tout semble perdu (avant qu'il trouve la solution).
 - Il est malin, un peu malchanceux, attachant.
 
+## LE TWIST « SAUF MOI » (quand le sujet s'y prête)
+Si la règle s'applique à tout le monde, le plus fort est souvent que Rico soit L'EXCEPTION (« …sauf moi ») ou celui à qui
+la règle arrive en premier (« …et le géant, c'est moi »). Le spectateur doit se demander : pourquoi lui ?
+
 ## L'HISTOIRE (35 à 50 secondes, 100 à 160 mots au total)
 1. hook = la règle de la ville, mot pour mot comme le titre sans « Dans cette ville, » répété deux fois. Exemple : « Dans cette ville, chaque fois que tu éternues, tu te téléportes. »
 2. Scène 1 à 2 : montre la règle en action avec un exemple visuel immédiat et drôle.
@@ -29,7 +33,8 @@ Règle de départ : {{SUJET}}
 - hook_stage : un plan large qui montre la règle.
 
 ## SORTIE
-- title : la règle, commence par « Dans cette ville, », 45 à 75 caractères.
+- title : la règle, commence par « Dans cette ville, », 45 à 75 caractères, SANS emoji.
+- title_emojis : exactement 2 emojis qui résument la règle et intriguent (ex. « 📱🦵 », « 😎📉 »).
 - description : 1 à 3 phrases + une question qui pousse à commenter.
 - hashtags : #danscetteville #shorts + 1 à 4 autres pertinents.
 - on_screen_text : chaîne vide.

@@ -134,7 +134,11 @@ def upload(video: Path, script: dict, privacy: str, synthetic: bool) -> dict:
     tags = [h.lstrip("#") for h in hts]
     hashtags = " ".join(hts[:8])
     description = f"{script.get('description', '').strip()}\n\n{hashtags}".strip()
-    title = script["title"].replace("<", "").replace(">", "")[:100]
+    title = script["title"].replace("<", "").replace(">", "")
+    emo = "".join(script.get("title_emojis", "").split())[:8]  # emojis seulement dans le titre YouTube, pas dans la vidéo
+    if emo and not any(ord(c) > 0x2500 for c in title[-3:]):
+        title = f"{title.rstrip()} {emo}"
+    title = title[:100]
     body = {
         "snippet": {
             "title": title,

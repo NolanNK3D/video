@@ -65,7 +65,12 @@ Exemples du NIVEAU attendu (ne les reprends pas) :
 
 Règles :
 - INTERDIT : notes, école, devoirs, taille qui dépend d'un chiffre, règles trop proches de ça.
-- Thèmes à privilégier : super-pouvoirs absurdes, gravité, âge, taille, danse, rire, chance, vitesse, popularité,
+- Thèmes qui marchent le MIEUX (au moins la moitié des sujets) : la VIE MODERNE qui devient réelle sur le corps ou la vie
+  des gens : téléphone, scroll, textos, notifications, likes, abonnés, aura, temps d'écran, argent, prénom, selfies,
+  messages vocaux, batterie… (ex. « plus tu scrolles, plus tes jambes s'allongent »). L'effet se voit sur les gens ou
+  en étiquette au-dessus des têtes (« 9 000 abonnés », « aura -500 », « 12 € »).
+- Environ un sujet sur trois avec le twist « …sauf moi » (Rico est l'exception) ou « …et c'est moi » (ça tombe sur lui).
+- Autres thèmes : super-pouvoirs absurdes, gravité, âge, taille, danse, rire, chance, vitesse, popularité,
   fêtes, sport délirant, rôles inversés (enfants qui dirigent, grands-parents champions…), concours, anniversaires.
 - La vidéo ne montre QUE des personnages humains en blocs dans 6 décors (rue, parc, salle de classe, maison, magasin, stade),
   avec des étiquettes au-dessus des têtes. L'effet de la règle doit donc se voir SUR LES GENS : ils rétrécissent, deviennent

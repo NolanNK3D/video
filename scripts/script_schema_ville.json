@@ -5,6 +5,10 @@
    "type": "string",
    "description": "La règle de la ville, qui est aussi le titre : commence par « Dans cette ville, », 45 à 75 caractères"
   },
+  "title_emojis": {
+   "type": "string",
+   "description": "Exactement 2 emojis qui résument la règle (ex. « 📱🦵 »), ajoutés après le titre sur YouTube"
+  },
   "hook": {
    "type": "string",
    "description": "Première phrase dite : la règle de la ville, 6 à 14 mots"
@@ -355,6 +359,7 @@
  },
  "required": [
   "title",
+  "title_emojis",
   "hook",
   "type",
   "ville",
