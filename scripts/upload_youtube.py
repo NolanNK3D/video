@@ -46,7 +46,7 @@ def publish_at() -> str | None:
     tz = ZoneInfo("Europe/Paris")
     slot = int(os.environ.get("VF_SLOT", "0"))
     now = datetime.now(tz)
-    h = hours[slot % len(hours)] + (0.5 if CHANNEL else 0)  # Rico Cubik décalé de 30 min
+    h = hours[slot % len(hours)]
     t = now.replace(hour=int(h), minute=int((h % 1) * 60), second=0, microsecond=0)
     if t <= now + timedelta(minutes=20):
         t += timedelta(days=1)

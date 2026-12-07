@@ -22,8 +22,7 @@
     "privacy": "scheduled",
     "synthetic_media": false,
     "publish_hours": [
-      8,
-      12,
+      9,
       18
     ]
   }

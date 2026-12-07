@@ -28,10 +28,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - channel: ""        # Minute Mystère
-            count: "3"
-          - channel: "ville"   # Rico Cubik (format « Dans cette ville »)
-            count: "1"
+          - channel: ""        # Minute Mystère : 9h et 18h
+            count: "2"
+          - channel: "ville"   # Rico Cubik : 9h et 18h
+            count: "2"
     env:
       VF_CHANNEL: ${{ matrix.channel }}
       VF_VIDEOS_PER_NIGHT: ${{ github.event.inputs.count || matrix.count }}
