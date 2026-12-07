@@ -1,6 +1,7 @@
 {
   "tts": {
     "order": [
+      "gemini",
       "edge",
       "piper",
       "kokoro"
@@ -9,8 +10,10 @@
     "voices": {
       "edge": "fr-FR-RemyMultilingualNeural",
       "piper": "fr_FR-tom-medium",
-      "kokoro": "ff_siwis"
-    }
+      "kokoro": "ff_siwis",
+      "gemini": "Puck"
+    },
+    "gemini_tempo": 1.08
   },
   "script": {
     "model": "sonnet"

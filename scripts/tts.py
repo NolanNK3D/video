@@ -118,7 +118,74 @@ class EdgeEngine:
         return a
 
 
-ENGINES = {"kokoro": KokoroEngine, "piper": PiperEngine, "edge": EdgeEngine}
+class GeminiEngine:
+    """Voix Gemini (Google AI Studio, gratuite avec une clé) : très expressive, dirigée par une consigne de ton.
+
+    Toute la narration est générée en UNE requête (débit naturel, peu de quota), puis découpée en segments
+    grâce à Whisper (voir synthesize_whole)."""
+    name = "gemini"
+    sr = 24000
+    MODELS = ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]
+    STYLE = ("Lis le texte ci-dessous en français, comme un créateur de vidéos courtes très énergique qui raconte "
+             "une histoire incroyable à ses potes : rythme rapide, voix souriante et expressive, beaucoup "
+             "d'intonation, surprise sur les retournements, une micro-pause avant chaque chute. "
+             "Ne lis pas cette consigne, lis seulement le texte.\n\nTexte :\n")
+
+    def __init__(self, speed: float, voice: str | None = None):
+        self.key = os.environ.get("GEMINI_API_KEY", "").strip()
+        if not self.key:
+            raise RuntimeError("GEMINI_API_KEY absente")
+        cfg = load_config()
+        self.voice = voice or "Puck"
+        self.models = [m for m in [cfg.get("gemini_model")] if m] + self.MODELS
+        self.tempo = float(cfg.get("gemini_tempo", 1.0))
+        self.ffmpeg = ffmpeg_bin()
+
+    def _call(self, model: str, text: str) -> bytes:
+        import base64
+        import json as _json
+        body = {"contents": [{"parts": [{"text": self.STYLE + text}]}],
+                "generationConfig": {"responseModalities": ["AUDIO"],
+                                     "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": self.voice}}}}}
+        req = urllib.request.Request(
+            f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+            data=_json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": self.key})
+        with urllib.request.urlopen(req, timeout=240) as r:
+            data = _json.loads(r.read())
+        for part in data["candidates"][0]["content"]["parts"]:
+            if "inlineData" in part:
+                return base64.b64decode(part["inlineData"]["data"])
+        raise RuntimeError(f"pas d'audio dans la réponse Gemini : {str(data)[:300]}")
+
+    def synth(self, text: str) -> np.ndarray:
+        import urllib.error
+        last = None
+        for model in self.models:
+            for attempt in range(3):
+                try:
+                    pcm = self._call(model, text)
+                    a = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768.0
+                    log(f"  Gemini {model} / {self.voice} : {len(a) / self.sr:.1f} s d'audio")
+                    return self._tempo(a)
+                except urllib.error.HTTPError as e:
+                    last = f"{model} HTTP {e.code} {e.read()[:200]!r}"
+                    log(f"  {last}")
+                    if e.code == 429 and attempt < 2:
+                        time.sleep(40)  # quota par minute : on attend
+                        continue
+                    break  # 404 (modèle inconnu), 400… : modèle suivant
+        raise RuntimeError(f"Gemini indisponible : {last}")
+
+    def _tempo(self, a: np.ndarray) -> np.ndarray:
+        if abs(self.tempo - 1.0) < 0.01:
+            return a
+        p = subprocess.run([self.ffmpeg, "-v", "error", "-f", "f32le", "-ar", str(self.sr), "-ac", "1", "-i", "-",
+                            "-filter:a", f"atempo={self.tempo}", "-f", "f32le", "-"], input=a.tobytes(),
+                           capture_output=True, check=True)
+        return np.frombuffer(p.stdout, dtype=np.float32).copy()
+
+
+ENGINES = {"kokoro": KokoroEngine, "piper": PiperEngine, "edge": EdgeEngine, "gemini": GeminiEngine}
 
 
 def load_config() -> dict:
@@ -179,6 +246,44 @@ def synthesize_all(engine, segs: list[dict]) -> tuple[np.ndarray, list[dict]]:
     return audio, segs
 
 
+def synthesize_whole(engine, segs: list[dict]) -> tuple[np.ndarray, list[dict]]:
+    """Une seule synthèse pour tout le texte, puis début/fin de chaque segment retrouvés par Whisper."""
+    import align
+    sr = engine.sr
+    t0 = time.time()
+    a = trim(engine.synth("\n".join(s["text"] for s in segs)), sr)
+    audio = np.concatenate([np.zeros(int(LEAD_S * sr), np.float32), a, np.zeros(int(TAIL_S * sr), np.float32)])
+    total = len(audio) / sr
+    log(f"  [{engine.name}] {len(segs)} segments, {total:.1f} s, calcul {time.time() - t0:.1f} s")
+    model, _ = align.load_model()
+    import soundfile as _sf
+    with tempfile.TemporaryDirectory() as td:
+        wav = Path(td, "v.wav")
+        _sf.write(wav, audio, sr, subtype="PCM_16")
+        pcm = subprocess.run([ffmpeg_bin(), "-v", "error", "-i", str(wav), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                             capture_output=True, check=True).stdout
+    res, _ = model.transcribe(np.frombuffer(pcm, dtype=np.float32), language="fr", word_timestamps=True, beam_size=1,
+                              condition_on_previous_text=False)
+    heard = [{"word": w.word.strip(), "start": w.start, "end": w.end, "k": align.key(w.word)}
+             for s in res for w in (s.words or []) if align.key(w.word)]
+    for i, s in enumerate(segs):
+        s.update(index=i, start=0.0, end=total)
+    toks = align.script_tokens(segs)
+    align.transfer_timings(toks, heard, segs)
+    for i, s in enumerate(segs):
+        ts = [t for t in toks if t["seg"] == i]
+        s["start"], s["end"] = round(ts[0]["start"], 3), round(ts[-1]["end"], 3)
+    for i in range(1, len(segs)):  # ordre strict, même si Whisper s'est trompé
+        segs[i]["start"] = max(segs[i]["start"], segs[i - 1]["start"] + 0.2)
+        segs[i - 1]["end"] = min(segs[i - 1]["end"], segs[i]["start"])
+    for i, s in enumerate(segs):
+        s["scene_end"] = segs[i + 1]["start"] if i + 1 < len(segs) else round(total, 3)
+        s["scene_start"] = 0.0 if i == 0 else s["start"]
+        s["duration"] = round(s["scene_end"] - s["scene_start"], 3)
+    peak = float(np.max(np.abs(audio))) or 1.0
+    return (audio / peak * 0.89).astype(np.float32), segs
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--script", required=True)
@@ -210,7 +315,7 @@ def main() -> None:
             log(f"Moteur TTS : {name} ({voices.get(name, 'voix par défaut')}, débit {speed})")
             t0 = time.time()
             engine = ENGINES[name](speed, voices.get(name))
-            audio, segs = synthesize_all(engine, build_segments(script))
+            audio, segs = (synthesize_whole if name == "gemini" else synthesize_all)(engine, build_segments(script))
             log(f"Voix générée avec {name} en {time.time() - t0:.1f}s")
             break
         except Exception as e:
