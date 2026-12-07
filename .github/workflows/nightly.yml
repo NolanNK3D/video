@@ -89,14 +89,18 @@ jobs:
           git commit -m "Sujets : mise à jour du lot de nuit"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
 
-      - name: Vidéos pour TikTok (à télécharger, 3 jours)
+      - name: Vidéos pour TikTok (onglet Releases du dépôt, 7 derniers jours)
         if: always()
         continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with:
-          name: videos-${{ github.run_number }}
-          path: |
-            output/a_poster_tiktok/
-            output/runs/*/pipeline.log
-          retention-days: 3
-          if-no-files-found: ignore
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          files=(output/a_poster_tiktok/*.mp4 output/a_poster_tiktok/*.txt)
+          [ ${#files[@]} -eq 0 ] && { echo "Aucune vidéo à publier"; exit 0; }
+          tag="videos-$(date -u +%Y%m%d-%H%M)"
+          gh release create "$tag" "${files[@]}" --title "Vidéos du $(date -u +%d/%m/%Y)" \
+            --notes "MP4 + légende (.txt) à poster sur TikTok. Supprimé automatiquement après 7 jours."
+          # ménage : on garde les 7 dernières
+          gh release list --limit 100 --json tagName --jq '.[].tagName' | grep '^videos-' | sort -r | tail -n +8 | \
+            while read t; do gh release delete "$t" --yes --cleanup-tag; done
