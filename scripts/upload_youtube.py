@@ -21,14 +21,14 @@ import random
 import time
 from pathlib import Path
 
-from common import SECRETS, emit, fail, log, read_json
+from common import CHANNEL, SECRETS, emit, fail, log, read_json
 
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",
 ]
 CLIENT_SECRET = SECRETS / "client_secret.json"
-TOKEN = SECRETS / "youtube_token.json"
+TOKEN = SECRETS / (f"youtube_token_{CHANNEL}.json" if CHANNEL else "youtube_token.json")  # un jeton par chaîne
 CATEGORIES = {"explication": "27", "histoire": "27", "ville": "24"}  # 27 = Éducation (24 = Divertissement)
 RETRIABLE_STATUS = {500, 502, 503, 504}
 
