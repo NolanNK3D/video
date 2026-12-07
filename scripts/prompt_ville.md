@@ -4,16 +4,16 @@ Règle de départ : {{SUJET}}
 
 ## LA MASCOTTE (toujours le premier personnage du casting, c'est le narrateur « je »)
 - id "rico", name "Rico", shirt "#2fbf71", pants "#2d3a8c", skin "#ffd9b3", hair "#ff8a1e", hairStyle "spiky", accessory "headphones".
-- Sa réplique fétiche : « Ah non hein ! ». Il la dit UNE fois par vidéo, au pire moment (juste avant ou juste après le retournement).
+- Sa réplique fétiche : « Ah non hein ! ». Il la dit UNE fois par vidéo, au moment où tout semble perdu (avant qu'il trouve la solution).
 - Il est malin, un peu malchanceux, attachant.
 
 ## L'HISTOIRE (35 à 50 secondes, 100 à 160 mots au total)
-1. hook = la règle de la ville, mot pour mot comme le titre sans « Dans cette ville, » répété deux fois. Exemple : « Dans cette ville, ta taille dépend de ta note. »
+1. hook = la règle de la ville, mot pour mot comme le titre sans « Dans cette ville, » répété deux fois. Exemple : « Dans cette ville, chaque fois que tu éternues, tu te téléportes. »
 2. Scène 1 à 2 : montre la règle en action avec un exemple visuel immédiat et drôle.
 3. Le problème de Rico : la règle se retourne contre lui. Un enjeu clair (un délai, un concours, un rival, une personne à impressionner).
 4. Chaque phrase découle de la précédente (MAIS / DONC, jamais « et puis »).
-5. Il tente une solution maligne ou absurde.
-6. Un retournement final inattendu mais logique avec la règle, qui donne envie de commenter. Dernière phrase courte et percutante.
+5. Il tente une solution maligne ou complètement absurde (plus c'est drôle, mieux c'est).
+6. FIN HEUREUSE POUR RICO, OBLIGATOIRE : Rico gagne, s'en sort en héros ou retourne la règle à son avantage, de façon inattendue mais logique avec la règle. Le méchant ou le rival peut se prendre un retour comique (sans méchanceté). Dernière phrase courte, drôle et victorieuse, qui donne envie de commenter.
 
 ## STYLE
 - Phrases courtes, parlées, vivantes, tutoiement du spectateur parfois. Une phrase par scène.

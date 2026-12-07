@@ -166,7 +166,7 @@
          },
          "label": {
           "type": "string",
-          "description": "Étiquette au-dessus de la tête, 1 à 12 caractères (ex. 18/20, 1 M 90, 3 €, 99 ANS) ; vide si inutile"
+          "description": "Étiquette au-dessus de la tête, 1 à 12 caractères (ex. 99 ANS, 3 €, x2, LVL 5, 1 M 90) ; vide si inutile"
          },
          "labelColor": {
           "type": "string",
@@ -303,7 +303,7 @@
           },
           "label": {
            "type": "string",
-           "description": "Étiquette au-dessus de la tête, 1 à 12 caractères (ex. 18/20, 1 M 90, 3 €, 99 ANS) ; vide si inutile"
+           "description": "Étiquette au-dessus de la tête, 1 à 12 caractères (ex. 99 ANS, 3 €, x2, LVL 5, 1 M 90) ; vide si inutile"
           },
           "labelColor": {
            "type": "string",

@@ -54,13 +54,23 @@ Règles :
 
 PROMPT_VILLE = """Propose {count} règles de ville absurdes pour des YouTube Shorts « Dans cette ville » en français.
 
-Chaque sujet commence par « Dans cette ville, » et énonce UNE règle absurde, visuelle et drôle, comprise en une seconde,
-qui crée des situations et un retournement possible. Exemples de forme (ne les reprends pas) :
-« Dans cette ville, ta taille dépend de ta note », « Dans cette ville, chaque mensonge te fait vieillir d'un an ».
+Chaque sujet commence par « Dans cette ville, » et énonce UNE règle absurde, FUN et surprenante, comprise en une seconde,
+qui donne envie de savoir ce qui va se passer. Il faut que ça fasse rire ou rêver, pas une règle « scolaire » ou banale.
+Exemples du NIVEAU attendu (ne les reprends pas) :
+« Dans cette ville, chaque fois que tu éternues, tu te téléportes »,
+« Dans cette ville, les chiens sont les patrons et les humains les animaux de compagnie »,
+« Dans cette ville, tout ce que tu dessines devient réel pendant une heure »,
+« Dans cette ville, quand tu danses, la gravité disparaît ».
 
 Règles :
-- Visible à l'écran (taille, âge, couleur, chiffre au-dessus de la tête, objet qui apparaît, argent, vitesse…).
-- Lié à la vie d'un jeune : école, famille, amis, sport, argent de poche, téléphone, anniversaire, cantine…
+- INTERDIT : notes, école, devoirs, taille qui dépend d'un chiffre, règles trop proches de ça.
+- Thèmes à privilégier : super-pouvoirs absurdes, gravité, âge, taille, danse, rire, chance, vitesse, popularité,
+  fêtes, sport délirant, rôles inversés (enfants qui dirigent, grands-parents champions…), concours, anniversaires.
+- La vidéo ne montre QUE des personnages humains en blocs dans 6 décors (rue, parc, salle de classe, maison, magasin, stade),
+  avec des étiquettes au-dessus des têtes. L'effet de la règle doit donc se voir SUR LES GENS : ils rétrécissent, deviennent
+  géants, sautent très haut, dansent sans pouvoir s'arrêter, rient, pleurent, tombent, courent, changent d'âge, de niveau,
+  de score, de super-pouvoir (affiché en étiquette)…
+- INTERDIT : animaux, monstres, nourriture vivante, véhicules, objets magiques visibles, météo : on ne peut pas les dessiner.
 - Tout public, pas de violence, pas de marques ni de noms de jeux vidéo.
 - type = "ville" pour tous.
 - Varie fortement les idées. N'en reprends AUCUNE de cette liste :
