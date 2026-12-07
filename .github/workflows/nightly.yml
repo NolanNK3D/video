@@ -30,7 +30,7 @@ jobs:
         include:
           - channel: ""        # Minute Mystère : 9h et 18h
             count: "2"
-          - channel: "ville"   # Rico Cubik : 1 histoire longue (~75 s) à 18h, comme les chaînes qui marchent
+          - channel: "ville"   # Rico Cubik : 1 histoire d'1 min à 17h30
             count: "1"
     env:
       VF_CHANNEL: ${{ matrix.channel }}
