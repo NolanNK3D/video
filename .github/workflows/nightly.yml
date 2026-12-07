@@ -30,8 +30,8 @@ jobs:
         include:
           - channel: ""        # Minute Mystère : 9h et 18h
             count: "2"
-          - channel: "ville"   # Rico Cubik : 9h et 18h
-            count: "2"
+          - channel: "ville"   # Rico Cubik : 1 histoire longue (~75 s) à 18h, comme les chaînes qui marchent
+            count: "1"
     env:
       VF_CHANNEL: ${{ matrix.channel }}
       VF_VIDEOS_PER_NIGHT: ${{ github.event.inputs.count || matrix.count }}
@@ -117,8 +117,6 @@ jobs:
         run: |
           n="$VF_VIDEOS_PER_NIGHT"
           if [ "${{ github.event_name }}" = "push" ]; then n=$(grep -o '^[0-9]\+' .github/run-now | head -1); fi
-          # économie de minutes GitHub : le 10 et le 25 du mois, 1 seule vidéo Rico Cubik
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$VF_CHANNEL" = "ville" ] && [[ "$(date -u +%d)" =~ ^(10|25)$ ]]; then n=1; fi
           python scripts/nightly.py --count "${n:-2}"
 
       - name: Enregistrer sujets.csv

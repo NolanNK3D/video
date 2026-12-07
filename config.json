@@ -24,6 +24,14 @@
     "publish_hours": [
       9,
       18
+    ],
+    "publish_hours_ville": [
+      18
     ]
+  },
+  "mix": {
+    "channel_ville": {
+      "music_lufs": -22
+    }
   }
 }

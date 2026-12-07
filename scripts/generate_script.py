@@ -54,11 +54,11 @@ def validate_ville(stdout: str) -> dict:
     if "rico" not in cast:
         errs.append("le casting doit commencer par la mascotte rico")
     scenes = d.get("scenes", [])
-    if not 7 <= len(scenes) <= 14:
-        errs.append(f"{len(scenes)} scènes (attendu 8 à 13)")
+    if not 12 <= len(scenes) <= 26:
+        errs.append(f"{len(scenes)} scènes (attendu 14 à 24)")
     words = len(d.get("hook", "").split()) + sum(len(s.get("voiceover_text", "").split()) for s in scenes)
-    if not 85 <= words <= 185:
-        errs.append(f"{words} mots au total (attendu 100 à 160)")
+    if not 170 <= words <= 290:
+        errs.append(f"{words} mots au total (attendu 200 à 260)")
     stages = [d.get("ville", {}).get("hook_stage", {})] + [s.get("stage", {}) for s in scenes]
     for i, st in enumerate(stages):
         bad = [a.get("id") for a in st.get("actors", []) if a.get("id") not in cast]

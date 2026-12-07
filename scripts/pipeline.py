@@ -86,7 +86,7 @@ def do_step(step: str, run: Path) -> dict:
     elif step == "voice":
         res = run_tool(run, step, [PY, s("tts.py"), "--script", str(run / "script.json"), "--out", str(run)], 900)
     elif step == "render":
-        res = run_tool(run, step, [PY, s("render.py"), "--dir", str(run)], 1800)
+        res = run_tool(run, step, [PY, s("render.py"), "--dir", str(run)], 3600)
     elif step == "mix":
         res = run_tool(run, step, [PY, s("mix.py"), "--video", str(run / "video.mp4"), "--voice",
                                    str(run / "voice.wav"), "--out", str(final), "--type", topic["type"]], 600)

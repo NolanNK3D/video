@@ -28,7 +28,9 @@ DEFAULTS = {"voice_lufs": -14, "music_lufs": -27, "duck_threshold": 0.08, "duck_
 def cfg() -> dict:
     p = ROOT / "config.json"
     c = read_json(p).get("mix", {}) if p.exists() else {}
-    return {**DEFAULTS, **c}
+    c = {**DEFAULTS, **c}
+    from common import CHANNEL
+    return {**c, **c.get(f"channel_{CHANNEL}", {})} if CHANNEL else c  # réglages propres à une chaîne
 
 
 def probe_duration(path: Path) -> float:

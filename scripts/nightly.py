@@ -56,7 +56,7 @@ def main() -> None:
         log(f"\n########## Vidéo {i}/{args.count} ##########")
         t0 = time.time()
         os.environ["VF_SLOT"] = str(i - 1)  # créneau de mise en ligne (8h, 12h, 18h…)
-        res = run([py, str(SCRIPTS / "pipeline.py"), "all"], 3600)
+        res = run([py, str(SCRIPTS / "pipeline.py"), "all"], 5400)
         dt = round((time.time() - t0) / 60, 1)
         if res.get("ok") and res.get("found") is False:
             lines.append(f"- {i}. aucun sujet « à faire »")

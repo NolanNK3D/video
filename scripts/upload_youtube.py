@@ -34,12 +34,17 @@ CATEGORIES = {"explication": "27", "histoire": "27", "ville": "24"}  # 27 = Édu
 RETRIABLE_STATUS = {500, 502, 503, 504}
 # hashtags ajoutés à chaque vidéo, en plus de ceux écrits par Claude
 CHANNEL_TAGS = {"": ["#shorts", "#minutemystere", "#lesavaistu", "#histoirevraie"],
-                "ville": ["#shorts", "#danscetteville", "#ricocubik", "#animation", "#histoiredrole"]}
+                "ville": ["#danscetteville", "#histoire", "#roblox", "#animation", "#storytime", "#pourtoi", "#fyp",
+                          "#ricocubik"]}
+# musiques de assets/music/ville : Kevin MacLeod, licence CC BY 4.0 (crédit obligatoire)
+MUSIC_CREDIT = {"ville": "Musique : Kevin MacLeod (incompetech.com), licence CC BY 4.0"}
 
 
 def publish_at() -> str | None:
     """Heure de mise en ligne programmée (config youtube.publish_hours, heure de Paris), selon VF_SLOT."""
-    hours = load_cfg().get("publish_hours")
+    cfg = load_cfg()
+    hours = cfg.get(f"publish_hours_{CHANNEL}") if CHANNEL else None
+    hours = hours or cfg.get("publish_hours")
     if not hours:
         return None
     from datetime import datetime, timedelta
@@ -132,8 +137,13 @@ def upload(video: Path, script: dict, privacy: str, synthetic: bool) -> dict:
             seen.add(h.lower())
             hts.append(h)
     tags = [h.lstrip("#") for h in hts]
-    hashtags = " ".join(hts[:8])
-    description = f"{script.get('description', '').strip()}\n\n{hashtags}".strip()
+    if CHANNEL == "ville":  # même ordre que les chaînes qui marchent : 5 fixes, 1 thème, #pourtoi #fyp
+        core = CHANNEL_TAGS["ville"]
+        theme = [h for h in hts if h.lower() not in {c.lower() for c in core} and h.lower() != "#shorts"][:2]
+        hts = core[:5] + theme + core[5:7]
+    hashtags = " ".join(hts[:9])
+    credit = MUSIC_CREDIT.get(CHANNEL, "")
+    description = "\n\n".join(x for x in (script.get("description", "").strip(), hashtags, credit) if x)
     title = script["title"].replace("<", "").replace(">", "")
     emo = "".join(script.get("title_emojis", "").split())[:8]  # emojis seulement dans le titre YouTube, pas dans la vidéo
     if emo and not any(ord(c) > 0x2500 for c in title[-3:]):

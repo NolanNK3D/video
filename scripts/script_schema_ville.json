@@ -207,7 +207,7 @@
   },
   "scenes": {
    "type": "array",
-   "description": "8 à 13 scènes (une phrase dite chacune), dans l'ordre",
+   "description": "14 à 22 scènes (une phrase dite chacune), dans l'ordre",
    "items": {
     "type": "object",
     "properties": {
@@ -347,14 +347,14 @@
   },
   "description": {
    "type": "string",
-   "description": "Description YouTube, 1 à 3 phrases + question pour les commentaires"
+   "description": "2-3 phrases à la 1re personne qui s'arrêtent sur un mystère (… 👀), ligne vide, puis « Et toi, … ? »"
   },
   "hashtags": {
    "type": "array",
    "items": {
     "type": "string"
    },
-   "description": "3 à 6 hashtags avec #, dont #danscetteville et #shorts"
+   "description": "1 ou 2 hashtags du thème précis de la vidéo, avec #, sans accents"
   }
  },
  "required": [

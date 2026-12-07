@@ -11,13 +11,21 @@ Règle de départ : {{SUJET}}
 Si la règle s'applique à tout le monde, le plus fort est souvent que Rico soit L'EXCEPTION (« …sauf moi ») ou celui à qui
 la règle arrive en premier (« …et le géant, c'est moi »). Le spectateur doit se demander : pourquoi lui ?
 
-## L'HISTOIRE (35 à 50 secondes, 100 à 160 mots au total)
-1. hook = la règle de la ville, mot pour mot comme le titre sans « Dans cette ville, » répété deux fois. Exemple : « Dans cette ville, chaque fois que tu éternues, tu te téléportes. »
-2. Scène 1 à 2 : montre la règle en action avec un exemple visuel immédiat et drôle.
-3. Le problème de Rico : la règle se retourne contre lui. Un enjeu clair (un délai, un concours, un rival, une personne à impressionner).
-4. Chaque phrase découle de la précédente (MAIS / DONC, jamais « et puis »).
-5. Il tente une solution maligne ou complètement absurde (plus c'est drôle, mieux c'est).
-6. FIN HEUREUSE POUR RICO, OBLIGATOIRE : Rico gagne, s'en sort en héros ou retourne la règle à son avantage, de façon inattendue mais logique avec la règle. Le méchant ou le rival peut se prendre un retour comique (sans méchanceté). Dernière phrase courte, drôle et victorieuse, qui donne envie de commenter.
+## L'HISTOIRE (70 à 85 secondes, 200 à 260 mots au total, 14 à 22 scènes)
+Les vidéos « Dans cette ville » qui font des centaines de milliers de vues durent 75 à 95 s et suivent toutes ce schéma :
+1. hook = la règle, mot pour mot comme le titre. Exemple : « Dans cette ville, chaque fois que tu éternues, tu te téléportes. »
+2. Scènes 1 à 3 : la règle en action sur les gens, avec 2 ou 3 exemples visuels rapides et drôles (le maire, la voisine, le
+   bébé…), chacun avec une étiquette au-dessus de la tête.
+3. Scène 3 ou 4 : « Moi, … » : la situation PERSONNELLE et injuste de Rico face à la règle (l'exception, le pire score…).
+   Exemple de ton : « Moi, je n'ai jamais dit non de toute ma vie… alors tout le monde profite de moi. »
+4. Boucles de curiosité : toutes les 3 ou 4 phrases, une relance qui donne envie de rester (« Jusqu'au jour où… »,
+   « Mais ce que personne ne savait… », « Et là, j'ai compris un truc… »). Le spectateur doit toujours attendre une réponse.
+5. Un enjeu clair et de plus en plus grand (un rival, un concours, le maire, toute la ville qui regarde). Chaque phrase
+   découle de la précédente (MAIS / DONC, jamais « et puis »).
+6. Rico tente une solution maligne ou complètement absurde, ça rate d'abord (« Ah non hein ! »), puis il trouve LA bonne idée.
+7. FIN HEUREUSE POUR RICO, OBLIGATOIRE, avec un retournement final inattendu mais logique avec la règle (il devient le héros,
+   le maire, le plus riche, il retourne la règle à son avantage). Le rival peut se prendre un retour comique sans méchanceté.
+   Dernière phrase courte, drôle ou touchante, qui donne envie de commenter.
 
 ## STYLE
 - Phrases courtes, parlées, vivantes, tutoiement du spectateur parfois. Une phrase par scène.
@@ -35,6 +43,10 @@ la règle arrive en premier (« …et le géant, c'est moi »). Le spectateur do
 ## SORTIE
 - title : la règle, commence par « Dans cette ville, », 45 à 75 caractères, SANS emoji.
 - title_emojis : exactement 2 emojis qui résument la règle et intriguent (ex. « 📱🦵 », « 😎📉 »).
-- description : 1 à 3 phrases + une question qui pousse à commenter.
-- hashtags : #danscetteville #shorts + 1 à 4 autres pertinents.
+- description : EXACTEMENT ce format (sans hashtags, ils sont ajoutés automatiquement) :
+  2 ou 3 phrases à la 1re personne qui racontent le début et s'arrêtent sur un mystère, terminées par « … 👀 » ou un emoji,
+  puis une ligne vide, puis « Et toi, … ? » (une question simple liée à la règle, qui donne envie de répondre).
+  Exemple : « Ici, ton prénom, c'est ton salaire. Moi, je m'appelle Hop… et personne ne dit jamais Hop. Jusqu'au soir où
+  tout a basculé au vieux stade 👀\n\nEt toi, ton prénom te rapporterait combien ? »
+- hashtags : 1 ou 2 hashtags du THÈME précis de la vidéo (ex. #prenom, #selfie), sans accents.
 - on_screen_text : chaîne vide.
