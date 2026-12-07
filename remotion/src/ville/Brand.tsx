@@ -72,7 +72,7 @@ export const Banner: React.FC = () => (
     {/* zone sûre YouTube (visible sur tous les écrans) : 1546x423 au centre */}
     <div style={{position: 'absolute', left: 507, top: 520, width: 1546, textAlign: 'center'}}>
       <div style={{fontFamily: FONT, fontSize: 190, lineHeight: 1, color: 'white', WebkitTextStroke: `22px ${INK}`, paintOrder: 'stroke fill', textShadow: `0 12px 0 ${INK}`}}>
-        RICO CUBIC
+        RICO CUBIK
       </div>
     </div>
     <div style={{position: 'absolute', left: 507, top: 745, width: 1546, display: 'flex', justifyContent: 'center'}}>
