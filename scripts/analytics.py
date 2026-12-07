@@ -28,12 +28,10 @@ def main() -> None:
     uploads = ch["contentDetails"]["relatedPlaylists"]["uploads"]
     ids = [it["contentDetails"]["videoId"] for it in
            yt.playlistItems().list(part="contentDetails", playlistId=uploads, maxResults=50).execute().get("items", [])]
-    if not ids:
-        emit({"ok": True, "videos": 0})
-        return
     now = datetime.now(timezone.utc)
     videos = {}
-    for v in yt.videos().list(part="snippet,statistics,status", id=",".join(ids)).execute().get("items", []):
+    items = yt.videos().list(part="snippet,statistics,status", id=",".join(ids)).execute().get("items", []) if ids else []
+    for v in items:
         pub = datetime.fromisoformat(v["snippet"]["publishedAt"].replace("Z", "+00:00"))
         if v["status"].get("privacyStatus") != "public" or now - pub < timedelta(hours=48):
             continue
@@ -46,21 +44,22 @@ def main() -> None:
         }
 
     retention = False
-    if videos and creds.has_scopes([ANALYTICS_SCOPE]):
+    if not creds.has_scopes([ANALYTICS_SCOPE]):
+        log("Jeton sans accès Analytics (relancer --auth) : seulement vues/likes")
+    else:
         try:
             ya = build("youtubeAnalytics", "v2", credentials=creds, cache_discovery=False)
             r = ya.reports().query(ids="channel==MINE", startDate=(now - timedelta(days=90)).strftime("%Y-%m-%d"),
-                                   endDate=now.strftime("%Y-%m-%d"), dimensions="video",
+                                   endDate=now.strftime("%Y-%m-%d"), dimensions="video", sort="-views",
                                    metrics="views,averageViewPercentage,averageViewDuration,subscribersGained",
-                                   filters="video==" + ",".join(list(videos)[:200]), maxResults=200).execute()
+                                   maxResults=200).execute()
             for vid, _views, pct, dur, subs in r.get("rows", []):
                 if vid in videos:
                     videos[vid].update(retention_pct=round(pct, 1), avg_seconds=round(dur), subs_gained=int(subs))
             retention = True
+            log(f"Accès Analytics OK ({len(r.get('rows', []))} ligne(s))")
         except Exception as e:
-            log(f"API Analytics indisponible ({str(e)[:200]}) : seulement vues/likes")
-    else:
-        log("Jeton sans accès Analytics (relancer --auth) : seulement vues/likes")
+            log(f"API Analytics indisponible ({str(e)[:300]}) : seulement vues/likes")
 
     def score(v):  # vues, pondérées par la rétention et l'engagement quand on les a
         s = v["views"] * (1 + 10 * (v["likes"] + 2 * v["comments"]) / max(v["views"], 1))
