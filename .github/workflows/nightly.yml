@@ -52,6 +52,11 @@ jobs:
             want=""; grep -qi "ville" .github/run-now && want="ville"
             [ "$want" = "$VF_CHANNEL" ] || { echo "SKIP=1" >> "$GITHUB_ENV"; echo "Chaîne non demandée : rien à faire"; }
           fi
+          # créneau de secours (3h47) : si le lot du jour est déjà fait, on s'arrête avant toute installation
+          marker="last_batch${VF_CHANNEL:+_$VF_CHANNEL}.txt"
+          if [ -n "$VF_SKIP_IF_DONE_TODAY" ] && [ "$(cat "$marker" 2>/dev/null)" = "$(date -u +%F)" ]; then
+            echo "Lot du jour déjà fait"; echo "SKIP=1" >> "$GITHUB_ENV"
+          fi
           if [ "$VF_CHANNEL" = "ville" ] && [ "$YOUTUBE_TOKEN_JSON" = "absent" ]; then
             echo "::notice::Secret YOUTUBE_TOKEN_RICO_CUBIK absent : chaîne Rico Cubik ignorée"; echo "SKIP=1" >> "$GITHUB_ENV"
           fi
@@ -112,6 +117,8 @@ jobs:
         run: |
           n="$VF_VIDEOS_PER_NIGHT"
           if [ "${{ github.event_name }}" = "push" ]; then n=$(grep -o '^[0-9]\+' .github/run-now | head -1); fi
+          # économie de minutes GitHub : le 10 et le 25 du mois, 1 seule vidéo Rico Cubik
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$VF_CHANNEL" = "ville" ] && [[ "$(date -u +%d)" =~ ^(10|25)$ ]]; then n=1; fi
           python scripts/nightly.py --count "${n:-2}"
 
       - name: Enregistrer sujets.csv

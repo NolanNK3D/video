@@ -129,15 +129,27 @@ def finalize(toks: list[dict], segs: list[dict]) -> list[dict]:
     return out
 
 
-def run(run_dir) -> dict:
-    run_dir = Path(run_dir)
-    meta = read_json(run_dir / "segments.json")
-    segs = meta["segments"]
-    wav = run_dir / "voice.wav"
+_MODEL = None
+_HEARD: dict[str, list[dict]] = {}  # empreinte du fichier audio -> mots entendus (évite 2 transcriptions)
 
-    model, device = load_model()
+
+def model_once():
+    global _MODEL
+    if _MODEL is None:
+        _MODEL = load_model()
+    return _MODEL
+
+
+def transcribe(wav: Path, texts: list[str]) -> list[dict]:
+    """Mots entendus par Whisper dans wav (résultat mis en cache : même fichier = même résultat)."""
+    import hashlib
+    digest = hashlib.sha256(Path(wav).read_bytes()).hexdigest() + str(hash(tuple(texts)))
+    if digest in _HEARD:
+        log("Transcription : réutilisée (déjà faite pour ce fichier)")
+        return _HEARD[digest]
+    model, _ = model_once()
     t0 = time.time()
-    prompt = " ".join(s["text"] for s in segs)[:800]  # aide Whisper à reconnaître le vocabulaire
+    prompt = " ".join(texts)[:800]  # aide Whisper à reconnaître le vocabulaire
     # Décodage par ffmpeg (16 kHz mono) plutôt que par PyAV : évite les incompatibilités de versions.
     pcm = subprocess.run([ffmpeg_bin(), "-v", "error", "-i", str(wav), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
                          capture_output=True, check=True).stdout
@@ -148,6 +160,17 @@ def run(run_dir) -> dict:
     heard = [{"word": w.word.strip(), "start": w.start, "end": w.end, "k": key(w.word)}
              for s in result for w in (s.words or []) if key(w.word)]
     log(f"Transcription : {len(heard)} mots en {time.time() - t0:.1f}s")
+    _HEARD[digest] = heard
+    return heard
+
+
+def run(run_dir) -> dict:
+    run_dir = Path(run_dir)
+    meta = read_json(run_dir / "segments.json")
+    segs = meta["segments"]
+    wav = run_dir / "voice.wav"
+    _, device = model_once()
+    heard = transcribe(wav, [s["text"] for s in segs])
 
     toks = script_tokens(segs)
     transfer_timings(toks, heard, segs)

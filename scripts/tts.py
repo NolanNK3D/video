@@ -255,17 +255,13 @@ def synthesize_whole(engine, segs: list[dict]) -> tuple[np.ndarray, list[dict]]:
     audio = np.concatenate([np.zeros(int(LEAD_S * sr), np.float32), a, np.zeros(int(TAIL_S * sr), np.float32)])
     total = len(audio) / sr
     log(f"  [{engine.name}] {len(segs)} segments, {total:.1f} s, calcul {time.time() - t0:.1f} s")
-    model, _ = align.load_model()
-    import soundfile as _sf
+    peak = float(np.max(np.abs(audio))) or 1.0
+    audio = (audio / peak * 0.89).astype(np.float32)
+    # Même fichier que le voice.wav final : l'alignement des sous-titres réutilisera cette transcription.
     with tempfile.TemporaryDirectory() as td:
         wav = Path(td, "v.wav")
-        _sf.write(wav, audio, sr, subtype="PCM_16")
-        pcm = subprocess.run([ffmpeg_bin(), "-v", "error", "-i", str(wav), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
-                             capture_output=True, check=True).stdout
-    res, _ = model.transcribe(np.frombuffer(pcm, dtype=np.float32), language="fr", word_timestamps=True, beam_size=1,
-                              condition_on_previous_text=False)
-    heard = [{"word": w.word.strip(), "start": w.start, "end": w.end, "k": align.key(w.word)}
-             for s in res for w in (s.words or []) if align.key(w.word)]
+        sf.write(wav, audio, sr, subtype="PCM_16")
+        heard = align.transcribe(wav, [s["text"] for s in segs])
     for i, s in enumerate(segs):
         s.update(index=i, start=0.0, end=total)
     toks = align.script_tokens(segs)
@@ -280,8 +276,7 @@ def synthesize_whole(engine, segs: list[dict]) -> tuple[np.ndarray, list[dict]]:
         s["scene_end"] = segs[i + 1]["start"] if i + 1 < len(segs) else round(total, 3)
         s["scene_start"] = 0.0 if i == 0 else s["start"]
         s["duration"] = round(s["scene_end"] - s["scene_start"], 3)
-    peak = float(np.max(np.abs(audio))) or 1.0
-    return (audio / peak * 0.89).astype(np.float32), segs
+    return audio, segs
 
 
 def main() -> None:
