@@ -12,7 +12,7 @@ import argparse
 import json
 import subprocess
 
-from common import SCRIPTS, emit, fail, log, norm
+from common import CHANNEL, SCRIPTS, emit, fail, log, norm
 from generate_script import claude_bin
 from pick_topic import TYPES, load, save
 
@@ -25,7 +25,7 @@ SCHEMA = {
                 "type": "object",
                 "properties": {
                     "sujet": {"type": "string", "description": "Sujet précis et intrigant, 4 à 14 mots"},
-                    "type": {"type": "string", "enum": sorted(TYPES)},
+                    "type": {"type": "string", "enum": ["ville"] if CHANNEL == "ville" else ["explication", "histoire"]},
                 },
                 "required": ["sujet", "type"],
                 "additionalProperties": False,
@@ -52,6 +52,22 @@ Règles :
 """
 
 
+PROMPT_VILLE = """Propose {count} règles de ville absurdes pour des YouTube Shorts « Dans cette ville » en français.
+
+Chaque sujet commence par « Dans cette ville, » et énonce UNE règle absurde, visuelle et drôle, comprise en une seconde,
+qui crée des situations et un retournement possible. Exemples de forme (ne les reprends pas) :
+« Dans cette ville, ta taille dépend de ta note », « Dans cette ville, chaque mensonge te fait vieillir d'un an ».
+
+Règles :
+- Visible à l'écran (taille, âge, couleur, chiffre au-dessus de la tête, objet qui apparaît, argent, vitesse…).
+- Lié à la vie d'un jeune : école, famille, amis, sport, argent de poche, téléphone, anniversaire, cantine…
+- Tout public, pas de violence, pas de marques ni de noms de jeux vidéo.
+- type = "ville" pour tous.
+- Varie fortement les idées. N'en reprends AUCUNE de cette liste :
+{existing}
+"""
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--min", type=int, default=6)
@@ -66,7 +82,7 @@ def main() -> None:
         return
 
     existing = "\n".join(f"- {r['sujet']}" for r in rows[-300:]) or "- (aucun)"
-    prompt = PROMPT.format(count=args.count, existing=existing)
+    prompt = (PROMPT_VILLE if CHANNEL == "ville" else PROMPT).format(count=args.count, existing=existing)
     log(f"{todo} sujet(s) à faire : demande de {args.count} nouveaux sujets à Claude")
     p = subprocess.run([claude_bin(), "-p", "--output-format", "json", "--json-schema", json.dumps(SCHEMA),
                         "--model", args.model, "--system-prompt-file", str(SCRIPTS / "prompt_system.md"),

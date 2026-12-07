@@ -29,7 +29,7 @@ SCOPES = [
 ]
 CLIENT_SECRET = SECRETS / "client_secret.json"
 TOKEN = SECRETS / "youtube_token.json"
-CATEGORIES = {"explication": "27", "histoire": "27"}  # 27 = Éducation (24 = Divertissement)
+CATEGORIES = {"explication": "27", "histoire": "27", "ville": "24"}  # 27 = Éducation (24 = Divertissement)
 RETRIABLE_STATUS = {500, 502, 503, 504}
 
 

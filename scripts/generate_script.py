@@ -18,7 +18,7 @@ import sys
 import time
 from pathlib import Path
 
-from common import ROOT, SCRIPTS, emit, fail, log, read_json
+from common import ROOT, SCRIPTS, emit, fail, log, read_json, write_json
 
 
 def claude_bin() -> str:
@@ -42,10 +42,44 @@ def ask_claude(prompt: str, schema: dict, model: str, system_file: Path, cwd: Pa
     return p.returncode, p.stdout, p.stderr
 
 
+def validate_ville(stdout: str) -> dict:
+    """Contrôles du format « Dans cette ville » (le schéma JSON fait déjà l'essentiel)."""
+    from validate_script import extract
+    try:
+        d = extract(stdout)
+    except Exception as e:
+        return {"ok": False, "errors": [f"JSON illisible : {e}"]}
+    errs: list[str] = []
+    cast = {c.get("id") for c in d.get("ville", {}).get("cast", [])}
+    if "rico" not in cast:
+        errs.append("le casting doit commencer par la mascotte rico")
+    scenes = d.get("scenes", [])
+    if not 7 <= len(scenes) <= 14:
+        errs.append(f"{len(scenes)} scènes (attendu 8 à 13)")
+    words = len(d.get("hook", "").split()) + sum(len(s.get("voiceover_text", "").split()) for s in scenes)
+    if not 85 <= words <= 185:
+        errs.append(f"{words} mots au total (attendu 100 à 160)")
+    stages = [d.get("ville", {}).get("hook_stage", {})] + [s.get("stage", {}) for s in scenes]
+    for i, st in enumerate(stages):
+        bad = [a.get("id") for a in st.get("actors", []) if a.get("id") not in cast]
+        if bad:
+            errs.append(f"scène {i} : personnages inconnus {bad}")
+        if not st.get("actors"):
+            errs.append(f"scène {i} : aucun personnage")
+        for a in st.get("actors", []):
+            a["scale"] = max(0.3, min(3.5, float(a.get("scale") or 1)))
+    if not d.get("title", "").lower().startswith("dans cette ville"):
+        errs.append("le titre doit commencer par « Dans cette ville, »")
+    if errs:
+        return {"ok": False, "errors": errs, "script": d}
+    d["type"] = "ville"
+    return {"ok": True, "script": d, "title": d["title"], "words": words}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--sujet", required=True)
-    ap.add_argument("--type", required=True, choices=["explication", "histoire"])
+    ap.add_argument("--type", required=True, choices=["explication", "histoire", "ville"])
     ap.add_argument("--out", required=True)
     ap.add_argument("--model", default="")
     ap.add_argument("--attempts", type=int, default=2)
@@ -56,8 +90,9 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     cfg = read_json(ROOT / "config.json").get("script", {}) if (ROOT / "config.json").exists() else {}
     model = args.model or cfg.get("model") or "sonnet"
-    schema = read_json(SCRIPTS / "script_schema.json")
-    base = (SCRIPTS / "prompt_script.md").read_text(encoding="utf-8-sig")
+    ville = args.type == "ville"
+    schema = read_json(SCRIPTS / ("script_schema_ville.json" if ville else "script_schema.json"))
+    base = (SCRIPTS / ("prompt_ville.md" if ville else "prompt_script.md")).read_text(encoding="utf-8-sig")
     base = base.replace("{{SUJET}}", args.sujet).replace("{{TYPE}}", args.type)
     script_path = out / "script.json"
 
@@ -78,6 +113,18 @@ def main() -> None:
         if code != 0 or not stdout.strip():
             errors = [f"échec de claude (code {code}) : {(stderr + ' ' + stdout).strip()[:400]}"]
             log(f"  {errors[0]}")
+            continue
+
+        if ville:
+            res = validate_ville(stdout)
+            if res.get("ok"):
+                write_json(script_path, res["script"])
+                log(f"  script valide : {res['words']} mots")
+                emit({"ok": True, "script": str(script_path), "title": res["title"], "words": res["words"],
+                      "attempts": attempt, "model": model})
+                return
+            errors = res["errors"]
+            previous = json.dumps(res.get("script"), ensure_ascii=False, indent=2) if res.get("script") else stdout
             continue
 
         v = subprocess.run([sys.executable, str(SCRIPTS / "validate_script.py"), "--in", str(raw), "--type", args.type,

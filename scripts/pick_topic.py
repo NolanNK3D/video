@@ -23,7 +23,7 @@ from datetime import datetime
 from common import RUNS, SUJETS_CSV, emit, fail, log, norm, slugify, write_json
 
 FIELDS = ["sujet", "type", "statut"]
-TYPES = {"explication", "histoire"}
+TYPES = {"explication", "histoire", "ville"}
 STATUTS = {"a faire": "à faire", "en cours": "en cours", "fait": "fait", "erreur": "erreur"}
 
 

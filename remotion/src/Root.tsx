@@ -4,6 +4,7 @@ import {getAudioDurationInSeconds} from '@remotion/media-utils';
 import {Cartoon} from './Cartoon';
 import {Explication} from './Explication';
 import {Histoire} from './Histoire';
+import {Ville} from './ville/Ville';
 import {FPS, H, W} from './common/layout';
 import type {VideoProps} from './types';
 import sample from './sample-props.json';
@@ -48,6 +49,16 @@ export const RemotionRoot: React.FC = () => (
     <Composition
       id="Cartoon"
       component={Cartoon}
+      width={W}
+      height={H}
+      fps={FPS}
+      durationInFrames={FPS * 30}
+      defaultProps={defaults}
+      calculateMetadata={calculateMetadata}
+    />
+    <Composition
+      id="Ville"
+      component={Ville}
       width={W}
       height={H}
       fps={FPS}

@@ -1,0 +1,366 @@
+{
+ "type": "object",
+ "properties": {
+  "title": {
+   "type": "string",
+   "description": "La règle de la ville, qui est aussi le titre : commence par « Dans cette ville, », 45 à 75 caractères"
+  },
+  "hook": {
+   "type": "string",
+   "description": "Première phrase dite : la règle de la ville, 6 à 14 mots"
+  },
+  "type": {
+   "type": "string",
+   "enum": [
+    "ville"
+   ]
+  },
+  "ville": {
+   "type": "object",
+   "properties": {
+    "cast": {
+     "type": "array",
+     "description": "2 à 4 personnages. Le PREMIER est le narrateur (« je ») et la mascotte de la chaîne.",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "description": "identifiant court en minuscules (ex. leo)"
+       },
+       "name": {
+        "type": "string"
+       },
+       "shirt": {
+        "type": "string",
+        "description": "Couleur #rrggbb"
+       },
+       "pants": {
+        "type": "string",
+        "description": "Couleur #rrggbb"
+       },
+       "skin": {
+        "type": "string",
+        "description": "Teinte de peau #rrggbb (varie : #ffd9b3, #f2c8a0, #c98b5a, #8d5a3b, #ffd23f…)"
+       },
+       "hair": {
+        "type": "string",
+        "description": "Couleur #rrggbb"
+       },
+       "hairStyle": {
+        "type": "string",
+        "enum": [
+         "short",
+         "long",
+         "spiky",
+         "cap",
+         "bald",
+         "bun"
+        ]
+       },
+       "accessory": {
+        "type": "string",
+        "enum": [
+         "none",
+         "glasses",
+         "crown",
+         "headphones",
+         "mustache"
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "name",
+       "shirt",
+       "pants",
+       "skin",
+       "hair",
+       "hairStyle",
+       "accessory"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "hook_stage": {
+     "type": "object",
+     "properties": {
+      "place": {
+       "type": "string",
+       "enum": [
+        "street",
+        "park",
+        "classroom",
+        "house",
+        "shop",
+        "stadium"
+       ]
+      },
+      "time": {
+       "type": "string",
+       "enum": [
+        "day",
+        "sunset",
+        "night"
+       ]
+      },
+      "shot": {
+       "type": "string",
+       "enum": [
+        "wide",
+        "medium",
+        "close",
+        "low",
+        "top"
+       ],
+       "description": "wide = tout le monde, close = visage (émotion), low = contre-plongée (personnage impressionnant), top = vue du dessus"
+      },
+      "focus": {
+       "type": "string",
+       "description": "id du personnage principal du plan"
+      },
+      "actors": {
+       "type": "array",
+       "description": "1 à 4 personnages présents",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string",
+          "description": "id d'un personnage du casting"
+         },
+         "action": {
+          "type": "string",
+          "enum": [
+           "idle",
+           "walk",
+           "run",
+           "jump",
+           "dance",
+           "wave",
+           "point",
+           "sit",
+           "fall",
+           "cry",
+           "laugh",
+           "shocked",
+           "think"
+          ]
+         },
+         "expr": {
+          "type": "string",
+          "enum": [
+           "happy",
+           "sad",
+           "shocked",
+           "angry",
+           "neutral",
+           "love",
+           "smug",
+           "scared"
+          ]
+         },
+         "scale": {
+          "type": "number",
+          "description": "Taille : 1 normal, 0.4 minuscule, 3 géant. Ne change que si la règle de la ville l'explique."
+         },
+         "label": {
+          "type": "string",
+          "description": "Étiquette au-dessus de la tête, 1 à 12 caractères (ex. 18/20, 1 M 90, 3 €, 99 ANS) ; vide si inutile"
+         },
+         "labelColor": {
+          "type": "string",
+          "description": "Couleur de l'étiquette : #2fbf71 (bon), #ff3b5c (mauvais), #ff9f43 (moyen), #4d96ff (neutre)"
+         }
+        },
+        "required": [
+         "id",
+         "action",
+         "expr",
+         "scale",
+         "label",
+         "labelColor"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "place",
+      "time",
+      "shot",
+      "focus",
+      "actors"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "cast",
+    "hook_stage"
+   ],
+   "additionalProperties": false
+  },
+  "scenes": {
+   "type": "array",
+   "description": "8 à 13 scènes (une phrase dite chacune), dans l'ordre",
+   "items": {
+    "type": "object",
+    "properties": {
+     "voiceover_text": {
+      "type": "string",
+      "description": "Une phrase dite par le narrateur, 5 à 22 mots"
+     },
+     "on_screen_text": {
+      "type": "string",
+      "description": "Vide"
+     },
+     "visual_hint": {
+      "type": "string",
+      "description": "Une phrase : ce qu'on voit"
+     },
+     "stage": {
+      "type": "object",
+      "properties": {
+       "place": {
+        "type": "string",
+        "enum": [
+         "street",
+         "park",
+         "classroom",
+         "house",
+         "shop",
+         "stadium"
+        ]
+       },
+       "time": {
+        "type": "string",
+        "enum": [
+         "day",
+         "sunset",
+         "night"
+        ]
+       },
+       "shot": {
+        "type": "string",
+        "enum": [
+         "wide",
+         "medium",
+         "close",
+         "low",
+         "top"
+        ],
+        "description": "wide = tout le monde, close = visage (émotion), low = contre-plongée (personnage impressionnant), top = vue du dessus"
+       },
+       "focus": {
+        "type": "string",
+        "description": "id du personnage principal du plan"
+       },
+       "actors": {
+        "type": "array",
+        "description": "1 à 4 personnages présents",
+        "items": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string",
+           "description": "id d'un personnage du casting"
+          },
+          "action": {
+           "type": "string",
+           "enum": [
+            "idle",
+            "walk",
+            "run",
+            "jump",
+            "dance",
+            "wave",
+            "point",
+            "sit",
+            "fall",
+            "cry",
+            "laugh",
+            "shocked",
+            "think"
+           ]
+          },
+          "expr": {
+           "type": "string",
+           "enum": [
+            "happy",
+            "sad",
+            "shocked",
+            "angry",
+            "neutral",
+            "love",
+            "smug",
+            "scared"
+           ]
+          },
+          "scale": {
+           "type": "number",
+           "description": "Taille : 1 normal, 0.4 minuscule, 3 géant. Ne change que si la règle de la ville l'explique."
+          },
+          "label": {
+           "type": "string",
+           "description": "Étiquette au-dessus de la tête, 1 à 12 caractères (ex. 18/20, 1 M 90, 3 €, 99 ANS) ; vide si inutile"
+          },
+          "labelColor": {
+           "type": "string",
+           "description": "Couleur de l'étiquette : #2fbf71 (bon), #ff3b5c (mauvais), #ff9f43 (moyen), #4d96ff (neutre)"
+          }
+         },
+         "required": [
+          "id",
+          "action",
+          "expr",
+          "scale",
+          "label",
+          "labelColor"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "required": [
+       "place",
+       "time",
+       "shot",
+       "focus",
+       "actors"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "voiceover_text",
+     "on_screen_text",
+     "visual_hint",
+     "stage"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "description": {
+   "type": "string",
+   "description": "Description YouTube, 1 à 3 phrases + question pour les commentaires"
+  },
+  "hashtags": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "3 à 6 hashtags avec #, dont #danscetteville et #shorts"
+  }
+ },
+ "required": [
+  "title",
+  "hook",
+  "type",
+  "ville",
+  "scenes",
+  "description",
+  "hashtags"
+ ],
+ "additionalProperties": false
+}

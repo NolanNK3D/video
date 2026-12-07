@@ -79,6 +79,8 @@ def do_step(step: str, run: Path) -> dict:
     if step == "script":
         res = run_tool(run, step, [PY, s("generate_script.py"), "--sujet", topic["sujet"], "--type", topic["type"],
                                    "--out", str(run)], 700)
+    elif step == "illustrate" and topic["type"] == "ville":
+        res = {"ok": True, "skipped": "format ville : décors 3D, pas d'illustrations"}
     elif step == "illustrate":
         res = run_tool(run, step, [PY, s("illustrate.py"), "--dir", str(run)], 1500)
     elif step == "voice":

@@ -1,0 +1,383 @@
+import React, {useMemo} from 'react';
+import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import type {Action, CastMember, Expr} from './types';
+
+// Personnage "en blocs" (design original) : pieds à y = 0, hauteur ~5,6 unités à l'échelle 1.
+const HEAD_Y = 4.85;
+const BLACK = '#1b1b1f';
+
+const geoCache: Record<string, RoundedBoxGeometry> = {};
+const rounded = (w: number, h: number, d: number, r: number) => {
+  const k = `${w}_${h}_${d}_${r}`;
+  if (!geoCache[k]) geoCache[k] = new RoundedBoxGeometry(w, h, d, 3, r);
+  return geoCache[k];
+};
+
+const Mat: React.FC<{color: string; emissive?: string}> = ({color, emissive}) => (
+  <meshStandardMaterial color={color} roughness={0.75} metalness={0} emissive={emissive ?? '#000000'} />
+);
+
+const Box: React.FC<{
+  size: [number, number, number];
+  pos?: [number, number, number];
+  rot?: [number, number, number];
+  color: string;
+  round?: number;
+  shadow?: boolean;
+}> = ({size, pos, rot, color, round, shadow = true}) => (
+  <mesh
+    position={pos}
+    rotation={rot}
+    castShadow={shadow}
+    receiveShadow={shadow}
+    geometry={round ? rounded(size[0], size[1], size[2], round) : undefined}
+  >
+    {round ? null : <boxGeometry args={size} />}
+    <Mat color={color} />
+  </mesh>
+);
+
+export type Pose = {
+  armL: [number, number, number];
+  armR: [number, number, number];
+  legL: number;
+  legR: number;
+  y: number; // saut / assis
+  rotX: number; // basculement du corps (chute)
+  rotY: number;
+  rotZ: number;
+  headX: number;
+  headZ: number;
+  dx: number;
+  dz: number;
+};
+
+const P0: Pose = {armL: [0, 0, 0.08], armR: [0, 0, -0.08], legL: 0, legR: 0, y: 0, rotX: 0, rotY: 0, rotZ: 0, headX: 0, headZ: 0, dx: 0, dz: 0};
+
+/** Pose du personnage pour une action, t = secondes depuis le début du plan. */
+export const poseFor = (action: Action, t: number, dur: number, phase: number): Pose => {
+  const p: Pose = {...P0, armL: [...P0.armL], armR: [...P0.armR]};
+  const s = Math.sin;
+  const breathe = s(t * 2.2 + phase) * 0.03;
+  p.y = breathe;
+  p.headZ = s(t * 1.3 + phase) * 0.04;
+  switch (action) {
+    case 'walk':
+    case 'run': {
+      const f = action === 'run' ? 11 : 7;
+      const a = action === 'run' ? 0.95 : 0.6;
+      p.legL = s(t * f + phase) * a;
+      p.legR = -p.legL;
+      p.armL = [-p.legL * 0.9, 0, 0.08];
+      p.armR = [p.legL * 0.9, 0, -0.08];
+      p.y = Math.abs(s(t * f + phase)) * (action === 'run' ? 0.35 : 0.15);
+      // avance vers la caméra pendant le plan
+      const span = action === 'run' ? 9 : 5;
+      p.dz = -span / 2 + Math.min(1, t / Math.max(dur, 0.5)) * span;
+      p.rotX = action === 'run' ? 0.15 : 0.04;
+      break;
+    }
+    case 'jump': {
+      const k = (t * 1.6 + phase) % 1;
+      p.y = Math.max(0, s(k * Math.PI)) * 3.2;
+      p.armL = [-2.8, 0, 0.3];
+      p.armR = [-2.8, 0, -0.3];
+      p.legL = p.y > 0.2 ? -0.5 : 0;
+      p.legR = p.y > 0.2 ? 0.3 : 0;
+      break;
+    }
+    case 'dance': {
+      const b = t * 6 + phase;
+      p.armL = [-2.6 + s(b) * 0.5, 0, 0.5 + s(b) * 0.3];
+      p.armR = [-2.6 - s(b) * 0.5, 0, -0.5 + s(b) * 0.3];
+      p.rotY = s(b * 0.5) * 0.5;
+      p.rotZ = s(b) * 0.12;
+      p.y = Math.abs(s(b)) * 0.4;
+      p.legL = s(b) * 0.3;
+      p.legR = -s(b) * 0.3;
+      break;
+    }
+    case 'wave':
+      p.armR = [-2.9, 0, -0.25 + s(t * 9 + phase) * 0.45];
+      break;
+    case 'point':
+      p.armR = [-1.55, 0, 0];
+      p.rotY = -0.15;
+      break;
+    case 'sit':
+      p.legL = -1.57;
+      p.legR = -1.57;
+      p.y = -1.3;
+      p.armL = [-0.5, 0, 0.1];
+      p.armR = [-0.5, 0, -0.1];
+      break;
+    case 'fall': {
+      const k = Math.min(1, t / 0.5);
+      p.rotX = -k * 1.5;
+      p.y = k * 0.5;
+      p.armL = [-2.4 * k, 0, 0.6 * k];
+      p.armR = [-2.4 * k, 0, -0.6 * k];
+      break;
+    }
+    case 'cry':
+      p.armL = [-2.2, 0, 0.6];
+      p.armR = [-2.2, 0, -0.6];
+      p.headX = 0.25;
+      p.y += s(t * 12) * 0.05;
+      break;
+    case 'laugh':
+      p.armL = [-0.4, 0, 0.5];
+      p.armR = [-0.4, 0, -0.5];
+      p.headX = -0.25 + s(t * 14) * 0.08;
+      p.y = Math.abs(s(t * 14)) * 0.2;
+      break;
+    case 'shocked': {
+      const k = Math.min(1, t / 0.25);
+      p.armL = [-0.3, 0, 1.0 * k];
+      p.armR = [-0.3, 0, -1.0 * k];
+      p.y = s(Math.min(1, t / 0.35) * Math.PI) * 0.8;
+      p.headX = -0.15;
+      break;
+    }
+    case 'think':
+      p.armR = [-2.2, 0, 0.9];
+      p.headZ = 0.15;
+      break;
+    default:
+      p.armL = [s(t * 2 + phase) * 0.05, 0, 0.08];
+      p.armR = [-s(t * 2 + phase) * 0.05, 0, -0.08];
+  }
+  return p;
+};
+
+const Face: React.FC<{expr: Expr; talk: number; blink: boolean; t: number}> = ({expr, talk, blink, t}) => {
+  const z = 0.72;
+  const eyeH = blink ? 0.03 : expr === 'shocked' || expr === 'scared' ? 0.3 : expr === 'happy' ? 0.2 : 0.26;
+  const eyeColor = expr === 'love' ? '#ff3d7f' : BLACK;
+  const big = expr === 'shocked' || expr === 'scared';
+  const browY = big ? 0.5 : 0.4;
+  const browRot = expr === 'angry' ? 0.4 : expr === 'sad' || expr === 'scared' ? -0.35 : 0;
+  const mouth = (() => {
+    if (talk > 0.05 || big) {
+      const h = big ? 0.3 : 0.08 + talk * 0.24;
+      return (
+        <>
+          <Box size={[big ? 0.26 : 0.34, h, 0.04]} pos={[0, -0.32, z]} color="#5a1420" shadow={false} />
+          {h > 0.15 ? <Box size={[0.18, 0.06, 0.045]} pos={[0, -0.32 - h / 2 + 0.05, z]} color="#ff7c8f" shadow={false} /> : null}
+        </>
+      );
+    }
+    if (expr === 'happy' || expr === 'love' || expr === 'smug') {
+      const r = expr === 'smug' ? 0 : 0.5;
+      return (
+        <>
+          <Box size={[0.3, 0.07, 0.04]} pos={[0, -0.34, z]} color={BLACK} shadow={false} />
+          <Box size={[0.13, 0.07, 0.04]} pos={[-0.2, -0.29, z]} rot={[0, 0, -r]} color={BLACK} shadow={false} />
+          <Box size={[0.13, 0.07, 0.04]} pos={[0.2, -0.29, z]} rot={[0, 0, 0.5]} color={BLACK} shadow={false} />
+        </>
+      );
+    }
+    if (expr === 'sad' || expr === 'angry') {
+      return (
+        <>
+          <Box size={[0.3, 0.07, 0.04]} pos={[0, -0.3, z]} color={BLACK} shadow={false} />
+          <Box size={[0.13, 0.07, 0.04]} pos={[-0.2, -0.35, z]} rot={[0, 0, 0.5]} color={BLACK} shadow={false} />
+          <Box size={[0.13, 0.07, 0.04]} pos={[0.2, -0.35, z]} rot={[0, 0, -0.5]} color={BLACK} shadow={false} />
+        </>
+      );
+    }
+    return <Box size={[0.3, 0.07, 0.04]} pos={[0, -0.32, z]} color={BLACK} shadow={false} />;
+  })();
+  return (
+    <group>
+      {[-1, 1].map((side) => (
+        <group key={side}>
+          {big && !blink ? <Box size={[0.36, 0.4, 0.03]} pos={[side * 0.3, 0.1, z - 0.005]} color="#ffffff" shadow={false} /> : null}
+          <Box size={[big ? 0.16 : 0.17, eyeH, 0.04]} pos={[side * 0.3, 0.1, z]} color={eyeColor} shadow={false} />
+          {!blink && expr !== 'love' ? (
+            <Box size={[0.06, 0.07, 0.045]} pos={[side * 0.3 + 0.04, 0.17, z + 0.005]} color="#ffffff" shadow={false} />
+          ) : null}
+          <Box
+            size={[0.32, 0.07, 0.04]}
+            pos={[side * 0.3, browY, z]}
+            rot={[0, 0, side * browRot]}
+            color={BLACK}
+            shadow={false}
+          />
+        </group>
+      ))}
+      {mouth}
+      {expr === 'love' || expr === 'happy' ? (
+        <>
+          <Box size={[0.2, 0.1, 0.03]} pos={[-0.48, -0.15, z - 0.01]} color="#ff9aa8" shadow={false} />
+          <Box size={[0.2, 0.1, 0.03]} pos={[0.48, -0.15, z - 0.01]} color="#ff9aa8" shadow={false} />
+        </>
+      ) : null}
+      {expr === 'scared' || expr === 'sad' ? (
+        <Box size={[0.1, 0.18, 0.06]} pos={[0.62, 0.35 - ((t * 0.6) % 1) * 0.5, z - 0.1]} color="#7fd3ff" shadow={false} />
+      ) : null}
+    </group>
+  );
+};
+
+const Hair: React.FC<{c: CastMember}> = ({c}) => {
+  const h = c.hair;
+  switch (c.hairStyle) {
+    case 'bald':
+      return null;
+    case 'long':
+      return (
+        <>
+          <Box size={[1.62, 0.36, 1.5]} pos={[0, 0.66, -0.02]} color={h} round={0.12} />
+          <Box size={[1.62, 1.6, 0.32]} pos={[0, -0.15, -0.66]} color={h} round={0.1} />
+          <Box size={[0.22, 1.1, 1.2]} pos={[-0.8, 0.05, -0.1]} color={h} round={0.08} />
+          <Box size={[0.22, 1.1, 1.2]} pos={[0.8, 0.05, -0.1]} color={h} round={0.08} />
+        </>
+      );
+    case 'spiky':
+      return (
+        <>
+          <Box size={[1.58, 0.3, 1.48]} pos={[0, 0.63, 0]} color={h} round={0.08} />
+          {[-0.5, -0.17, 0.17, 0.5].map((x, i) => (
+            <mesh key={i} position={[x, 1.0, (i % 2) * 0.2 - 0.1]} rotation={[0, Math.PI / 4, (x > 0 ? -1 : 1) * 0.2]} castShadow>
+              <coneGeometry args={[0.32, 0.75, 4]} />
+              <Mat color={h} />
+            </mesh>
+          ))}
+        </>
+      );
+    case 'cap':
+      return (
+        <>
+          <Box size={[1.62, 0.5, 1.52]} pos={[0, 0.7, 0]} color={c.shirt} round={0.15} />
+          <Box size={[1.4, 0.1, 0.7]} pos={[0, 0.5, 0.95]} color={c.shirt} round={0.04} />
+          <Box size={[1.62, 0.5, 0.3]} pos={[0, 0.2, -0.65]} color={h} round={0.08} />
+        </>
+      );
+    case 'bun':
+      return (
+        <>
+          <Box size={[1.6, 0.36, 1.5]} pos={[0, 0.66, -0.02]} color={h} round={0.12} />
+          <mesh position={[0, 1.08, -0.2]} castShadow>
+            <sphereGeometry args={[0.42, 16, 12]} />
+            <Mat color={h} />
+          </mesh>
+        </>
+      );
+    default:
+      return (
+        <>
+          <Box size={[1.6, 0.36, 1.5]} pos={[0, 0.66, -0.02]} color={h} round={0.12} />
+          <Box size={[1.6, 0.9, 0.3]} pos={[0, 0.3, -0.64]} color={h} round={0.08} />
+          <Box size={[1.62, 0.22, 0.4]} pos={[0, 0.5, 0.58]} color={h} round={0.06} />
+        </>
+      );
+  }
+};
+
+const Accessory: React.FC<{c: CastMember}> = ({c}) => {
+  switch (c.accessory) {
+    case 'glasses':
+      return (
+        <>
+          {[-1, 1].map((s) => (
+            <group key={s}>
+              <Box size={[0.46, 0.06, 0.05]} pos={[s * 0.3, 0.32, 0.76]} color={BLACK} shadow={false} />
+              <Box size={[0.46, 0.06, 0.05]} pos={[s * 0.3, -0.08, 0.76]} color={BLACK} shadow={false} />
+              <Box size={[0.06, 0.4, 0.05]} pos={[s * 0.3 - 0.2, 0.12, 0.76]} color={BLACK} shadow={false} />
+              <Box size={[0.06, 0.4, 0.05]} pos={[s * 0.3 + 0.2, 0.12, 0.76]} color={BLACK} shadow={false} />
+            </group>
+          ))}
+          <Box size={[0.14, 0.06, 0.05]} pos={[0, 0.2, 0.76]} color={BLACK} shadow={false} />
+        </>
+      );
+    case 'crown':
+      return (
+        <group position={[0, 0.95, 0]}>
+          <mesh castShadow>
+            <cylinderGeometry args={[0.62, 0.62, 0.35, 8, 1, true]} />
+            <meshStandardMaterial color="#ffcc1e" metalness={0.4} roughness={0.35} side={2} />
+          </mesh>
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+            <mesh key={i} position={[Math.sin((i / 8) * Math.PI * 2) * 0.58, 0.32, Math.cos((i / 8) * Math.PI * 2) * 0.58]}>
+              <coneGeometry args={[0.13, 0.32, 4]} />
+              <meshStandardMaterial color="#ffcc1e" metalness={0.4} roughness={0.35} />
+            </mesh>
+          ))}
+        </group>
+      );
+    case 'headphones':
+      return (
+        <>
+          <Box size={[1.85, 0.16, 0.25]} pos={[0, 0.78, 0]} color={BLACK} round={0.06} />
+          <Box size={[0.25, 0.6, 0.6]} pos={[-0.86, 0.1, 0]} color="#ff4d6d" round={0.1} />
+          <Box size={[0.25, 0.6, 0.6]} pos={[0.86, 0.1, 0]} color="#ff4d6d" round={0.1} />
+        </>
+      );
+    case 'mustache':
+      return <Box size={[0.5, 0.11, 0.06]} pos={[0, -0.16, 0.75]} color={c.hair} shadow={false} />;
+    default:
+      return null;
+  }
+};
+
+export const Character: React.FC<{
+  c: CastMember;
+  pose: Pose;
+  expr: Expr;
+  talk: number;
+  blink: boolean;
+  t: number;
+  cry: boolean;
+}> = ({c, pose, expr, talk, blink, t, cry}) => {
+  const limb = (pos: [number, number, number], rot: [number, number, number], color: string, w: number, top: string) => (
+    <group position={pos} rotation={rot}>
+      <Box size={[w, 2.0, 0.92]} pos={[0, -1.0, 0]} color={color} round={0.12} />
+      <Box size={[w + 0.02, 0.7, 0.94]} pos={[0, -0.36, 0]} color={top} round={0.12} />
+    </group>
+  );
+  return (
+    <group position={[pose.dx, pose.y, pose.dz]} rotation={[pose.rotX, pose.rotY, pose.rotZ]}>
+      {/* jambes */}
+      {limb([-0.5, 2.0, 0], [pose.legL, 0, 0], c.pants, 0.95, c.pants)}
+      {limb([0.5, 2.0, 0], [pose.legR, 0, 0], c.pants, 0.95, c.pants)}
+      {/* chaussures */}
+      <group position={[-0.5, 2.0, 0]} rotation={[pose.legL, 0, 0]}>
+        <Box size={[1.0, 0.3, 1.15]} pos={[0, -1.88, 0.1]} color="#2b2b33" round={0.1} />
+      </group>
+      <group position={[0.5, 2.0, 0]} rotation={[pose.legR, 0, 0]}>
+        <Box size={[1.0, 0.3, 1.15]} pos={[0, -1.88, 0.1]} color="#2b2b33" round={0.1} />
+      </group>
+      {/* torse */}
+      <Box size={[2.1, 2.05, 1.05]} pos={[0, 3.0, 0]} color={c.shirt} round={0.18} />
+      <Box size={[2.12, 0.28, 1.07]} pos={[0, 2.1, 0]} color={c.pants} round={0.1} />
+      {/* bras */}
+      {limb([-1.52, 3.85, 0], pose.armL, c.skin, 0.88, c.shirt)}
+      {limb([1.52, 3.85, 0], pose.armR, c.skin, 0.88, c.shirt)}
+      {/* tête */}
+      <group position={[0, HEAD_Y - 0.6, 0]} rotation={[pose.headX, 0, pose.headZ]}>
+        <group position={[0, 0.6, 0]}>
+          <Box size={[1.5, 1.42, 1.42]} color={c.skin} round={0.3} />
+          <Face expr={expr} talk={talk} blink={blink} t={t} />
+          <Hair c={c} />
+          <Accessory c={c} />
+          {cry
+            ? [-0.3, 0.3].map((x) => (
+                <Box
+                  key={x}
+                  size={[0.12, 0.2, 0.06]}
+                  pos={[x, -0.05 - ((t * 1.8 + (x > 0 ? 0.5 : 0)) % 1) * 1.1, 0.74]}
+                  color="#5fc8ff"
+                  shadow={false}
+                />
+              ))
+            : null}
+        </group>
+      </group>
+    </group>
+  );
+};
+
+export const useCastMap = (cast: CastMember[]) => useMemo(() => new Map(cast.map((c) => [c.id, c])), [cast]);
+export const CHAR_HEIGHT = 5.6;
+export const HEAD_CENTER = HEAD_Y;

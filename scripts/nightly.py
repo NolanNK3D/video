@@ -16,7 +16,7 @@ import subprocess
 import sys
 import time
 
-from common import OUTPUT, ROOT, SCRIPTS, log
+from common import CHANNEL, OUTPUT, ROOT, SCRIPTS, log
 
 
 def run(cmd: list[str], timeout: int) -> dict:
@@ -40,7 +40,7 @@ def main() -> None:
     args = ap.parse_args()
     py = sys.executable
     today = time.strftime("%Y-%m-%d", time.gmtime())
-    marker = ROOT / "last_batch.txt"
+    marker = ROOT / (f"last_batch_{CHANNEL}.txt" if CHANNEL else "last_batch.txt")
     if os.environ.get("VF_SKIP_IF_DONE_TODAY") and marker.exists() and marker.read_text().strip() == today:
         print(f"Lot du {today} déjà fait : rien à faire.")
         return
@@ -48,7 +48,7 @@ def main() -> None:
     topics = run([py, str(SCRIPTS / "gen_topics.py"), "--min", str(args.count * 2)], 400)
     log(f"Sujets : {topics}")
 
-    lines = [f"## Lot de nuit : {args.count} vidéo(s)", ""]
+    lines = [f"## Lot de nuit {CHANNEL or 'minute-mystere'} : {args.count} vidéo(s)", ""]
     published = 0
     for i in range(1, args.count + 1):
         log(f"\n########## Vidéo {i}/{args.count} ##########")

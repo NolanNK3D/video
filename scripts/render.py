@@ -18,7 +18,7 @@ from pathlib import Path
 
 from common import REMOTION, emit, fail, log, read_json, write_json
 
-COMPOSITIONS = {"explication": "Explication", "histoire": "Histoire"}
+COMPOSITIONS = {"explication": "Explication", "histoire": "Histoire", "ville": "Ville"}
 
 
 def node_bin() -> str:
@@ -68,7 +68,7 @@ def main() -> None:
             fail(f"fichier manquant : {f}")
 
     props = build_props(run_dir, script_path, args.safe_zones)
-    comp = "Cartoon" if props["images"] else COMPOSITIONS.get(props["script"].get("type", ""))
+    comp = "Ville" if props["script"].get("ville") else "Cartoon" if props["images"] else COMPOSITIONS.get(props["script"].get("type", ""))
     if not comp:
         fail(f"type inconnu : {props['script'].get('type')!r} (attendu : explication|histoire)")
     props_path = run_dir / "props.json"
@@ -86,6 +86,8 @@ def main() -> None:
         out = Path(args.out).resolve() if args.out else run_dir / "video.mp4"
         cmd = [node_bin(), str(cli), "render", "src/index.ts", comp, str(out),
                f"--props={props_path}", f"--public-dir={run_dir}", f"--concurrency={args.concurrency}"]
+    if comp == "Ville":
+        cmd.append("--gl=swangle")  # 3D WebGL sans carte graphique (GitHub Actions)
 
     log(f"Rendu {comp} -> {out}")
     t0 = time.time()

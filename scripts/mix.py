@@ -88,7 +88,7 @@ def main() -> None:
     ap.add_argument("--video", required=True)
     ap.add_argument("--voice", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--type", choices=["explication", "histoire"])
+    ap.add_argument("--type", choices=["explication", "histoire", "ville"])
     ap.add_argument("--music", help="forcer un fichier musique")
     args = ap.parse_args()
 

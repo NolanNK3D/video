@@ -22,7 +22,8 @@ FINAL = OUTPUT / "final"
 TIKTOK = OUTPUT / "a_poster_tiktok"
 MUSIC = ROOT / "assets" / "music"
 SECRETS = ROOT / "secrets"
-SUJETS_CSV = Path(os.environ.get("VF_SUJETS_CSV") or ROOT / "sujets.csv")  # surcharge pour les tests
+CHANNEL = os.environ.get("VF_CHANNEL", "").strip()  # "" = Minute Mystère, "ville" = chaîne Dans cette ville
+SUJETS_CSV = Path(os.environ.get("VF_SUJETS_CSV") or ROOT / (f"sujets_{CHANNEL}.csv" if CHANNEL else "sujets.csv"))  # surcharge pour les tests
 REMOTION = ROOT / "remotion"
 
 # Sortie UTF-8 même quand n8n lance le process avec une console cp1252.

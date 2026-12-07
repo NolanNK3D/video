@@ -11,11 +11,15 @@
     "@fontsource/anton": "5.3.0",
     "@fontsource/montserrat": "5.3.0",
     "@fontsource/playfair-display": "5.3.0",
+    "@react-three/fiber": "9.8.2",
     "@remotion/cli": "4.0.547",
     "@remotion/media-utils": "4.0.547",
+    "@remotion/three": "4.0.547",
+    "@types/three": "0.187.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.547"
+    "remotion": "4.0.547",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@types/react": "19.3.3",
