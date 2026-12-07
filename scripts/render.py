@@ -39,7 +39,16 @@ def build_props(run_dir: Path, script_path: Path, safe_zones: bool) -> dict:
         "segments": meta["segments"],
         "words": words,
         "showSafeZones": safe_zones,
+        "images": images(run_dir, len(script.get("scenes", []))),
     }
+
+
+def images(run_dir: Path, n: int) -> dict | None:
+    """Illustrations produites par illustrate.py (img_hook.svg, img_0.svg…), sinon None."""
+    scenes = [f"img_{i}.svg" for i in range(n)]
+    if not all((run_dir / f).exists() for f in scenes):
+        return None
+    return {"hook": "img_hook.svg" if (run_dir / "img_hook.svg").exists() else scenes[0], "scenes": scenes}
 
 
 def main() -> None:
@@ -59,7 +68,7 @@ def main() -> None:
             fail(f"fichier manquant : {f}")
 
     props = build_props(run_dir, script_path, args.safe_zones)
-    comp = COMPOSITIONS.get(props["script"].get("type", ""))
+    comp = "Cartoon" if props["images"] else COMPOSITIONS.get(props["script"].get("type", ""))
     if not comp:
         fail(f"type inconnu : {props['script'].get('type')!r} (attendu : explication|histoire)")
     props_path = run_dir / "props.json"

@@ -1,6 +1,7 @@
 import React from 'react';
 import {CalculateMetadataFunction, Composition, staticFile} from 'remotion';
 import {getAudioDurationInSeconds} from '@remotion/media-utils';
+import {Cartoon} from './Cartoon';
 import {Explication} from './Explication';
 import {Histoire} from './Histoire';
 import {FPS, H, W} from './common/layout';
@@ -42,6 +43,16 @@ export const RemotionRoot: React.FC = () => (
       fps={FPS}
       durationInFrames={FPS * 30}
       defaultProps={{...defaults, script: {...defaults.script, type: 'histoire' as const}}}
+      calculateMetadata={calculateMetadata}
+    />
+    <Composition
+      id="Cartoon"
+      component={Cartoon}
+      width={W}
+      height={H}
+      fps={FPS}
+      durationInFrames={FPS * 30}
+      defaultProps={defaults}
       calculateMetadata={calculateMetadata}
     />
   </>
