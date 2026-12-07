@@ -40,8 +40,8 @@ jobs:
       VF_RENDER_CONCURRENCY: "100%"
       VF_SKIP_IF_DONE_TODAY: ${{ github.event_name == 'schedule' && '1' || '' }}
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-      YOUTUBE_TOKEN_JSON: ${{ matrix.channel == 'ville' && secrets.YOUTUBE_TOKEN_JSON_VILLE || secrets.YOUTUBE_TOKEN_JSON }}
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      YOUTUBE_TOKEN_JSON: ${{ matrix.channel == 'ville' && (secrets.YOUTUBE_TOKEN_JSON_VILLE || secrets.YOUTUBE_TOKEN_RICO_CUBIK) || secrets.YOUTUBE_TOKEN_JSON }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI }}
     steps:
       - uses: actions/checkout@v4
 
@@ -53,7 +53,7 @@ jobs:
             [ "$want" = "$VF_CHANNEL" ] || { echo "SKIP=1" >> "$GITHUB_ENV"; echo "Chaîne non demandée : rien à faire"; }
           fi
           if [ "$VF_CHANNEL" = "ville" ] && [ -z "$YOUTUBE_TOKEN_JSON" ]; then
-            echo "::notice::Secret YOUTUBE_TOKEN_JSON_VILLE absent : chaîne Rico Cubik ignorée"; echo "SKIP=1" >> "$GITHUB_ENV"
+            echo "::notice::Secret YOUTUBE_TOKEN_RICO_CUBIK absent : chaîne Rico Cubik ignorée"; echo "SKIP=1" >> "$GITHUB_ENV"
           fi
 
       - name: Vérifier les secrets
