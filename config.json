@@ -22,11 +22,11 @@
     "privacy": "scheduled",
     "synthetic_media": false,
     "publish_hours": [
-      9,
-      18
+      12,
+      18.5
     ],
     "publish_hours_ville": [
-      18
+      17.5
     ]
   },
   "mix": {
