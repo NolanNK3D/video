@@ -39,6 +39,11 @@ def main() -> None:
     ap.add_argument("--count", type=int, default=int(os.environ.get("VF_VIDEOS_PER_NIGHT", "2")))
     args = ap.parse_args()
     py = sys.executable
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    marker = ROOT / "last_batch.txt"
+    if os.environ.get("VF_SKIP_IF_DONE_TODAY") and marker.exists() and marker.read_text().strip() == today:
+        print(f"Lot du {today} déjà fait : rien à faire.")
+        return
 
     topics = run([py, str(SCRIPTS / "gen_topics.py"), "--min", str(args.count * 2)], 400)
     log(f"Sujets : {topics}")
@@ -60,6 +65,8 @@ def main() -> None:
             lines.append(f"- ❌ {i}. {res.get('sujet', '?')} : échec à l'étape `{res.get('step', '?')}` : "
                          f"{str(res.get('error'))[:300]} ({dt} min)")
     lines += ["", f"**{published}/{args.count} publiée(s)** (en privé tant que l'audit YouTube n'est pas validé)."]
+    if published:
+        marker.write_text(today + "\n")
     OUTPUT.mkdir(parents=True, exist_ok=True)
     summary = "\n".join(lines) + "\n"
     (OUTPUT / "nightly_summary.md").write_text(summary, encoding="utf-8")
