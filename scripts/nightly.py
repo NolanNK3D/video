@@ -36,7 +36,7 @@ def run(cmd: list[str], timeout: int) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--count", type=int, default=int(os.environ.get("VF_VIDEOS_PER_NIGHT", "3")))
+    ap.add_argument("--count", type=int, default=int(os.environ.get("VF_VIDEOS_PER_NIGHT", "2")))
     args = ap.parse_args()
     py = sys.executable
 

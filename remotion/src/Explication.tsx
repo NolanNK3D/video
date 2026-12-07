@@ -1,5 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Audio, interpolate, random, spring, staticFile} from 'remotion';
+import {Camera} from './common/Camera';
 import {Captions} from './common/Captions';
 import {CONTENT, CONTENT_W, H, W, fitSize, leadingEmoji} from './common/layout';
 import {ProgressBar, SafeZones, SceneFlash, enterTransform, useFonts} from './common/Overlays';
@@ -298,8 +299,10 @@ export const Explication: React.FC<VideoProps> = (props) => {
   const p = PALETTES[idx % PALETTES.length];
   return (
     <AbsoluteFill style={{background: '#070b1c', overflow: 'hidden'}}>
-      <TechBackground frame={tl.frame} p={p} />
-      {tl.seg.kind === 'hook' ? <HookView props={props} tl={tl} /> : <SceneView props={props} tl={tl} />}
+      <Camera tl={tl} words={tl.segWords}>
+        <TechBackground frame={tl.frame} p={p} />
+        {tl.seg.kind === 'hook' ? <HookView props={props} tl={tl} /> : <SceneView props={props} tl={tl} />}
+      </Camera>
       <ProgressBar
         frame={tl.frame}
         total={tl.total}

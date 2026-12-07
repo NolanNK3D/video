@@ -5,7 +5,7 @@
       "piper",
       "kokoro"
     ],
-    "speed": 1.1,
+    "speed": 1.2,
     "voices": {
       "edge": "fr-FR-RemyMultilingualNeural",
       "piper": "fr_FR-tom-medium",

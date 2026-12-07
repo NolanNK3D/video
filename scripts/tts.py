@@ -38,7 +38,7 @@ from common import ROOT, emit, espeak_dir, fail, ffmpeg_bin, log, read_json, wri
 
 warnings.filterwarnings("ignore")
 
-GAP_S = 0.12        # pause entre segments
+GAP_S = 0.05        # pause entre segments (courte = rythme plus vif)
 LEAD_S = 0.05       # silence au tout début
 TAIL_S = 0.40       # silence à la fin (laisse respirer la dernière phrase)
 VOICES_DIR = ROOT / "assets" / "voices"
@@ -104,11 +104,14 @@ class EdgeEngine:
         self.rate = f"{round((speed - 1) * 100):+d}%"
         self.ffmpeg = ffmpeg_bin()
 
-    def synth(self, text: str) -> np.ndarray:
+    def synth(self, text: str, hook: bool = False) -> np.ndarray:
         import edge_tts
+        # Le hook est dit plus vite et un peu plus aigu : plus d'énergie dès la 1re seconde.
+        rate = f"{int(self.rate.rstrip('%')) + 8:+d}%" if hook else self.rate
+        pitch = "+6Hz" if hook else "+2Hz"
         with tempfile.TemporaryDirectory() as td:
             mp3, wav = Path(td, "a.mp3"), Path(td, "a.wav")
-            asyncio.run(edge_tts.Communicate(text, self.VOICE, rate=self.rate).save(str(mp3)))
+            asyncio.run(edge_tts.Communicate(text, self.VOICE, rate=rate, pitch=pitch).save(str(mp3)))
             subprocess.run([self.ffmpeg, "-v", "error", "-y", "-i", str(mp3), "-ac", "1", "-ar", str(self.sr), str(wav)],
                            check=True)
             a, _ = sf.read(wav, dtype="float32")
@@ -153,7 +156,8 @@ def synthesize_all(engine, segs: list[dict]) -> tuple[np.ndarray, list[dict]]:
     t = LEAD_S
     for i, s in enumerate(segs):
         t0 = time.time()
-        a = trim(engine.synth(s["text"]), sr)
+        hook = s["kind"] == "hook"
+        a = trim(engine.synth(s["text"], hook=hook) if engine.name == "edge" else engine.synth(s["text"]), sr)
         dur = len(a) / sr
         s.update(index=i, start=round(t, 3), end=round(t + dur, 3))
         log(f"  [{engine.name}] seg {i} ({s['kind']}) {dur:5.2f}s  calcul {time.time() - t0:4.1f}s  {s['text'][:60]}")

@@ -7,7 +7,7 @@ on:
     inputs:
       count:
         description: "Nombre de vidéos"
-        default: "3"
+        default: "2"
 
 permissions:
   contents: write   # pour enregistrer sujets.csv (statuts + nouveaux sujets)
@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 170
     env:
-      VF_VIDEOS_PER_NIGHT: ${{ github.event.inputs.count || '3' }}
+      VF_VIDEOS_PER_NIGHT: ${{ github.event.inputs.count || '2' }}
       VF_WHISPER_MODEL: small
       VF_WHISPER_DEVICE: cpu
       VF_RENDER_CONCURRENCY: "100%"
