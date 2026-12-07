@@ -12,7 +12,7 @@ const INK = '#1d1714';
 
 // Plans virtuels dans une même illustration : on "coupe" toutes les ~2,4 s (plan large, gros plan, plans moyens).
 const SHOTS = [
-  {s: 1.0, x: 0.5, y: 0.5},
+  {s: 1.08, x: 0.5, y: 0.5},
   {s: 1.5, x: 0.5, y: 0.36},
   {s: 1.28, x: 0.36, y: 0.46},
   {s: 1.28, x: 0.64, y: 0.42},
@@ -28,8 +28,11 @@ const Background: React.FC<{tl: Timeline; src: string}> = ({tl, src}) => {
   const drift = 1 + inShot * 0.06; // zoom lent continu
   const pan = (inShot - 0.5) * 30 * (k % 2 ? 1 : -1);
   const s = shot.s * drift;
-  const tx = (0.5 - shot.x) * 1080 * s + pan;
-  const ty = (0.5 - shot.y) * 1920 * s;
+  // borné pour que l'image couvre toujours tout le cadre (jamais de bord vide)
+  const mx = ((s - 1) / 2) * 1080;
+  const my = ((s - 1) / 2) * 1920;
+  const tx = Math.max(-mx, Math.min(mx, (0.5 - shot.x) * 1080 * s + pan));
+  const ty = Math.max(-my, Math.min(my, (0.5 - shot.y) * 1920 * s));
   return (
     <AbsoluteFill style={{background: '#f4e6c8'}}>
       <Img
@@ -64,15 +67,15 @@ const StatCard: React.FC<{tl: Timeline; icon: string; value: string; label: stri
     <div
       style={{
         position: 'absolute',
-        top: 330,
-        left: 70,
+        top: 320,
+        left: 60,
         display: 'flex',
         alignItems: 'center',
         gap: 22,
-        padding: '18px 34px 18px 18px',
+        padding: '22px 40px 22px 22px',
         background: '#fffdf7',
-        border: `7px solid ${INK}`,
-        borderRadius: 34,
+        border: `9px solid ${INK}`,
+        borderRadius: 40,
         boxShadow: `0 12px 0 ${INK}`,
         transform: `scale(${pop}) rotate(${(1 - pop) * -8 - 2}deg)`,
         transformOrigin: '0% 50%',
@@ -80,22 +83,22 @@ const StatCard: React.FC<{tl: Timeline; icon: string; value: string; label: stri
     >
       <div
         style={{
-          width: 120,
-          height: 120,
+          width: 165,
+          height: 165,
           borderRadius: '50%',
           background: '#ff7a3d',
           border: `6px solid ${INK}`,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          fontSize: 66,
+          fontSize: 96,
         }}
       >
         {icon}
       </div>
       <div style={{display: 'flex', flexDirection: 'column'}}>
-        <div style={{fontFamily: FONT, fontSize: 104, lineHeight: 1, color: INK}}>{countUp(value, count)}</div>
-        <div style={{fontFamily: FONT, fontSize: 40, lineHeight: 1.1, color: '#5a4f48', textTransform: 'uppercase'}}>
+        <div style={{fontFamily: FONT, fontSize: 158, lineHeight: 1, color: INK}}>{countUp(value, count)}</div>
+        <div style={{fontFamily: FONT, fontSize: 58, lineHeight: 1.05, color: '#5a4f48', maxWidth: 560, textTransform: 'uppercase'}}>
           {label}
         </div>
       </div>
@@ -182,13 +185,13 @@ export const Cartoon: React.FC<VideoProps> = (props) => {
             style={{
               fontFamily: FONT,
               fontWeight: 400,
-              fontSize: 132,
+              fontSize: 158,
               color: 'white',
               highlight: 'white',
               stroke: INK,
               uppercase: true,
               maxWords: 2,
-              maxChars: 13,
+              maxChars: 11,
             }}
           />
         </div>

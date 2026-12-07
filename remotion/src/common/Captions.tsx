@@ -52,7 +52,8 @@ export const Captions: React.FC<{words: Word[]; t: number; fps: number; style: C
         const isActive = w === active && t <= w.end + 0.25;
         const f = Math.max(0, Math.round((t - w.start) * fps));
         const pop = started ? spring({frame: f, fps, config: {damping: 11, mass: 0.45, stiffness: 180}}) : 0;
-        const text = style.uppercase ? w.word.toUpperCase() : w.word;
+        const raw = w.word.replace(/[,.;:…»«"]+$/u, '').replace(/^[«"]+/u, '');
+        const text = style.uppercase ? raw.toUpperCase() : raw;
         return (
           <span
             key={`${w.start}-${i}`}
