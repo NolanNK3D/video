@@ -3,7 +3,7 @@ import {AbsoluteFill, Audio, interpolate, random, spring, staticFile} from 'remo
 import {Camera} from './common/Camera';
 import {Captions} from './common/Captions';
 import {CONTENT, CONTENT_W, H, W, fitSize, leadingEmoji} from './common/layout';
-import {ProgressBar, SafeZones, SceneFlash, enterTransform, useFonts} from './common/Overlays';
+import {SafeZones, SceneFlash, enterTransform, useFonts} from './common/Overlays';
 import {useTimeline} from './common/timeline';
 import type {VideoProps} from './types';
 
@@ -122,7 +122,7 @@ const HookView: React.FC<{props: VideoProps; tl: ReturnType<typeof useTimeline>}
                 fontSize: size,
                 lineHeight: 1.05,
                 textTransform: 'uppercase',
-                color: isActive ? YELLOW : 'white',
+                color: 'white',
                 opacity: s > 0 ? 1 : 0,
                 transform: `translateY(${(1 - s) * 60}px) scale(${0.6 + 0.4 * s})`,
                 display: 'inline-block',
@@ -165,23 +165,6 @@ const SceneView: React.FC<{props: VideoProps; tl: ReturnType<typeof useTimeline>
 
   return (
     <AbsoluteFill style={enterTransform(segFrame, idx % 2 ? -1 : 1)}>
-      {/* compteur de scène */}
-      <div
-        style={{
-          position: 'absolute',
-          top: CONTENT.top + 14,
-          left: CONTENT.left,
-          fontFamily: FONT_HEAVY,
-          fontWeight: 900,
-          fontSize: 34,
-          color: '#0a0f2c',
-          background: p.accent,
-          padding: '6px 20px',
-          borderRadius: 40,
-        }}
-      >
-        {idx + 1}/{n}
-      </div>
       {/* titre de la scène */}
       <div
         style={{
@@ -282,7 +265,7 @@ const SceneView: React.FC<{props: VideoProps; tl: ReturnType<typeof useTimeline>
             fontWeight: 900,
             fontSize: 96,
             color: 'white',
-            highlight: YELLOW,
+            highlight: 'white',
             stroke: '#000',
             uppercase: true,
           }}
@@ -303,14 +286,6 @@ export const Explication: React.FC<VideoProps> = (props) => {
         <TechBackground frame={tl.frame} p={p} />
         {tl.seg.kind === 'hook' ? <HookView props={props} tl={tl} /> : <SceneView props={props} tl={tl} />}
       </Camera>
-      <ProgressBar
-        frame={tl.frame}
-        total={tl.total}
-        fps={tl.fps}
-        segments={props.segments}
-        fill={`linear-gradient(90deg, ${YELLOW}, #ffb000)`}
-        track="rgba(255,255,255,0.18)"
-      />
       <SceneFlash segFrame={tl.segFrame} color="#ffffff" isFirst={tl.seg.index === 0} />
       {props.audio ? <Audio src={staticFile(props.audio)} /> : null}
       {props.showSafeZones ? <SafeZones /> : null}

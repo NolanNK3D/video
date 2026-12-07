@@ -3,7 +3,7 @@ import {AbsoluteFill, Audio, interpolate, random, spring, staticFile} from 'remo
 import {Camera} from './common/Camera';
 import {Captions} from './common/Captions';
 import {CONTENT, CONTENT_W, H, W, fitSize, leadingEmoji} from './common/layout';
-import {ProgressBar, SafeZones, SceneFlash, enterTransform, useFonts} from './common/Overlays';
+import {SafeZones, SceneFlash, enterTransform, useFonts} from './common/Overlays';
 import {useTimeline} from './common/timeline';
 import type {VideoProps} from './types';
 
@@ -150,7 +150,7 @@ const HookView: React.FC<{props: VideoProps; tl: ReturnType<typeof useTimeline>}
                 fontWeight: 900,
                 fontSize: size,
                 lineHeight: 1.12,
-                color: i === active ? AMBER : CREAM,
+                color: CREAM,
                 opacity: k,
                 filter: `blur(${(1 - k) * 12}px)`,
                 transform: `translateY(${(1 - k) * 30}px)`,
@@ -182,21 +182,6 @@ const SceneView: React.FC<{props: VideoProps; tl: ReturnType<typeof useTimeline>
   return (
     <AbsoluteFill style={enterTransform(segFrame, -1)}>
       <AbsoluteFill style={{transform: `scale(${kenBurns})`}}>
-        <div
-          style={{
-            position: 'absolute',
-            top: CONTENT.top + 20,
-            left: CONTENT.left,
-            fontFamily: SANS,
-            fontWeight: 700,
-            fontSize: 34,
-            letterSpacing: 10 * labelIn,
-            color: AMBER,
-            opacity: labelIn,
-          }}
-        >
-          CHAPITRE {idx + 1}
-        </div>
         <div
           style={{
             position: 'absolute',
@@ -300,9 +285,8 @@ const SceneView: React.FC<{props: VideoProps; tl: ReturnType<typeof useTimeline>
             fontFamily: SANS,
             fontWeight: 900,
             fontSize: 90,
-            color: '#FFF6E6',
-            highlight: '#1a0d05',
-            highlightBg: AMBER,
+            color: '#FFFFFF',
+            highlight: '#FFFFFF',
             stroke: '#1a0d05',
           }}
         />
@@ -322,14 +306,6 @@ export const Histoire: React.FC<VideoProps> = (props) => {
         <CinemaBackground frame={tl.frame} tone={tone} chapter={sceneIdx === null ? null : sceneIdx + 1} />
         {tl.seg.kind === 'hook' ? <HookView props={props} tl={tl} /> : <SceneView props={props} tl={tl} />}
       </Camera>
-      <ProgressBar
-        frame={tl.frame}
-        total={tl.total}
-        fps={tl.fps}
-        segments={props.segments}
-        fill={AMBER}
-        track="rgba(247,233,207,0.18)"
-      />
       <SceneFlash segFrame={tl.segFrame} color="#ffcf8a" isFirst={tl.seg.index === 0} />
       {props.audio ? <Audio src={staticFile(props.audio)} /> : null}
       {props.showSafeZones ? <SafeZones /> : null}
