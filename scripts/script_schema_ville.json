@@ -9,6 +9,10 @@
    "type": "string",
    "description": "Exactement 2 emojis qui résument la règle (ex. « 📱🦵 »), ajoutés après le titre sur YouTube"
   },
+  "thumb_text": {
+   "type": "string",
+   "description": "Texte de la miniature : 2 à 5 mots CHOC en majuscules qui donnent envie de cliquer, sans répéter tout le titre (ex. « SAUF MOI ?! », « J'AI 99 ANS », « 1 SELFIE = 1 AN »)"
+  },
   "hook": {
    "type": "string",
    "description": "Première phrase dite : la règle de la ville, 6 à 14 mots"
@@ -360,6 +364,7 @@
  "required": [
   "title",
   "title_emojis",
+  "thumb_text",
   "hook",
   "type",
   "ville",

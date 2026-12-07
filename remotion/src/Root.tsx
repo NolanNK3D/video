@@ -6,6 +6,7 @@ import {Explication} from './Explication';
 import {Histoire} from './Histoire';
 import {Ville} from './ville/Ville';
 import {Avatar, Banner} from './ville/Brand';
+import {Thumb} from './ville/Thumb';
 import {FPS, H, W} from './common/layout';
 import type {VideoProps} from './types';
 import sample from './sample-props.json';
@@ -67,6 +68,7 @@ export const RemotionRoot: React.FC = () => (
       defaultProps={defaults}
       calculateMetadata={calculateMetadata}
     />
+    <Composition id="Thumb" component={Thumb} width={W} height={H} fps={FPS} durationInFrames={1} defaultProps={defaults} />
     <Composition id="Avatar" component={Avatar} width={800} height={800} fps={30} durationInFrames={1} />
     <Composition id="Banner" component={Banner} width={2560} height={1440} fps={30} durationInFrames={1} />
   </>

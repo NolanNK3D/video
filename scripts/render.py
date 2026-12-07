@@ -16,7 +16,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from common import REMOTION, emit, fail, log, read_json, write_json
+from common import REMOTION, emit, fail, ffmpeg_bin, log, read_json, write_json
 
 COMPOSITIONS = {"explication": "Explication", "histoire": "Histoire", "ville": "Ville"}
 
@@ -58,6 +58,7 @@ def main() -> None:
     ap.add_argument("--out", help="défaut : DOSSIER/video.mp4")
     ap.add_argument("--safe-zones", action="store_true", help="affiche les zones de l'interface (debug)")
     ap.add_argument("--still", type=float, help="rend une seule image (PNG) à ce temps en secondes")
+    ap.add_argument("--thumb", action="store_true", help="rend seulement la miniature (thumbnail.jpg)")
     ap.add_argument("--concurrency", default=os.environ.get("VF_RENDER_CONCURRENCY", "50%"))
     args = ap.parse_args()
 
@@ -78,6 +79,10 @@ def main() -> None:
     if not cli.exists():
         fail(f"Remotion non installé ({cli}) : lance `npm install` dans {REMOTION}")
 
+    if args.thumb:
+        thumb = render_thumb(cli, props_path, run_dir) if comp == "Ville" else None
+        emit({"ok": bool(thumb), "thumbnail": str(thumb) if thumb else None})
+        return
     if args.still is not None:
         out = Path(args.out).resolve() if args.out else run_dir / f"still_{args.still:g}s.png"
         cmd = [node_bin(), str(cli), "still", "src/index.ts", comp, str(out),
@@ -97,7 +102,22 @@ def main() -> None:
     log(tail)
     if proc.returncode != 0 or not out.exists():
         fail(f"échec du rendu Remotion (code {proc.returncode}) : {tail[-600:]}")
-    emit({"ok": True, "composition": comp, "video": str(out), "render_seconds": round(time.time() - t0, 1)})
+    thumb = render_thumb(cli, props_path, run_dir) if comp == "Ville" and args.still is None else None
+    emit({"ok": True, "composition": comp, "video": str(out), "render_seconds": round(time.time() - t0, 1),
+          "thumbnail": str(thumb) if thumb else None})
+
+
+def render_thumb(cli: Path, props_path: Path, run_dir: Path) -> Path | None:
+    """Miniature (composition Thumb) → thumbnail.jpg (< 2 Mo). Un échec ne bloque pas la vidéo."""
+    png, jpg = run_dir / "thumbnail.png", run_dir / "thumbnail.jpg"
+    p = subprocess.run([node_bin(), str(cli), "still", "src/index.ts", "Thumb", str(png), f"--props={props_path}",
+                        f"--public-dir={run_dir}", "--gl=swangle"], cwd=REMOTION, stdout=subprocess.PIPE,
+                       stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
+    if p.returncode != 0 or not png.exists():
+        log(f"miniature impossible : {p.stdout[-300:]}")
+        return None
+    subprocess.run([ffmpeg_bin(), "-v", "error", "-y", "-i", str(png), "-q:v", "3", str(jpg)], check=False)
+    return jpg if jpg.exists() else None
 
 
 if __name__ == "__main__":

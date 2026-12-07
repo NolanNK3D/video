@@ -125,7 +125,7 @@ def channel_info(yt) -> dict:
     return {"channel_id": c["id"], "channel_title": c["snippet"]["title"]}
 
 
-def upload(video: Path, script: dict, privacy: str, synthetic: bool) -> dict:
+def upload(video: Path, script: dict, privacy: str, synthetic: bool, thumb: Path | None = None) -> dict:
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
 
@@ -203,6 +203,12 @@ def upload(video: Path, script: dict, privacy: str, synthetic: bool) -> dict:
             fail(f"erreur réseau : {e}")
 
     vid = response["id"]
+    if thumb and thumb.exists():
+        try:
+            yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumb), mimetype="image/jpeg")).execute()
+            log(f"Miniature envoyée : {thumb.name}")
+        except Exception as e:  # chaîne non vérifiée par téléphone → miniatures personnalisées interdites
+            log(f"  miniature refusée ({str(e)[:200]}) : vérifie la chaîne sur youtube.com/verify")
     real_privacy = response.get("status", {}).get("privacyStatus", privacy)
     if response.get("status", {}).get("publishAt"):
         real_privacy = f"programmée {response['status']['publishAt']}"
@@ -235,7 +241,8 @@ def main() -> None:
     if not video.exists():
         fail(f"vidéo introuvable : {video}")
     privacy = args.privacy or cfg.get("privacy", "private")
-    emit({"ok": True, **upload(video, read_json(args.script), privacy, bool(cfg.get("synthetic_media", False)))})
+    thumb = Path(args.script).parent / "thumbnail.jpg"
+    emit({"ok": True, **upload(video, read_json(args.script), privacy, bool(cfg.get("synthetic_media", False)), thumb)})
 
 
 if __name__ == "__main__":
