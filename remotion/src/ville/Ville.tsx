@@ -83,8 +83,9 @@ const cameraFor = (shot: Shot, placed: Placed[], focus: Placed | undefined, k: n
     }
   }
   const ang = orbit + (shot === 'wide' ? 0 : side * 0.22);
-  // décale le cadre vers le haut : les personnages descendent au centre de l'écran (sous le titre)
-  const lift = dist * 0.17;
+  // plan large : décale le cadre vers le haut (personnages sous le titre du hook) ;
+  // plans serrés : visage au centre, sous-titre sur le torse (comme les chaînes qui marchent)
+  const lift = dist * (shot === 'close' ? -0.02 : shot === 'medium' ? 0.08 : 0.17);
   tgt.y += lift;
   const pos = new THREE.Vector3(tgt.x + Math.sin(ang) * dist, camY + lift, Math.cos(ang) * dist);
   return {pos, target: tgt};
@@ -168,7 +169,7 @@ const TitleBanner: React.FC<{text: string}> = ({text}) => (
 );
 
 export const Ville: React.FC<VideoProps> = (props) => {
-  useFonts(['400 80px Anton']);
+  useFonts(['400 80px Anton', '900 80px Montserrat']);
   const tl = useTimeline(props);
   const data = (props.script as unknown as {ville?: VilleData}).ville;
   const castMap = useMemo(() => new Map((data?.cast ?? []).map((c) => [c.id, c])), [data]);
@@ -255,15 +256,15 @@ export const Ville: React.FC<VideoProps> = (props) => {
         return <Label key={i} text={p.actor.label} color={p.actor.labelColor} x={pt.x} y={Math.min(pt.y, 1080)} pop={pop} />;
       })}
 
-      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.3) 100%)'}} />
-      <TitleBanner text={props.script.title} />
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse 85% 70% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.38) 100%)'}} />
+      {isHook ? <TitleBanner text={props.script.title} /> : null}
       <div
         style={{
           position: 'absolute',
           left: 60,
           right: 140,
-          top: 1290,
-          height: 220,
+          top: 1300,
+          height: 180,
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',
@@ -275,15 +276,16 @@ export const Ville: React.FC<VideoProps> = (props) => {
           t={tl.t}
           fps={tl.fps}
           style={{
-            fontFamily: FONT,
-            fontWeight: 400,
-            fontSize: 140,
-            color: 'white',
-            highlight: 'white',
+            // style des chaînes « Dans cette ville » qui marchent : un mot à la fois, jaune, minuscules
+            fontFamily: 'Montserrat, sans-serif',
+            fontWeight: 900,
+            fontSize: 88,
+            color: '#ffd84a',
+            highlight: '#ffd84a',
             stroke: INK,
-            uppercase: true,
-            maxWords: 2,
-            maxChars: 12,
+            uppercase: false,
+            maxWords: 1,
+            maxChars: 30,
           }}
         />
       </div>

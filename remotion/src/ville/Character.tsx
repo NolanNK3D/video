@@ -150,71 +150,66 @@ export const poseFor = (action: Action, t: number, dur: number, phase: number): 
   return p;
 };
 
-const Face: React.FC<{expr: Expr; talk: number; blink: boolean; t: number}> = ({expr, talk, blink, t}) => {
-  const z = 0.72;
-  const eyeH = blink ? 0.03 : expr === 'shocked' || expr === 'scared' ? 0.3 : expr === 'happy' ? 0.2 : 0.26;
-  const eyeColor = expr === 'love' ? '#ff3d7f' : BLACK;
+// Visage "jouet en blocs" : yeux ronds blancs cerclés, pupille, reflet, sourcils fins, bouche en arc.
+const Disc: React.FC<{r: number; pos: [number, number, number]; color: string; sy?: number}> = ({r, pos, color, sy = 1}) => (
+  <mesh position={pos} scale={[1, sy, 1]}>
+    <circleGeometry args={[r, 28]} />
+    <meshStandardMaterial color={color} roughness={0.6} metalness={0} />
+  </mesh>
+);
+const Arc: React.FC<{r: number; pos: [number, number, number]; frown?: boolean; color?: string; w?: number}> = ({r, pos, frown, color = BLACK, w = 0.032}) => (
+  <mesh position={pos} rotation={[0, 0, frown ? 0.35 : Math.PI + 0.35]}>
+    <torusGeometry args={[r, w, 8, 24, Math.PI - 0.7]} />
+    <meshStandardMaterial color={color} roughness={0.6} />
+  </mesh>
+);
+
+const Face: React.FC<{expr: Expr; talk: number; blink: boolean; t: number}> = ({expr, talk, blink}) => {
+  const z = 0.715;
   const big = expr === 'shocked' || expr === 'scared';
-  const browY = big ? 0.5 : 0.4;
-  const browRot = expr === 'angry' ? 0.4 : expr === 'sad' || expr === 'scared' ? -0.35 : 0;
-  const mouth = (() => {
-    if (talk > 0.05 || big) {
-      const h = big ? 0.3 : 0.08 + talk * 0.24;
-      return (
-        <>
-          <Box size={[big ? 0.26 : 0.34, h, 0.04]} pos={[0, -0.32, z]} color="#5a1420" shadow={false} />
-          {h > 0.15 ? <Box size={[0.18, 0.06, 0.045]} pos={[0, -0.32 - h / 2 + 0.05, z]} color="#ff7c8f" shadow={false} /> : null}
-        </>
-      );
-    }
-    if (expr === 'happy' || expr === 'love' || expr === 'smug') {
-      const r = expr === 'smug' ? 0 : 0.5;
-      return (
-        <>
-          <Box size={[0.3, 0.07, 0.04]} pos={[0, -0.34, z]} color={BLACK} shadow={false} />
-          <Box size={[0.13, 0.07, 0.04]} pos={[-0.2, -0.29, z]} rot={[0, 0, -r]} color={BLACK} shadow={false} />
-          <Box size={[0.13, 0.07, 0.04]} pos={[0.2, -0.29, z]} rot={[0, 0, 0.5]} color={BLACK} shadow={false} />
-        </>
-      );
-    }
-    if (expr === 'sad' || expr === 'angry') {
-      return (
-        <>
-          <Box size={[0.3, 0.07, 0.04]} pos={[0, -0.3, z]} color={BLACK} shadow={false} />
-          <Box size={[0.13, 0.07, 0.04]} pos={[-0.2, -0.35, z]} rot={[0, 0, 0.5]} color={BLACK} shadow={false} />
-          <Box size={[0.13, 0.07, 0.04]} pos={[0.2, -0.35, z]} rot={[0, 0, -0.5]} color={BLACK} shadow={false} />
-        </>
-      );
-    }
-    return <Box size={[0.3, 0.07, 0.04]} pos={[0, -0.32, z]} color={BLACK} shadow={false} />;
-  })();
+  const sy = blink ? 0.08 : big ? 1.25 : expr === 'happy' ? 0.92 : 1;
+  const er = big ? 0.15 : 0.13; // rayon du blanc de l'oeil
+  const pr = big ? 0.05 : 0.07; // pupille
+  const browY = big ? 0.42 : 0.33;
+  const browRot = expr === 'angry' ? 0.38 : expr === 'sad' || expr === 'scared' ? -0.3 : expr === 'smug' ? 0.15 : 0;
+  const eyeColor = expr === 'love' ? '#ff3d7f' : BLACK;
+  let mouth: React.ReactNode;
+  if (talk > 0.05 || big) {
+    const h = big ? 1.25 : 0.45 + talk * 0.9;
+    mouth = (
+      <>
+        <Disc r={0.13} pos={[0, -0.3, z]} color="#4a1420" sy={h} />
+        {h > 0.8 ? <Disc r={0.07} pos={[0, -0.3 - 0.06 * h, z + 0.002]} color="#ff7c8f" sy={0.6} /> : null}
+      </>
+    );
+  } else if (expr === 'sad' || expr === 'angry') {
+    mouth = <Arc r={0.15} pos={[0, -0.4, z]} frown />;
+  } else if (expr === 'neutral') {
+    mouth = <Box size={[0.22, 0.05, 0.02]} pos={[0, -0.3, z]} color={BLACK} shadow={false} />;
+  } else {
+    mouth = <Arc r={expr === 'smug' ? 0.13 : 0.19} pos={[expr === 'smug' ? 0.06 : 0, -0.2, z]} />;
+  }
   return (
     <group>
       {[-1, 1].map((side) => (
-        <group key={side}>
-          {big && !blink ? <Box size={[0.36, 0.4, 0.03]} pos={[side * 0.3, 0.1, z - 0.005]} color="#ffffff" shadow={false} /> : null}
-          <Box size={[big ? 0.16 : 0.17, eyeH, 0.04]} pos={[side * 0.3, 0.1, z]} color={eyeColor} shadow={false} />
-          {!blink && expr !== 'love' ? (
-            <Box size={[0.06, 0.07, 0.045]} pos={[side * 0.3 + 0.04, 0.17, z + 0.005]} color="#ffffff" shadow={false} />
-          ) : null}
-          <Box
-            size={[0.32, 0.07, 0.04]}
-            pos={[side * 0.3, browY, z]}
-            rot={[0, 0, side * browRot]}
-            color={BLACK}
-            shadow={false}
-          />
+        <group key={side} position={[side * 0.28, 0.08, 0]}>
+          <Disc r={er + 0.025} pos={[0, 0, z]} color={BLACK} sy={sy} />
+          {blink ? null : (
+            <>
+              <Disc r={er} pos={[0, 0, z + 0.002]} color="#ffffff" sy={sy} />
+              <Disc r={pr} pos={[side * -0.015, -0.01, z + 0.004]} color={eyeColor} sy={sy} />
+              <Disc r={0.022} pos={[0.025, 0.03, z + 0.006]} color="#ffffff" />
+            </>
+          )}
+          <Box size={[0.26, 0.045, 0.02]} pos={[0, browY - 0.08, z]} rot={[0, 0, side * browRot]} color={BLACK} shadow={false} />
         </group>
       ))}
       {mouth}
       {expr === 'love' || expr === 'happy' ? (
         <>
-          <Box size={[0.2, 0.1, 0.03]} pos={[-0.48, -0.15, z - 0.01]} color="#ff9aa8" shadow={false} />
-          <Box size={[0.2, 0.1, 0.03]} pos={[0.48, -0.15, z - 0.01]} color="#ff9aa8" shadow={false} />
+          <Disc r={0.09} pos={[-0.5, -0.17, z - 0.004]} color="#ff9aa8" sy={0.6} />
+          <Disc r={0.09} pos={[0.5, -0.17, z - 0.004]} color="#ff9aa8" sy={0.6} />
         </>
-      ) : null}
-      {expr === 'scared' || expr === 'sad' ? (
-        <Box size={[0.1, 0.18, 0.06]} pos={[0.62, 0.35 - ((t * 0.6) % 1) * 0.5, z - 0.1]} color="#7fd3ff" shadow={false} />
       ) : null}
     </group>
   );
