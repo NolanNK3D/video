@@ -31,6 +31,26 @@ CLIENT_SECRET = SECRETS / "client_secret.json"
 TOKEN = SECRETS / (f"youtube_token_{CHANNEL}.json" if CHANNEL else "youtube_token.json")  # un jeton par chaîne
 CATEGORIES = {"explication": "27", "histoire": "27", "ville": "24"}  # 27 = Éducation (24 = Divertissement)
 RETRIABLE_STATUS = {500, 502, 503, 504}
+# hashtags ajoutés à chaque vidéo, en plus de ceux écrits par Claude
+CHANNEL_TAGS = {"": ["#shorts", "#minutemystere", "#lesavaistu", "#histoirevraie"],
+                "ville": ["#shorts", "#danscetteville", "#ricocubik", "#animation", "#histoiredrole"]}
+
+
+def publish_at() -> str | None:
+    """Heure de mise en ligne programmée (config youtube.publish_hours, heure de Paris), selon VF_SLOT."""
+    hours = load_cfg().get("publish_hours")
+    if not hours:
+        return None
+    from datetime import datetime, timedelta
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo("Europe/Paris")
+    slot = int(os.environ.get("VF_SLOT", "0"))
+    now = datetime.now(tz)
+    h = hours[slot % len(hours)] + (0.5 if CHANNEL else 0)  # Rico Cubik décalé de 30 min
+    t = now.replace(hour=int(h), minute=int((h % 1) * 60), second=0, microsecond=0)
+    if t <= now + timedelta(minutes=20):
+        t += timedelta(days=1)
+    return t.astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def load_cfg() -> dict:
@@ -103,8 +123,15 @@ def upload(video: Path, script: dict, privacy: str, synthetic: bool) -> dict:
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
 
-    tags = [h.lstrip("#") for h in script.get("hashtags", [])]
-    hashtags = " ".join(script.get("hashtags", []))
+    tags_all = script.get("hashtags", []) + CHANNEL_TAGS.get(CHANNEL, CHANNEL_TAGS[""])
+    seen, hts = set(), []
+    for h in tags_all:  # dédoublonnage, toujours "#" devant, sans espaces
+        h = "#" + "".join(h.lstrip("#").split())
+        if len(h) > 1 and h.lower() not in seen:
+            seen.add(h.lower())
+            hts.append(h)
+    tags = [h.lstrip("#") for h in hts]
+    hashtags = " ".join(hts[:8])
     description = f"{script.get('description', '').strip()}\n\n{hashtags}".strip()
     title = script["title"].replace("<", "").replace(">", "")[:100]
     body = {
@@ -117,11 +144,14 @@ def upload(video: Path, script: dict, privacy: str, synthetic: bool) -> dict:
             "defaultAudioLanguage": "fr",
         },
         "status": {
-            "privacyStatus": privacy,
+            "privacyStatus": "private" if privacy == "scheduled" else privacy,
             "selfDeclaredMadeForKids": False,
             "containsSyntheticMedia": synthetic,
         },
     }
+    if privacy == "scheduled" and (when := publish_at()):
+        body["status"]["publishAt"] = when  # privée puis publique automatiquement à cette heure
+        log(f"Mise en ligne programmée : {when} (UTC)")
     yt = youtube_client()
     media = MediaFileUpload(str(video), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media, notifySubscribers=True)
@@ -141,6 +171,10 @@ def upload(video: Path, script: dict, privacy: str, synthetic: bool) -> dict:
                 time.sleep(wait)
                 continue
             reason = e.reason if hasattr(e, "reason") else str(e)
+            if e.resp.status == 400 and body["status"].pop("publishAt", None):
+                log(f"  programmation refusée ({reason}) : envoi en privé simple")
+                req = yt.videos().insert(part="snippet,status", body=body, media_body=media, notifySubscribers=True)
+                continue
             if e.resp.status == 403 and "quota" in str(e).lower():
                 fail("quota YouTube API dépassé pour aujourd'hui (réessaie demain)")
             fail(f"erreur YouTube {e.resp.status} : {reason}")
@@ -155,6 +189,8 @@ def upload(video: Path, script: dict, privacy: str, synthetic: bool) -> dict:
 
     vid = response["id"]
     real_privacy = response.get("status", {}).get("privacyStatus", privacy)
+    if response.get("status", {}).get("publishAt"):
+        real_privacy = f"programmée {response['status']['publishAt']}"
     return {"video_id": vid, "url": f"https://youtube.com/shorts/{vid}",
             "studio_url": f"https://studio.youtube.com/video/{vid}/edit",
             "privacy": real_privacy, "title": title}
@@ -166,7 +202,7 @@ def main() -> None:
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--video")
     ap.add_argument("--script")
-    ap.add_argument("--privacy", choices=["private", "unlisted", "public"])
+    ap.add_argument("--privacy", choices=["private", "unlisted", "public", "scheduled"])
     args = ap.parse_args()
     cfg = load_cfg()
 

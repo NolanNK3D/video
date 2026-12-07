@@ -19,7 +19,12 @@
     "model": "sonnet"
   },
   "youtube": {
-    "privacy": "private",
-    "synthetic_media": false
+    "privacy": "scheduled",
+    "synthetic_media": false,
+    "publish_hours": [
+      8,
+      12,
+      18
+    ]
   }
 }

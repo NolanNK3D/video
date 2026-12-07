@@ -53,6 +53,7 @@ def main() -> None:
     for i in range(1, args.count + 1):
         log(f"\n########## Vidéo {i}/{args.count} ##########")
         t0 = time.time()
+        os.environ["VF_SLOT"] = str(i - 1)  # créneau de mise en ligne (8h, 12h, 18h…)
         res = run([py, str(SCRIPTS / "pipeline.py"), "all"], 3600)
         dt = round((time.time() - t0) / 60, 1)
         if res.get("ok") and res.get("found") is False:
@@ -64,7 +65,7 @@ def main() -> None:
         else:
             lines.append(f"- ❌ {i}. {res.get('sujet', '?')} : échec à l'étape `{res.get('step', '?')}` : "
                          f"{str(res.get('error'))[:300]} ({dt} min)")
-    lines += ["", f"**{published}/{args.count} publiée(s)** (en privé tant que l'audit YouTube n'est pas validé)."]
+    lines += ["", f"**{published}/{args.count} publiée(s)**."]
     if published:
         marker.write_text(today + "\n")
     OUTPUT.mkdir(parents=True, exist_ok=True)
