@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: "17 1 * * *"   # 01:17 UTC = 02:17 à Paris l'hiver, 03:17 l'été
     - cron: "47 3 * * *"   # secours si GitHub a sauté le 1er (ne refait rien si le lot du jour est déjà fait)
+    - cron: "29 5 * * *"   # GitHub saute parfois des créneaux : encore 2 secours
+    - cron: "53 6 * * *"
   push:                    # Claude peut lancer un lot en modifiant ce fichier
     branches: [main]
     paths: [".github/run-now"]
