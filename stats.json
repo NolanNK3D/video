@@ -5,5 +5,161 @@
   "top": [],
   "flop": [],
   "best_hashtags": [],
-  "videos": []
+  "videos": [],
+  "recent": [
+    {
+      "id": "GY-QS87lmHQ",
+      "title": "Violette Jessop : la femme qui a survécu au Titanic et à ses deux jumeaux",
+      "published": "2026-12-08",
+      "views": 3,
+      "likes": 0,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#histoire",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#naufrage",
+        "#shorts",
+        "#titanic",
+        "#violetjessop"
+      ]
+    },
+    {
+      "id": "6nTyRUvsK78",
+      "title": "Apollo 13 : le filtre bricolé qui a sauvé 3 astronautes",
+      "published": "2026-12-08",
+      "views": 4,
+      "likes": 0,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#apollo13",
+        "#espace",
+        "#histoire",
+        "#nasa",
+        "#shorts"
+      ]
+    },
+    {
+      "id": "Jvf4RTGatTU",
+      "title": "Ton micro-ondes ne chauffe pas ton repas : il fait danser l'eau !",
+      "published": "2026-12-08",
+      "views": 1021,
+      "likes": 19,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#comment",
+        "#culturegenerale",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#microondes",
+        "#minutemystere",
+        "#science",
+        "#shorts"
+      ]
+    },
+    {
+      "id": "n0K_894cYEg",
+      "title": "Mary Celeste : le navire retrouvé sans personne à bord, 10 disparus jamais retrouvés",
+      "published": "2026-12-08",
+      "views": 127,
+      "likes": 4,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#histoire",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#maryceleste",
+        "#minutemystere",
+        "#mystere",
+        "#navirefantome",
+        "#shorts"
+      ]
+    },
+    {
+      "id": "gXZLVp5ySC0",
+      "title": "Comment les chauves-souris voient dans le noir avec leurs oreilles",
+      "published": "2026-12-08",
+      "views": 699,
+      "likes": 12,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animaux",
+        "#chauvesouris",
+        "#echolocation",
+        "#science",
+        "#shorts"
+      ]
+    },
+    {
+      "id": "oNvulEEgsWA",
+      "title": "Pourquoi les avions laissent des traînées blanches dans le ciel ? La vraie raison",
+      "published": "2026-12-07",
+      "views": 4,
+      "likes": 2,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#avion",
+        "#meteo",
+        "#savoir",
+        "#science",
+        "#shorts"
+      ]
+    },
+    {
+      "id": "GifPmKko4kY",
+      "title": "Comment le GPS de ton téléphone te trouve sans jamais parler aux satellites",
+      "published": "2026-12-07",
+      "views": 28,
+      "likes": 1,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#gps",
+        "#savoir",
+        "#science",
+        "#shorts",
+        "#technologie"
+      ]
+    },
+    {
+      "id": "tjTypPSsYak",
+      "title": "Il a combattu 29 ans après la fin de la guerre : l'histoire folle de Hiroo Onoda",
+      "published": "2026-12-07",
+      "views": 25,
+      "likes": 3,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#hirooonoda",
+        "#histoire",
+        "#japon",
+        "#secondeguerremondiale",
+        "#shorts"
+      ]
+    },
+    {
+      "id": "4ClHlsAlQpw",
+      "title": "Pourquoi le ciel est bleu ? La vraie explication en 45 secondes",
+      "published": "2026-12-07",
+      "views": 233,
+      "likes": 4,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#ciel",
+        "#physique",
+        "#savoir",
+        "#science",
+        "#shorts"
+      ]
+    }
+  ],
+  "total_views": 2144
 }
