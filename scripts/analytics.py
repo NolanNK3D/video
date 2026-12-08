@@ -33,13 +33,14 @@ def main() -> None:
     items = yt.videos().list(part="snippet,statistics,status", id=",".join(ids)).execute().get("items", []) if ids else []
     for v in items:
         pub = datetime.fromisoformat(v["snippet"]["publishedAt"].replace("Z", "+00:00"))
-        if v["status"].get("privacyStatus") != "public" or now - pub < timedelta(hours=48):
+        if v["status"].get("privacyStatus") != "public":
             continue
         st = v.get("statistics", {})
         videos[v["id"]] = {
             "id": v["id"], "title": v["snippet"]["title"], "published": v["snippet"]["publishedAt"][:10],
             "views": int(st.get("viewCount", 0)), "likes": int(st.get("likeCount", 0)),
             "comments": int(st.get("commentCount", 0)),
+            "recent": now - pub < timedelta(hours=48),  # pas encore de recul : compté mais pas classé
             "hashtags": sorted({h.lower() for h in re.findall(r"#\w+", v["snippet"].get("description", ""))}),
         }
 
@@ -65,7 +66,8 @@ def main() -> None:
         s = v["views"] * (1 + 10 * (v["likes"] + 2 * v["comments"]) / max(v["views"], 1))
         return s * (0.5 + v.get("retention_pct", 50) / 100)
 
-    ranked = sorted(videos.values(), key=score, reverse=True)
+    ranked = sorted((v for v in videos.values() if not v["recent"]), key=score, reverse=True)
+    recent = [v for v in videos.values() if v["recent"]]
     tags: dict[str, list[float]] = {}
     for v in ranked:
         for h in v["hashtags"]:
@@ -76,7 +78,8 @@ def main() -> None:
     out = {"updated": now.strftime("%Y-%m-%d"), "retention": retention, "count": len(ranked),
            "top": [v["title"] for v in ranked[:k]] if len(ranked) >= 6 else [],
            "flop": [v["title"] for v in ranked[-k:]] if len(ranked) >= 6 else [],
-           "best_hashtags": best_tags if len(ranked) >= 6 else [], "videos": ranked}
+           "best_hashtags": best_tags if len(ranked) >= 6 else [], "videos": ranked, "recent": recent,
+           "total_views": sum(v["views"] for v in videos.values())}
     write_json(STATS, out)
     log(f"{len(ranked)} vidéo(s) analysée(s), rétention={'oui' if retention else 'non'}")
     for v in ranked[:3]:
