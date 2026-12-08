@@ -5,5 +5,24 @@
   "top": [],
   "flop": [],
   "best_hashtags": [],
-  "videos": []
+  "videos": [],
+  "recent": [
+    {
+      "id": "w7t7QPl27yA",
+      "title": "Dans cette ville, ta taille dépend de ta note",
+      "published": "2026-12-07",
+      "views": 4830,
+      "likes": 66,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#ecole",
+        "#humour",
+        "#shorts"
+      ]
+    }
+  ],
+  "total_views": 4830
 }
