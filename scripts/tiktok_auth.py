@@ -8,7 +8,6 @@ TIKTOK_REFRESH_TOKEN. Le jeton est aussi écrit dans secrets/tiktok_refresh_toke
 """
 from __future__ import annotations
 
-import getpass
 import hashlib
 import http.server
 import secrets
@@ -28,8 +27,12 @@ SCOPES = "user.info.basic,video.upload"
 
 
 def main() -> None:
-    key = input("Client key (Sandbox) : ").strip()
-    secret = getpass.getpass("Client secret (Sandbox, rien ne s'affiche, c'est normal) : ").strip()
+    key = secret = ""
+    while not key:
+        key = input("Colle la Client key (clic droit pour coller) puis Entrée : ").strip()
+    while not secret:
+        secret = input("Colle le Client secret (clic droit pour coller) puis Entrée : ").strip()
+    print("\033[2J\033[H", end="")  # efface l'écran : le secret ne reste pas affiché
     verifier = "".join(secrets.choice(string.ascii_letters + string.digits + "-._~") for _ in range(64))
     challenge = hashlib.sha256(verifier.encode()).hexdigest()  # TikTok Desktop : SHA-256 en hexadécimal
     state = secrets.token_urlsafe(16)
