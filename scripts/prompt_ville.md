@@ -13,11 +13,17 @@ la règle arrive en premier (« …et le géant, c'est moi »). Le spectateur do
 
 ## L'HISTOIRE (55 à 65 secondes, 145 à 170 mots au total, 11 à 15 scènes)
 Les vidéos « Dans cette ville » qui font des centaines de milliers de vues suivent toutes ce schéma (en version resserrée : chaque phrase compte) :
-1. hook = la règle, mot pour mot comme le titre. Exemple : « Dans cette ville, chaque fois que tu éternues, tu te téléportes. »
-2. Scènes 1 à 3 : la règle en action sur les gens, avec 2 ou 3 exemples visuels rapides et drôles (le maire, la voisine, le
-   bébé…), chacun avec une étiquette au-dessus de la tête.
-3. Scène 3 ou 4 : « Moi, … » : la situation PERSONNELLE et injuste de Rico face à la règle (l'exception, le pire score…).
-   Exemple de ton : « Moi, je n'ai jamais dit non de toute ma vie… alors tout le monde profite de moi. »
+1. HOOK (les 3 premières secondes décident de tout : 70 % des gens partent avant la 3e seconde si rien ne les accroche).
+   hook = la règle, mot pour mot comme le titre, 6 à 14 mots, prononçable en moins de 3 secondes.
+   Exemple : « Dans cette ville, chaque fois que tu éternues, tu te téléportes. »
+   hook_stage = l'image la plus SPECTACULAIRE de la règle (un géant, quelqu'un qui flotte, une étiquette énorme), plan large.
+2. Scène 1 = LE TWIST PERSONNEL TOUT DE SUITE (avant 5 secondes) : « Et moi… » / « Sauf que moi… » : pourquoi Rico est
+   l'exception ou la victime de la règle. C'est la question qui fait rester : « mais pourquoi lui ? ».
+   Exemples : « Sauf que moi, je suis le seul à ne jamais avoir éternué de ma vie. »
+   « Et moi, ce matin, j'ai éternué… en plein milieu du concours. »
+3. Scènes 2 à 4 : la règle en action sur les gens, avec 2 exemples visuels rapides et drôles (le maire, la voisine, le
+   bébé…), chacun avec une étiquette au-dessus de la tête, puis on revient vite à Rico.
+   INTERDIT au début : présenter le décor, « Bonjour », « Aujourd'hui je vais vous raconter », phrases d'ambiance.
 4. Boucles de curiosité : toutes les 3 ou 4 phrases, une relance qui donne envie de rester (« Jusqu'au jour où… »,
    « Mais ce que personne ne savait… », « Et là, j'ai compris un truc… »). Le spectateur doit toujours attendre une réponse.
 5. Un enjeu clair et de plus en plus grand (un rival, un concours, le maire, toute la ville qui regarde). Chaque phrase
