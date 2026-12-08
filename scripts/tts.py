@@ -34,7 +34,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-from common import ROOT, emit, espeak_dir, fail, ffmpeg_bin, log, read_json, write_json
+from common import CHANNEL, ROOT, emit, espeak_dir, fail, ffmpeg_bin, log, read_json, write_json
 
 warnings.filterwarnings("ignore")
 
@@ -141,7 +141,8 @@ class GeminiEngine:
             raise RuntimeError("GEMINI_API_KEY absente")
         cfg = load_config()
         self.voice = voice or "Puck"
-        self.models = [m for m in [cfg.get("gemini_model")] if m] + self.MODELS
+        locked = cfg.get(f"gemini_models_{CHANNEL}") if CHANNEL else None
+        self.models = locked or ([m for m in [cfg.get("gemini_model")] if m] + self.MODELS)
         self.tempo = float(cfg.get("gemini_tempo", 1.0))
         self.ffmpeg = ffmpeg_bin()
 
@@ -303,7 +304,9 @@ def main() -> None:
     speed = args.speed or cfg.get("speed", 1.1)
     voices = dict(cfg.get("voices", {}))
     if args.engine == "auto":
-        order = cfg.get("order", list(ENGINES))
+        # voix verrouillée par chaîne (ex. Rico : toujours Gemini/Puck, jamais de voix de secours)
+        order = cfg.get(f"order_{CHANNEL}") if CHANNEL else None
+        order = order or cfg.get("order", list(ENGINES))
     else:
         order = [args.engine]
         if args.voice:
