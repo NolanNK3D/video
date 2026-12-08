@@ -211,7 +211,7 @@
   },
   "scenes": {
    "type": "array",
-   "description": "12 à 17 scènes (une phrase dite chacune), dans l'ordre",
+   "description": "11 à 15 scènes (une phrase dite chacune), dans l'ordre",
    "items": {
     "type": "object",
     "properties": {

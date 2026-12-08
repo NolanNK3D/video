@@ -11,7 +11,7 @@ Règle de départ : {{SUJET}}
 Si la règle s'applique à tout le monde, le plus fort est souvent que Rico soit L'EXCEPTION (« …sauf moi ») ou celui à qui
 la règle arrive en premier (« …et le géant, c'est moi »). Le spectateur doit se demander : pourquoi lui ?
 
-## L'HISTOIRE (55 à 65 secondes, 170 à 205 mots au total, 12 à 17 scènes)
+## L'HISTOIRE (55 à 65 secondes, 145 à 170 mots au total, 11 à 15 scènes)
 Les vidéos « Dans cette ville » qui font des centaines de milliers de vues suivent toutes ce schéma (en version resserrée : chaque phrase compte) :
 1. hook = la règle, mot pour mot comme le titre. Exemple : « Dans cette ville, chaque fois que tu éternues, tu te téléportes. »
 2. Scènes 1 à 3 : la règle en action sur les gens, avec 2 ou 3 exemples visuels rapides et drôles (le maire, la voisine, le
