@@ -1,0 +1,37 @@
+name: Test TikTok (brouillon)
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/tiktok-test"]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VF_CHANNEL: ville
+      GH_TOKEN: ${{ github.token }}
+      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+      TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Envoyer la dernière vidéo Rico en brouillon
+        run: |
+          pip install -q cryptography
+          tag=$(gh release list --limit 50 --json tagName --jq '.[].tagName' | grep '^videos-ville-' | sort -r | head -1)
+          gh release download "$tag" -p '*.mp4' -D /tmp/tt
+          f=$(ls /tmp/tt/*.mp4 | head -1); ls -la "$f"
+          cd scripts && python -c "import sys,tiktok_api;from pathlib import Path;print(tiktok_api.upload_inbox(Path(sys.argv[1])))" "$f"
+      - name: Enregistrer le jeton TikTok
+        if: always()
+        run: |
+          [ -e tiktok_token.enc ] || exit 0
+          git config user.name "video-factory-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tiktok_token.enc; git diff --cached --quiet && exit 0
+          git commit -m "TikTok : jeton mis à jour"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
