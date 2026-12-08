@@ -30,6 +30,8 @@ Les vidéos « Dans cette ville » qui font des centaines de milliers de vues su
 ## STYLE
 - Phrases courtes, parlées, vivantes, tutoiement du spectateur parfois. Une phrase par scène.
 - Chiffres écrits en lettres dans voiceover_text (« dix-huit », pas « 18 »).
+- Ton ADO / JEUNE ADULTE (humour, vie moderne, téléphone, argent, popularité), jamais enfantin : pas de comptines,
+  pas de jouets, pas de vocabulaire de tout-petits. La chaîne est « tout public », pas « conçue pour les enfants ».
 - Tout public : pas de violence, pas de marques, pas de noms de jeux vidéo, pas de personnes réelles.
 
 ## MISE EN SCÈNE (stage de chaque scène)
