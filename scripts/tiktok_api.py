@@ -67,8 +67,15 @@ def access_token(key: str, secret: str) -> str:
     refresh = load_refresh(secret)
     if not refresh:
         raise RuntimeError("aucun jeton TikTok (lancer tiktok_auth.py puis créer le secret TIKTOK_REFRESH_TOKEN)")
-    res = token_request({"client_key": key, "client_secret": secret,
-                         "grant_type": "refresh_token", "refresh_token": refresh})
+    params = {"client_key": key, "client_secret": secret, "grant_type": "refresh_token"}
+    try:
+        res = token_request({**params, "refresh_token": refresh})
+    except RuntimeError:
+        backup = os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip()
+        if not backup or backup == refresh:
+            raise
+        log("jeton TikTok du dépôt refusé : essai avec le secret GitHub")
+        res = token_request({**params, "refresh_token": backup})
     if res.get("refresh_token"):
         save_refresh(res["refresh_token"], secret)
     return res["access_token"]
