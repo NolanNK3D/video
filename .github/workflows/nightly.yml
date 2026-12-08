@@ -44,6 +44,9 @@ jobs:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       YOUTUBE_TOKEN_JSON: ${{ matrix.channel == 'ville' && (secrets.YOUTUBE_TOKEN_JSON_VILLE || secrets.YOUTUBE_TOKEN_RICO_CUBIK || 'absent') || secrets.YOUTUBE_TOKEN_JSON }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI }}
+      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+      TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 
@@ -127,7 +130,7 @@ jobs:
         run: |
           git config user.name "video-factory-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in sujets*.csv last_batch*.txt stats*.json; do [ ! -e "$f" ] || git add "$f"; done
+          for f in sujets*.csv last_batch*.txt stats*.json tiktok_token.enc; do [ ! -e "$f" ] || git add "$f"; done
           git diff --cached --quiet && exit 0
           git commit -m "Sujets : mise à jour du lot de nuit"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

@@ -11,7 +11,7 @@ import argparse
 import shutil
 from pathlib import Path
 
-from common import TIKTOK, emit, fail, read_json
+from common import CHANNEL, TIKTOK, emit, fail, log, read_json
 
 
 def main() -> None:
@@ -40,7 +40,15 @@ def main() -> None:
     if args.youtube_url:
         lines += ["", f"YouTube : {args.youtube_url}"]
     txt.write_text("\n".join(lines) + "\n", encoding="utf-8-sig")  # BOM : le Bloc-notes affiche bien les accents
-    emit({"ok": True, "video": str(dst), "txt": str(txt)})
+    inbox: dict = {"skipped": "chaîne sans TikTok auto"}
+    if CHANNEL == "ville":
+        try:
+            from tiktok_api import upload_inbox
+            inbox = upload_inbox(video)
+        except Exception as e:  # noqa: BLE001 - TikTok ne doit jamais bloquer YouTube
+            log(f"TikTok brouillon : échec ({e})")
+            inbox = {"ok": False, "error": str(e)[:300]}
+    emit({"ok": True, "video": str(dst), "txt": str(txt), "tiktok_inbox": inbox})
 
 
 if __name__ == "__main__":
