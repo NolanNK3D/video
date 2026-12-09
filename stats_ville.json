@@ -1,18 +1,58 @@
 {
   "updated": "2026-12-09",
   "retention": true,
-  "count": 0,
+  "count": 1,
   "top": [],
   "flop": [],
   "best_hashtags": [],
-  "videos": [],
+  "videos": [
+    {
+      "id": "w7t7QPl27yA",
+      "title": "Dans cette ville, ta taille dépend de ta note",
+      "published": "2026-12-07",
+      "views": 24324,
+      "likes": 356,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#ecole",
+        "#humour",
+        "#shorts"
+      ],
+      "retention_pct": 83.7,
+      "avg_seconds": 33,
+      "subs_gained": 9
+    }
+  ],
   "recent": [
+    {
+      "id": "pRHoqiIvN6c",
+      "title": "Dans cette ville, chaque like sur ta photo te fait grandir d'un centimètre 📸📏",
+      "published": "2026-12-09",
+      "views": 1224,
+      "likes": 40,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#like",
+        "#pourtoi",
+        "#roblox",
+        "#selfie",
+        "#storytime"
+      ]
+    },
     {
       "id": "S5sLnVSD-Ps",
       "title": "Dans cette ville, tout le monde a un super-pouvoir, sauf moi 🦸🙋",
       "published": "2026-12-08",
-      "views": 1627,
-      "likes": 32,
+      "views": 2870,
+      "likes": 38,
       "comments": 2,
       "recent": true,
       "hashtags": [
@@ -26,23 +66,7 @@
         "#storytime",
         "#superpouvoir"
       ]
-    },
-    {
-      "id": "w7t7QPl27yA",
-      "title": "Dans cette ville, ta taille dépend de ta note",
-      "published": "2026-12-07",
-      "views": 21318,
-      "likes": 314,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#animation",
-        "#danscetteville",
-        "#ecole",
-        "#humour",
-        "#shorts"
-      ]
     }
   ],
-  "total_views": 22945
+  "total_views": 28418
 }
