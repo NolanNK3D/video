@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-09",
   "retention": true,
-  "count": 2,
+  "count": 4,
   "top": [],
   "flop": [],
   "best_hashtags": [],
@@ -10,7 +10,7 @@
       "id": "4ClHlsAlQpw",
       "title": "Pourquoi le ciel est bleu ? La vraie explication en 45 secondes",
       "published": "2026-12-07",
-      "views": 440,
+      "views": 441,
       "likes": 6,
       "comments": 0,
       "recent": false,
@@ -21,9 +21,9 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 61.1,
-      "avg_seconds": 26,
-      "subs_gained": 1
+      "retention_pct": 43.9,
+      "avg_seconds": 19,
+      "subs_gained": 3
     },
     {
       "id": "tjTypPSsYak",
@@ -40,17 +40,131 @@
         "#secondeguerremondiale",
         "#shorts"
       ],
-      "retention_pct": 37.5,
-      "avg_seconds": 21,
+      "retention_pct": 41.6,
+      "avg_seconds": 24,
       "subs_gained": 0
+    },
+    {
+      "id": "GifPmKko4kY",
+      "title": "Comment le GPS de ton téléphone te trouve sans jamais parler aux satellites",
+      "published": "2026-12-07",
+      "views": 31,
+      "likes": 1,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#gps",
+        "#savoir",
+        "#science",
+        "#shorts",
+        "#technologie"
+      ],
+      "retention_pct": 35.4,
+      "avg_seconds": 16,
+      "subs_gained": 0
+    },
+    {
+      "id": "oNvulEEgsWA",
+      "title": "Pourquoi les avions laissent des traînées blanches dans le ciel ? La vraie raison",
+      "published": "2026-12-07",
+      "views": 4,
+      "likes": 2,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#avion",
+        "#meteo",
+        "#savoir",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 13,
+      "avg_seconds": 6,
+      "subs_gained": 1
     }
   ],
   "recent": [
     {
+      "id": "yzxYJj_rTEU",
+      "title": "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
+      "published": "2026-12-09",
+      "views": 3,
+      "likes": 0,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#catastrophe",
+        "#histoire",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#shorts",
+        "#tchernobyl",
+        "#urss"
+      ]
+    },
+    {
+      "id": "pCSv74q_M4w",
+      "title": "Il a vendu la tour Eiffel deux fois : l'arnaque incroyable de Victor Lustig",
+      "published": "2026-12-09",
+      "views": 1076,
+      "likes": 23,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#arnaque",
+        "#histoire",
+        "#shorts",
+        "#toureiffel",
+        "#victorlustig"
+      ],
+      "retention_pct": 0,
+      "avg_seconds": 0,
+      "subs_gained": 0
+    },
+    {
+      "id": "2PNUxN4fXZs",
+      "title": "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
+      "published": "2026-12-09",
+      "views": 1094,
+      "likes": 18,
+      "comments": 1,
+      "recent": true,
+      "hashtags": [
+        "#animaux",
+        "#flamantrose",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#nature",
+        "#science",
+        "#shorts"
+      ]
+    },
+    {
+      "id": "0FXRbXpT-Uk",
+      "title": "Pourquoi la musique te donne des frissons : ton cerveau te drogue !",
+      "published": "2026-12-09",
+      "views": 1067,
+      "likes": 23,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#cerveau",
+        "#frissons",
+        "#musique",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 0,
+      "avg_seconds": 0,
+      "subs_gained": 0
+    },
+    {
       "id": "GY-QS87lmHQ",
       "title": "Violette Jessop : la femme qui a survécu au Titanic et à ses deux jumeaux",
       "published": "2026-12-08",
-      "views": 5,
+      "views": 15,
       "likes": 1,
       "comments": 0,
       "recent": true,
@@ -79,13 +193,16 @@
         "#histoire",
         "#nasa",
         "#shorts"
-      ]
+      ],
+      "retention_pct": 0,
+      "avg_seconds": 0,
+      "subs_gained": 0
     },
     {
       "id": "Jvf4RTGatTU",
       "title": "Ton micro-ondes ne chauffe pas ton repas : il fait danser l'eau !",
       "published": "2026-12-08",
-      "views": 1074,
+      "views": 1075,
       "likes": 20,
       "comments": 0,
       "recent": true,
@@ -104,8 +221,8 @@
       "id": "n0K_894cYEg",
       "title": "Mary Celeste : le navire retrouvé sans personne à bord, 10 disparus jamais retrouvés",
       "published": "2026-12-08",
-      "views": 210,
-      "likes": 4,
+      "views": 297,
+      "likes": 7,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -123,7 +240,7 @@
       "id": "gXZLVp5ySC0",
       "title": "Comment les chauves-souris voient dans le noir avec leurs oreilles",
       "published": "2026-12-08",
-      "views": 975,
+      "views": 978,
       "likes": 14,
       "comments": 0,
       "recent": true,
@@ -133,43 +250,11 @@
         "#echolocation",
         "#science",
         "#shorts"
-      ]
-    },
-    {
-      "id": "oNvulEEgsWA",
-      "title": "Pourquoi les avions laissent des traînées blanches dans le ciel ? La vraie raison",
-      "published": "2026-12-07",
-      "views": 4,
-      "likes": 2,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#avion",
-        "#meteo",
-        "#savoir",
-        "#science",
-        "#shorts"
-      ]
-    },
-    {
-      "id": "GifPmKko4kY",
-      "title": "Comment le GPS de ton téléphone te trouve sans jamais parler aux satellites",
-      "published": "2026-12-07",
-      "views": 29,
-      "likes": 1,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#gps",
-        "#savoir",
-        "#science",
-        "#shorts",
-        "#technologie"
       ],
-      "retention_pct": 11.9,
-      "avg_seconds": 5,
+      "retention_pct": 27.7,
+      "avg_seconds": 13,
       "subs_gained": 0
     }
   ],
-  "total_views": 2763
+  "total_views": 6107
 }
