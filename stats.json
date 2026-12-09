@@ -1,18 +1,57 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "retention": true,
-  "count": 0,
+  "count": 2,
   "top": [],
   "flop": [],
   "best_hashtags": [],
-  "videos": [],
+  "videos": [
+    {
+      "id": "4ClHlsAlQpw",
+      "title": "Pourquoi le ciel est bleu ? La vraie explication en 45 secondes",
+      "published": "2026-12-07",
+      "views": 440,
+      "likes": 6,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#ciel",
+        "#physique",
+        "#savoir",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 61.1,
+      "avg_seconds": 26,
+      "subs_gained": 1
+    },
+    {
+      "id": "tjTypPSsYak",
+      "title": "Il a combattu 29 ans après la fin de la guerre : l'histoire folle de Hiroo Onoda",
+      "published": "2026-12-07",
+      "views": 26,
+      "likes": 3,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#hirooonoda",
+        "#histoire",
+        "#japon",
+        "#secondeguerremondiale",
+        "#shorts"
+      ],
+      "retention_pct": 37.5,
+      "avg_seconds": 21,
+      "subs_gained": 0
+    }
+  ],
   "recent": [
     {
       "id": "GY-QS87lmHQ",
       "title": "Violette Jessop : la femme qui a survécu au Titanic et à ses deux jumeaux",
       "published": "2026-12-08",
-      "views": 3,
-      "likes": 0,
+      "views": 5,
+      "likes": 1,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -30,7 +69,7 @@
       "id": "6nTyRUvsK78",
       "title": "Apollo 13 : le filtre bricolé qui a sauvé 3 astronautes",
       "published": "2026-12-08",
-      "views": 4,
+      "views": 0,
       "likes": 0,
       "comments": 0,
       "recent": true,
@@ -46,8 +85,8 @@
       "id": "Jvf4RTGatTU",
       "title": "Ton micro-ondes ne chauffe pas ton repas : il fait danser l'eau !",
       "published": "2026-12-08",
-      "views": 1021,
-      "likes": 19,
+      "views": 1074,
+      "likes": 20,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -65,7 +104,7 @@
       "id": "n0K_894cYEg",
       "title": "Mary Celeste : le navire retrouvé sans personne à bord, 10 disparus jamais retrouvés",
       "published": "2026-12-08",
-      "views": 127,
+      "views": 210,
       "likes": 4,
       "comments": 0,
       "recent": true,
@@ -84,8 +123,8 @@
       "id": "gXZLVp5ySC0",
       "title": "Comment les chauves-souris voient dans le noir avec leurs oreilles",
       "published": "2026-12-08",
-      "views": 699,
-      "likes": 12,
+      "views": 975,
+      "likes": 14,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -116,7 +155,7 @@
       "id": "GifPmKko4kY",
       "title": "Comment le GPS de ton téléphone te trouve sans jamais parler aux satellites",
       "published": "2026-12-07",
-      "views": 28,
+      "views": 29,
       "likes": 1,
       "comments": 0,
       "recent": true,
@@ -126,40 +165,11 @@
         "#science",
         "#shorts",
         "#technologie"
-      ]
-    },
-    {
-      "id": "tjTypPSsYak",
-      "title": "Il a combattu 29 ans après la fin de la guerre : l'histoire folle de Hiroo Onoda",
-      "published": "2026-12-07",
-      "views": 25,
-      "likes": 3,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#hirooonoda",
-        "#histoire",
-        "#japon",
-        "#secondeguerremondiale",
-        "#shorts"
-      ]
-    },
-    {
-      "id": "4ClHlsAlQpw",
-      "title": "Pourquoi le ciel est bleu ? La vraie explication en 45 secondes",
-      "published": "2026-12-07",
-      "views": 233,
-      "likes": 4,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#ciel",
-        "#physique",
-        "#savoir",
-        "#science",
-        "#shorts"
-      ]
+      ],
+      "retention_pct": 11.9,
+      "avg_seconds": 5,
+      "subs_gained": 0
     }
   ],
-  "total_views": 2144
+  "total_views": 2763
 }
