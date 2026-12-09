@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "retention": true,
   "count": 0,
   "top": [],
@@ -11,8 +11,8 @@
       "id": "S5sLnVSD-Ps",
       "title": "Dans cette ville, tout le monde a un super-pouvoir, sauf moi 🦸🙋",
       "published": "2026-12-08",
-      "views": 718,
-      "likes": 21,
+      "views": 1627,
+      "likes": 32,
       "comments": 2,
       "recent": true,
       "hashtags": [
@@ -31,8 +31,8 @@
       "id": "w7t7QPl27yA",
       "title": "Dans cette ville, ta taille dépend de ta note",
       "published": "2026-12-07",
-      "views": 14101,
-      "likes": 292,
+      "views": 21318,
+      "likes": 314,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -44,5 +44,5 @@
       ]
     }
   ],
-  "total_views": 14819
+  "total_views": 22945
 }
