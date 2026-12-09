@@ -146,7 +146,7 @@ jobs:
           [ ${#files[@]} -eq 0 ] && { echo "Aucune vidéo à publier"; exit 0; }
           tag="videos-${VF_CHANNEL:-mm}-$(date -u +%Y%m%d-%H%M)"
           gh release create "$tag" "${files[@]}" --title "Vidéos du $(date -u +%d/%m/%Y)" \
-            --notes-file <(echo "Légende TikTok à copier :"; echo; sed '1s/^\xEF\xBB\xBF//' output/a_poster_tiktok/*.txt)
+            --notes-file <(echo "Légende TikTok à copier :"; echo; sed 's/^\xEF\xBB\xBF//' output/a_poster_tiktok/*.txt)
           # ménage : on garde les 7 dernières
           gh release list --limit 100 --json tagName --jq '.[].tagName' | grep "^videos-${VF_CHANNEL:-mm}-" | sort -r | tail -n +8 | \
             while read t; do gh release delete "$t" --yes --cleanup-tag; done
