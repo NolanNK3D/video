@@ -37,7 +37,8 @@
         "description": "identifiant court en minuscules (ex. leo)"
        },
        "name": {
-        "type": "string"
+        "type": "string",
+        "description": "Prénom cohérent avec gender (ex. Léa pour une fille, Malik pour un garçon) ou rôle (« la maire », « le voisin »)"
        },
        "shirt": {
         "type": "string",
@@ -75,11 +76,20 @@
          "headphones",
          "mustache"
         ]
+       },
+       "gender": {
+        "type": "string",
+        "enum": [
+         "garçon",
+         "fille"
+        ],
+        "description": "Fixe pour toute la vidéo. fille → hairStyle long ou bun ; garçon → short, spiky, cap ou bald. Rico = garçon."
        }
       },
       "required": [
        "id",
        "name",
+       "gender",
        "shirt",
        "pants",
        "skin",

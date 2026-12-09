@@ -45,8 +45,20 @@ Les vidéos « Dans cette ville » qui font des centaines de milliers de vues su
 - Varie les plans : enchaîne wide, close, low, medium. close pour une émotion forte, low pour quelqu'un d'impressionnant ou de géant.
 - Utilise scale et label pour rendre la règle VISIBLE : la taille, une note, un prix, un âge, un score au-dessus des têtes. Les étiquettes doivent changer quand l'histoire change.
 - Choisis action et expr en accord avec la phrase (cry + sad quand il est triste, shocked + shocked pour une surprise, dance + happy pour la victoire, jump + happy, walk / run pour un déplacement).
-- 2 à 4 personnages au casting, couleurs de vêtements bien différentes, teintes de peau variées. Chaque scène : 1 à 4 personnages.
+- 2 à 4 personnages au casting (gender garçon/fille fixe, coiffure cohérente), couleurs de vêtements bien différentes, teintes de peau variées. Chaque scène : 1 à 4 personnages.
 - hook_stage : un plan large qui montre la règle.
+
+## COHÉRENCE (vérifie-la phrase par phrase avant de répondre)
+- Chaque personnage du casting a UN genre fixe (gender) et la même apparence du début à la fin. Si la phrase parle
+  « d'un homme », « du voisin », « de mon frère », le focus de la scène est un personnage garçon ; « une femme », « la voisine »,
+  « ma sœur » → un personnage fille. Ne jamais montrer une fille quand le texte dit « il » (et inversement).
+- Un même personnage garde le même nom, le même rôle et les mêmes vêtements dans toutes les scènes.
+- Le texte ne décrit QUE ce que l'image peut montrer. scale 1 = taille normale (environ 1 m 70), 3 = géant de 5 mètres
+  maximum, 0.4 = minuscule. N'écris jamais « il touche le ciel », « plus grand que les immeubles », « des kilomètres » :
+  reste dans ce que l'on voit. Une étiquette « 1 M 80 » va avec scale 1, pas avec un géant.
+- Les chiffres dits à voix haute et ceux des étiquettes sont IDENTIQUES et évoluent logiquement (un compteur qui monte
+  ne redescend pas sans raison expliquée).
+- La règle de la ville ne change pas en cours de route, et la fin la respecte.
 
 ## SORTIE
 - title : la règle, commence par « Dans cette ville, », 45 à 75 caractères, SANS emoji.

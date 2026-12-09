@@ -53,33 +53,35 @@ Règles :
 """
 
 
-PROMPT_VILLE = """Propose {count} règles de ville absurdes pour des YouTube Shorts « Dans cette ville » en français.
+PROMPT_VILLE = """Propose {count} sujets pour des YouTube Shorts « Dans cette ville » en français (mois en cours : {month}).
 
-Chaque sujet commence par « Dans cette ville, » et énonce UNE règle absurde, FUN et surprenante, comprise en une seconde,
-qui donne envie de savoir ce qui va se passer. Il faut que ça fasse rire ou rêver, pas une règle « scolaire » ou banale.
-Exemples du NIVEAU attendu (ne les reprends pas) :
-« Dans cette ville, chaque fois que tu éternues, tu te téléportes »,
-« Dans cette ville, les chiens sont les patrons et les humains les animaux de compagnie »,
-« Dans cette ville, tout ce que tu dessines devient réel pendant une heure »,
-« Dans cette ville, quand tu danses, la gravité disparaît ».
+Analyse des 30 meilleures vidéos du genre (500 000 à 1,3 million de vues) : les gagnantes ont une règle ULTRA SIMPLE,
+universelle, comprise en une seconde par un enfant de 10 ans comme par un adulte, qui touche une émotion de base
+(argent, pouvoir, amour, honte, interdit, injustice, mystère). Titre COURT : 35 à 60 caractères.
+
+Les FORMULES qui cartonnent (utilise-les, mais avec des idées 100 % nouvelles) :
+1. L'INTERDIT : « Dans cette ville, il est interdit de … » (dire non, s'asseoir, pleurer, chuchoter…) → l'enjeu est immédiat.
+2. LE PRIX : « Dans cette ville, [geste banal] coûte [somme] € » → chaque action devient un drame.
+3. LE STATUT : « Dans cette ville, le premier / le dernier / le plus … devient roi / maire / riche ».
+4. LE DESTIN À 10 ANS : « Dans cette ville, à dix ans, on reçoit … pour toute sa vie » (métier, pouvoir, âge, couleur…).
+5. « TOUT LE MONDE … SAUF MOI » : tout le monde a / est quelque chose, sauf Rico (environ 1 sujet sur 3).
+6. « … ET C'EST DE MA FAUTE » : quelque chose d'énorme arrive à toute la ville, et c'est Rico la cause.
+7. LE MYSTÈRE : « Dans cette ville, on n'a pas le droit de …, alors pourquoi … ? » → question qui force à regarder la fin.
+8. L'ÉCOLE : notes, profs, récré, bulletin (notre meilleure vidéo : « ta taille dépend de ta note », 23 000 vues).
+9. LA SAISON : en décembre, Noël, le Père Noël, les cadeaux, le réveillon ; en été les vacances ; etc. (2 ou 3 sujets).
 
 Règles :
-- INTERDIT : notes, école, devoirs, taille qui dépend d'un chiffre, règles trop proches de ça.
-- Thèmes qui marchent le MIEUX (au moins la moitié des sujets) : la VIE MODERNE qui devient réelle sur le corps ou la vie
-  des gens : téléphone, scroll, textos, notifications, likes, abonnés, aura, temps d'écran, argent, prénom, selfies,
-  messages vocaux, batterie… (ex. « plus tu scrolles, plus tes jambes s'allongent »). L'effet se voit sur les gens ou
-  en étiquette au-dessus des têtes (« 9 000 abonnés », « aura -500 », « 12 € »).
-- Environ un sujet sur trois avec le twist « …sauf moi » (Rico est l'exception) ou « …et c'est moi » (ça tombe sur lui).
-- Autres thèmes : super-pouvoirs absurdes, gravité, âge, taille, danse, rire, chance, vitesse, popularité,
-  fêtes, sport délirant, rôles inversés (enfants qui dirigent, grands-parents champions…), concours, anniversaires.
+- Pas de copie : n'utilise pas les idées déjà vues ailleurs (interdit de dire non, Père Noël méchant, premier réveillé roi,
+  toucher le sol coûte 10 €, dieu qui choisit à 10 ans, tous les bébés nés le même jour, 100 mots par jour…).
 - La vidéo ne montre QUE des personnages humains en blocs dans 6 décors (rue, parc, salle de classe, maison, magasin, stade),
-  avec des étiquettes au-dessus des têtes. L'effet de la règle doit donc se voir SUR LES GENS : ils rétrécissent, deviennent
-  géants, sautent très haut, dansent sans pouvoir s'arrêter, rient, pleurent, tombent, courent, changent d'âge, de niveau,
-  de score, de super-pouvoir (affiché en étiquette)…
-- INTERDIT : animaux, monstres, nourriture vivante, véhicules, objets magiques visibles, météo : on ne peut pas les dessiner.
-- Tout public, pas de violence, pas de marques ni de noms de jeux vidéo.
+  avec des étiquettes au-dessus des têtes (prix, âge, score, statut). L'effet doit se voir SUR LES GENS : taille (de
+  minuscule à 5 m maximum), actions (danser, courir, pleurer, rire, tomber, s'asseoir), étiquettes. Le Père Noël = un humain.
+- INTERDIT : animaux, monstres, nourriture vivante, véhicules, objets magiques visibles, météo, « plus haut que le ciel ».
+- Tout public, pas de violence, pas de marques, pas de noms de jeux vidéo, pas de religion ni de politique, pas de
+  thème d'origine ou d'orientation.
+- Évite les règles compliquées à deux étages (« chaque like sur ta photo te fait grandir d'un centimètre » = trop long).
 - type = "ville" pour tous.
-- Varie fortement les idées. N'en reprends AUCUNE de cette liste :
+- Varie fortement les formules. N'en reprends AUCUNE de cette liste :
 {existing}
 """
 
@@ -98,7 +100,10 @@ def main() -> None:
         return
 
     existing = "\n".join(f"- {r['sujet']}" for r in rows[-300:]) or "- (aucun)"
-    prompt = (PROMPT_VILLE if CHANNEL == "ville" else PROMPT).format(count=args.count, existing=existing)
+    prompt = (PROMPT_VILLE if CHANNEL == "ville" else PROMPT).format(
+        count=args.count, existing=existing,
+        month=["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",
+               "novembre", "décembre"][__import__("datetime").date.today().month - 1])
     st = load_stats()
     if st.get("top"):
         prompt += ("\nStatistiques de la chaîne. Vidéos qui ont LE MIEUX marché :\n" + "\n".join(f"- {t}" for t in st["top"])

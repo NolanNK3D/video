@@ -50,7 +50,16 @@ def validate_ville(stdout: str) -> dict:
     except Exception as e:
         return {"ok": False, "errors": [f"JSON illisible : {e}"]}
     errs: list[str] = []
-    cast = {c.get("id") for c in d.get("ville", {}).get("cast", [])}
+    cast_list = d.get("ville", {}).get("cast", [])
+    cast = {c.get("id") for c in cast_list}
+    for c in cast_list:  # cohérence : une fille ne devient pas un garçon d'une scène à l'autre
+        g, h = c.get("gender"), c.get("hairStyle")
+        if g == "fille" and h not in ("long", "bun"):
+            errs.append(f"{c.get('id')} est une fille : hairStyle long ou bun (pas {h})")
+        if g == "garçon" and h in ("long", "bun"):
+            errs.append(f"{c.get('id')} est un garçon : hairStyle short, spiky, cap ou bald (pas {h})")
+        if c.get("id") == "rico" and g != "garçon":
+            errs.append("rico est un garçon")
     if "rico" not in cast:
         errs.append("le casting doit commencer par la mascotte rico")
     scenes = d.get("scenes", [])
@@ -67,7 +76,7 @@ def validate_ville(stdout: str) -> dict:
         if not st.get("actors"):
             errs.append(f"scène {i} : aucun personnage")
         for a in st.get("actors", []):
-            a["scale"] = max(0.3, min(3.5, float(a.get("scale") or 1)))
+            a["scale"] = max(0.3, min(3.0, float(a.get("scale") or 1)))
     if not d.get("title", "").lower().startswith("dans cette ville"):
         errs.append("le titre doit commencer par « Dans cette ville, »")
     if errs:

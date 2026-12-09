@@ -11,6 +11,7 @@ export type CastMember = {
   skin: string;
   hair: string;
   hairStyle: HairStyle;
+  gender?: "garçon" | "fille";
   accessory?: Accessory;
 };
 
