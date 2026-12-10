@@ -1,11 +1,30 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "retention": true,
-  "count": 4,
+  "count": 5,
   "top": [],
   "flop": [],
   "best_hashtags": [],
   "videos": [
+    {
+      "id": "gXZLVp5ySC0",
+      "title": "Comment les chauves-souris voient dans le noir avec leurs oreilles",
+      "published": "2026-12-08",
+      "views": 980,
+      "likes": 16,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animaux",
+        "#chauvesouris",
+        "#echolocation",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 27.7,
+      "avg_seconds": 13,
+      "subs_gained": 0
+    },
     {
       "id": "4ClHlsAlQpw",
       "title": "Pourquoi le ciel est bleu ? La vraie explication en 45 secondes",
@@ -48,7 +67,7 @@
       "id": "GifPmKko4kY",
       "title": "Comment le GPS de ton téléphone te trouve sans jamais parler aux satellites",
       "published": "2026-12-07",
-      "views": 31,
+      "views": 32,
       "likes": 1,
       "comments": 0,
       "recent": false,
@@ -88,7 +107,7 @@
       "id": "yzxYJj_rTEU",
       "title": "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
       "published": "2026-12-09",
-      "views": 3,
+      "views": 6,
       "likes": 0,
       "comments": 0,
       "recent": true,
@@ -107,7 +126,7 @@
       "id": "pCSv74q_M4w",
       "title": "Il a vendu la tour Eiffel deux fois : l'arnaque incroyable de Victor Lustig",
       "published": "2026-12-09",
-      "views": 1076,
+      "views": 1080,
       "likes": 23,
       "comments": 0,
       "recent": true,
@@ -126,7 +145,7 @@
       "id": "2PNUxN4fXZs",
       "title": "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
       "published": "2026-12-09",
-      "views": 1094,
+      "views": 1096,
       "likes": 18,
       "comments": 1,
       "recent": true,
@@ -202,7 +221,7 @@
       "id": "Jvf4RTGatTU",
       "title": "Ton micro-ondes ne chauffe pas ton repas : il fait danser l'eau !",
       "published": "2026-12-08",
-      "views": 1075,
+      "views": 1077,
       "likes": 20,
       "comments": 0,
       "recent": true,
@@ -221,7 +240,7 @@
       "id": "n0K_894cYEg",
       "title": "Mary Celeste : le navire retrouvé sans personne à bord, 10 disparus jamais retrouvés",
       "published": "2026-12-08",
-      "views": 297,
+      "views": 318,
       "likes": 7,
       "comments": 0,
       "recent": true,
@@ -235,26 +254,7 @@
         "#navirefantome",
         "#shorts"
       ]
-    },
-    {
-      "id": "gXZLVp5ySC0",
-      "title": "Comment les chauves-souris voient dans le noir avec leurs oreilles",
-      "published": "2026-12-08",
-      "views": 978,
-      "likes": 14,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#animaux",
-        "#chauvesouris",
-        "#echolocation",
-        "#science",
-        "#shorts"
-      ],
-      "retention_pct": 27.7,
-      "avg_seconds": 13,
-      "subs_gained": 0
     }
   ],
-  "total_views": 6107
+  "total_views": 6142
 }
