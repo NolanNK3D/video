@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "retention": true,
   "count": 1,
   "top": [],
@@ -10,8 +10,8 @@
       "id": "w7t7QPl27yA",
       "title": "Dans cette ville, ta taille dépend de ta note",
       "published": "2026-12-07",
-      "views": 24324,
-      "likes": 356,
+      "views": 24538,
+      "likes": 357,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -31,8 +31,8 @@
       "id": "pRHoqiIvN6c",
       "title": "Dans cette ville, chaque like sur ta photo te fait grandir d'un centimètre 📸📏",
       "published": "2026-12-09",
-      "views": 1224,
-      "likes": 40,
+      "views": 1438,
+      "likes": 44,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -51,8 +51,8 @@
       "id": "S5sLnVSD-Ps",
       "title": "Dans cette ville, tout le monde a un super-pouvoir, sauf moi 🦸🙋",
       "published": "2026-12-08",
-      "views": 2870,
-      "likes": 38,
+      "views": 3146,
+      "likes": 39,
       "comments": 2,
       "recent": true,
       "hashtags": [
@@ -68,5 +68,5 @@
       ]
     }
   ],
-  "total_views": 28418
+  "total_views": 29122
 }
