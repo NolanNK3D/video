@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 
 from common import CHANNEL, SCRIPTS, emit, fail, log, norm
@@ -128,6 +129,9 @@ def main() -> None:
     added = 0
     for t in topics:
         s, ty = " ".join(t.get("sujet", "").split()), t.get("type")
+        if CHANNEL != "ville" and re.search(r"\bexcept[ée]\b|\bsauf\b|\bhors\b", s, re.I):
+            log(f"sujet rejeté (fait référence à la liste d'exclusion) : {s}")
+            continue
         if s and ty in TYPES and norm(s) not in seen:
             rows.append({"sujet": s, "type": ty, "statut": "à faire"})
             seen.add(norm(s))
