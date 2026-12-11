@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "retention": true,
-  "count": 1,
+  "count": 2,
   "top": [],
   "flop": [],
   "best_hashtags": [],
@@ -10,7 +10,7 @@
       "id": "w7t7QPl27yA",
       "title": "Dans cette ville, ta taille dépend de ta note",
       "published": "2026-12-07",
-      "views": 24538,
+      "views": 24572,
       "likes": 357,
       "comments": 0,
       "recent": false,
@@ -21,18 +21,61 @@
         "#humour",
         "#shorts"
       ],
-      "retention_pct": 83.7,
+      "retention_pct": 84.8,
       "avg_seconds": 33,
-      "subs_gained": 9
+      "subs_gained": 41
+    },
+    {
+      "id": "S5sLnVSD-Ps",
+      "title": "Dans cette ville, tout le monde a un super-pouvoir, sauf moi 🦸🙋",
+      "published": "2026-12-08",
+      "views": 3268,
+      "likes": 42,
+      "comments": 2,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#course",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#pourtoi",
+        "#roblox",
+        "#storytime",
+        "#superpouvoir"
+      ],
+      "retention_pct": 46.3,
+      "avg_seconds": 36,
+      "subs_gained": 6
     }
   ],
   "recent": [
     {
+      "id": "ZMd-rsiTR5A",
+      "title": "Dans cette ville, le Père Noël ne livre que le plus sage 🎅😇",
+      "published": "2026-12-10",
+      "views": 2732,
+      "likes": 72,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#noel",
+        "#perenoel",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ]
+    },
+    {
       "id": "pRHoqiIvN6c",
       "title": "Dans cette ville, chaque like sur ta photo te fait grandir d'un centimètre 📸📏",
       "published": "2026-12-09",
-      "views": 1438,
-      "likes": 44,
+      "views": 3804,
+      "likes": 99,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -46,27 +89,7 @@
         "#selfie",
         "#storytime"
       ]
-    },
-    {
-      "id": "S5sLnVSD-Ps",
-      "title": "Dans cette ville, tout le monde a un super-pouvoir, sauf moi 🦸🙋",
-      "published": "2026-12-08",
-      "views": 3146,
-      "likes": 39,
-      "comments": 2,
-      "recent": true,
-      "hashtags": [
-        "#animation",
-        "#course",
-        "#danscetteville",
-        "#fyp",
-        "#histoire",
-        "#pourtoi",
-        "#roblox",
-        "#storytime",
-        "#superpouvoir"
-      ]
     }
   ],
-  "total_views": 29122
+  "total_views": 34376
 }
