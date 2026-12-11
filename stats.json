@@ -1,17 +1,53 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "retention": true,
-  "count": 5,
-  "top": [],
-  "flop": [],
-  "best_hashtags": [],
+  "count": 9,
+  "top": [
+    "Ton micro-ondes ne chauffe pas ton repas : il fait danser l'eau !",
+    "Comment les chauves-souris voient dans le noir avec leurs oreilles"
+  ],
+  "flop": [
+    "Pourquoi les avions laissent des traînées blanches dans le ciel ? La vraie raison",
+    "Apollo 13 : le filtre bricolé qui a sauvé 3 astronautes"
+  ],
+  "best_hashtags": [
+    "#histoirevraie",
+    "#lesavaistu",
+    "#minutemystere",
+    "#science",
+    "#shorts",
+    "#histoire",
+    "#savoir"
+  ],
   "videos": [
+    {
+      "id": "Jvf4RTGatTU",
+      "title": "Ton micro-ondes ne chauffe pas ton repas : il fait danser l'eau !",
+      "published": "2026-12-08",
+      "views": 1195,
+      "likes": 24,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#comment",
+        "#culturegenerale",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#microondes",
+        "#minutemystere",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 22.7,
+      "avg_seconds": 11,
+      "subs_gained": 1
+    },
     {
       "id": "gXZLVp5ySC0",
       "title": "Comment les chauves-souris voient dans le noir avec leurs oreilles",
       "published": "2026-12-08",
-      "views": 980,
-      "likes": 16,
+      "views": 1030,
+      "likes": 18,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -21,15 +57,37 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 27.7,
-      "avg_seconds": 13,
+      "retention_pct": 31.1,
+      "avg_seconds": 14,
+      "subs_gained": 2
+    },
+    {
+      "id": "n0K_894cYEg",
+      "title": "Mary Celeste : le navire retrouvé sans personne à bord, 10 disparus jamais retrouvés",
+      "published": "2026-12-08",
+      "views": 328,
+      "likes": 8,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#histoire",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#maryceleste",
+        "#minutemystere",
+        "#mystere",
+        "#navirefantome",
+        "#shorts"
+      ],
+      "retention_pct": 144.5,
+      "avg_seconds": 79,
       "subs_gained": 0
     },
     {
       "id": "4ClHlsAlQpw",
       "title": "Pourquoi le ciel est bleu ? La vraie explication en 45 secondes",
       "published": "2026-12-07",
-      "views": 441,
+      "views": 443,
       "likes": 6,
       "comments": 0,
       "recent": false,
@@ -40,8 +98,8 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 43.9,
-      "avg_seconds": 19,
+      "retention_pct": 40.8,
+      "avg_seconds": 17,
       "subs_gained": 3
     },
     {
@@ -59,15 +117,15 @@
         "#secondeguerremondiale",
         "#shorts"
       ],
-      "retention_pct": 41.6,
-      "avg_seconds": 24,
+      "retention_pct": 39.6,
+      "avg_seconds": 22,
       "subs_gained": 0
     },
     {
       "id": "GifPmKko4kY",
       "title": "Comment le GPS de ton téléphone te trouve sans jamais parler aux satellites",
       "published": "2026-12-07",
-      "views": 32,
+      "views": 34,
       "likes": 1,
       "comments": 0,
       "recent": false,
@@ -78,8 +136,30 @@
         "#shorts",
         "#technologie"
       ],
-      "retention_pct": 35.4,
-      "avg_seconds": 16,
+      "retention_pct": 29.4,
+      "avg_seconds": 13,
+      "subs_gained": 0
+    },
+    {
+      "id": "GY-QS87lmHQ",
+      "title": "Violette Jessop : la femme qui a survécu au Titanic et à ses deux jumeaux",
+      "published": "2026-12-08",
+      "views": 15,
+      "likes": 1,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#histoire",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#naufrage",
+        "#shorts",
+        "#titanic",
+        "#violetjessop"
+      ],
+      "retention_pct": 40.9,
+      "avg_seconds": 22,
       "subs_gained": 0
     },
     {
@@ -97,17 +177,74 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 13,
-      "avg_seconds": 6,
+      "retention_pct": 29.5,
+      "avg_seconds": 14,
       "subs_gained": 1
+    },
+    {
+      "id": "6nTyRUvsK78",
+      "title": "Apollo 13 : le filtre bricolé qui a sauvé 3 astronautes",
+      "published": "2026-12-08",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#apollo13",
+        "#espace",
+        "#histoire",
+        "#nasa",
+        "#shorts"
+      ],
+      "retention_pct": 0,
+      "avg_seconds": 0,
+      "subs_gained": 0
     }
   ],
   "recent": [
     {
+      "id": "NagpyFGQCcI",
+      "title": "Évasion d'Alcatraz 1962 : les 3 détenus qu'on n'a jamais retrouvés",
+      "published": "2026-12-10",
+      "views": 419,
+      "likes": 8,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#alcatraz",
+        "#evasion",
+        "#histoire",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#mystere",
+        "#shorts"
+      ]
+    },
+    {
+      "id": "VVruVstAdZg",
+      "title": "Carte sans contact : comment elle paie SANS batterie ?",
+      "published": "2026-12-10",
+      "views": 776,
+      "likes": 24,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#carte",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#sanscontact",
+        "#science",
+        "#shorts",
+        "#technologie"
+      ]
+    },
+    {
       "id": "yzxYJj_rTEU",
       "title": "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
       "published": "2026-12-09",
-      "views": 6,
+      "views": 10,
       "likes": 0,
       "comments": 0,
       "recent": true,
@@ -126,8 +263,8 @@
       "id": "pCSv74q_M4w",
       "title": "Il a vendu la tour Eiffel deux fois : l'arnaque incroyable de Victor Lustig",
       "published": "2026-12-09",
-      "views": 1080,
-      "likes": 23,
+      "views": 1082,
+      "likes": 25,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -145,8 +282,8 @@
       "id": "2PNUxN4fXZs",
       "title": "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
       "published": "2026-12-09",
-      "views": 1096,
-      "likes": 18,
+      "views": 1098,
+      "likes": 17,
       "comments": 1,
       "recent": true,
       "hashtags": [
@@ -164,7 +301,7 @@
       "id": "0FXRbXpT-Uk",
       "title": "Pourquoi la musique te donne des frissons : ton cerveau te drogue !",
       "published": "2026-12-09",
-      "views": 1067,
+      "views": 1064,
       "likes": 23,
       "comments": 0,
       "recent": true,
@@ -178,83 +315,7 @@
       "retention_pct": 0,
       "avg_seconds": 0,
       "subs_gained": 0
-    },
-    {
-      "id": "GY-QS87lmHQ",
-      "title": "Violette Jessop : la femme qui a survécu au Titanic et à ses deux jumeaux",
-      "published": "2026-12-08",
-      "views": 15,
-      "likes": 1,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#histoire",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#naufrage",
-        "#shorts",
-        "#titanic",
-        "#violetjessop"
-      ]
-    },
-    {
-      "id": "6nTyRUvsK78",
-      "title": "Apollo 13 : le filtre bricolé qui a sauvé 3 astronautes",
-      "published": "2026-12-08",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#apollo13",
-        "#espace",
-        "#histoire",
-        "#nasa",
-        "#shorts"
-      ],
-      "retention_pct": 0,
-      "avg_seconds": 0,
-      "subs_gained": 0
-    },
-    {
-      "id": "Jvf4RTGatTU",
-      "title": "Ton micro-ondes ne chauffe pas ton repas : il fait danser l'eau !",
-      "published": "2026-12-08",
-      "views": 1077,
-      "likes": 20,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#comment",
-        "#culturegenerale",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#microondes",
-        "#minutemystere",
-        "#science",
-        "#shorts"
-      ]
-    },
-    {
-      "id": "n0K_894cYEg",
-      "title": "Mary Celeste : le navire retrouvé sans personne à bord, 10 disparus jamais retrouvés",
-      "published": "2026-12-08",
-      "views": 318,
-      "likes": 7,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#histoire",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#maryceleste",
-        "#minutemystere",
-        "#mystere",
-        "#navirefantome",
-        "#shorts"
-      ]
     }
   ],
-  "total_views": 6142
+  "total_views": 7524
 }
