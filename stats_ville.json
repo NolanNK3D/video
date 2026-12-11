@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-11",
   "retention": true,
-  "count": 2,
+  "count": 3,
   "top": [],
   "flop": [],
   "best_hashtags": [],
@@ -10,8 +10,8 @@
       "id": "w7t7QPl27yA",
       "title": "Dans cette ville, ta taille dépend de ta note",
       "published": "2026-12-07",
-      "views": 24572,
-      "likes": 357,
+      "views": 24588,
+      "likes": 356,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -26,11 +26,31 @@
       "subs_gained": 41
     },
     {
+      "id": "pRHoqiIvN6c",
+      "title": "Dans cette ville, chaque like sur ta photo te fait grandir d'un centimètre 📸📏",
+      "published": "2026-12-09",
+      "views": 4123,
+      "likes": 112,
+      "comments": 1,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#like",
+        "#pourtoi",
+        "#roblox",
+        "#selfie",
+        "#storytime"
+      ]
+    },
+    {
       "id": "S5sLnVSD-Ps",
       "title": "Dans cette ville, tout le monde a un super-pouvoir, sauf moi 🦸🙋",
       "published": "2026-12-08",
-      "views": 3268,
-      "likes": 42,
+      "views": 3297,
+      "likes": 44,
       "comments": 2,
       "recent": false,
       "hashtags": [
@@ -51,11 +71,31 @@
   ],
   "recent": [
     {
+      "id": "b4fvGNlg3io",
+      "title": "Dans cette ville, la pire note de la classe gagne un million 📝💰",
+      "published": "2026-12-11",
+      "views": 540,
+      "likes": 17,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#ecole",
+        "#fyp",
+        "#histoire",
+        "#notes",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ]
+    },
+    {
       "id": "ZMd-rsiTR5A",
       "title": "Dans cette ville, le Père Noël ne livre que le plus sage 🎅😇",
       "published": "2026-12-10",
-      "views": 2732,
-      "likes": 72,
+      "views": 4709,
+      "likes": 101,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -69,27 +109,7 @@
         "#roblox",
         "#storytime"
       ]
-    },
-    {
-      "id": "pRHoqiIvN6c",
-      "title": "Dans cette ville, chaque like sur ta photo te fait grandir d'un centimètre 📸📏",
-      "published": "2026-12-09",
-      "views": 3804,
-      "likes": 99,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#animation",
-        "#danscetteville",
-        "#fyp",
-        "#histoire",
-        "#like",
-        "#pourtoi",
-        "#roblox",
-        "#selfie",
-        "#storytime"
-      ]
     }
   ],
-  "total_views": 34376
+  "total_views": 37257
 }

@@ -1,16 +1,19 @@
 {
   "updated": "2026-12-11",
   "retention": true,
-  "count": 9,
+  "count": 12,
   "top": [
+    "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
     "Ton micro-ondes ne chauffe pas ton repas : il fait danser l'eau !",
     "Comment les chauves-souris voient dans le noir avec leurs oreilles"
   ],
   "flop": [
+    "Violette Jessop : la femme qui a survécu au Titanic et à ses deux jumeaux",
     "Pourquoi les avions laissent des traînées blanches dans le ciel ? La vraie raison",
     "Apollo 13 : le filtre bricolé qui a sauvé 3 astronautes"
   ],
   "best_hashtags": [
+    "#animaux",
     "#histoirevraie",
     "#lesavaistu",
     "#minutemystere",
@@ -21,10 +24,29 @@
   ],
   "videos": [
     {
+      "id": "2PNUxN4fXZs",
+      "title": "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
+      "published": "2026-12-09",
+      "views": 1199,
+      "likes": 17,
+      "comments": 1,
+      "recent": false,
+      "hashtags": [
+        "#animaux",
+        "#flamantrose",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#nature",
+        "#science",
+        "#shorts"
+      ]
+    },
+    {
       "id": "Jvf4RTGatTU",
       "title": "Ton micro-ondes ne chauffe pas ton repas : il fait danser l'eau !",
       "published": "2026-12-08",
-      "views": 1195,
+      "views": 1196,
       "likes": 24,
       "comments": 0,
       "recent": false,
@@ -84,10 +106,48 @@
       "subs_gained": 0
     },
     {
+      "id": "pCSv74q_M4w",
+      "title": "Il a vendu la tour Eiffel deux fois : l'arnaque incroyable de Victor Lustig",
+      "published": "2026-12-09",
+      "views": 1194,
+      "likes": 27,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#arnaque",
+        "#histoire",
+        "#shorts",
+        "#toureiffel",
+        "#victorlustig"
+      ],
+      "retention_pct": 0,
+      "avg_seconds": 0,
+      "subs_gained": 0
+    },
+    {
+      "id": "0FXRbXpT-Uk",
+      "title": "Pourquoi la musique te donne des frissons : ton cerveau te drogue !",
+      "published": "2026-12-09",
+      "views": 1089,
+      "likes": 25,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#cerveau",
+        "#frissons",
+        "#musique",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 0,
+      "avg_seconds": 0,
+      "subs_gained": 0
+    },
+    {
       "id": "4ClHlsAlQpw",
       "title": "Pourquoi le ciel est bleu ? La vraie explication en 45 secondes",
       "published": "2026-12-07",
-      "views": 443,
+      "views": 444,
       "likes": 6,
       "comments": 0,
       "recent": false,
@@ -203,11 +263,30 @@
   ],
   "recent": [
     {
+      "id": "UYqcq2XPXsk",
+      "title": "Pourquoi les oignons te font pleurer (c'est une arme chimique !)",
+      "published": "2026-12-11",
+      "views": 821,
+      "likes": 21,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#cuisine",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#oignon",
+        "#savoir",
+        "#science",
+        "#shorts"
+      ]
+    },
+    {
       "id": "NagpyFGQCcI",
       "title": "Évasion d'Alcatraz 1962 : les 3 détenus qu'on n'a jamais retrouvés",
       "published": "2026-12-10",
-      "views": 419,
-      "likes": 8,
+      "views": 477,
+      "likes": 11,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -225,8 +304,8 @@
       "id": "VVruVstAdZg",
       "title": "Carte sans contact : comment elle paie SANS batterie ?",
       "published": "2026-12-10",
-      "views": 776,
-      "likes": 24,
+      "views": 877,
+      "likes": 27,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -244,7 +323,7 @@
       "id": "yzxYJj_rTEU",
       "title": "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
       "published": "2026-12-09",
-      "views": 10,
+      "views": 12,
       "likes": 0,
       "comments": 0,
       "recent": true,
@@ -258,64 +337,7 @@
         "#tchernobyl",
         "#urss"
       ]
-    },
-    {
-      "id": "pCSv74q_M4w",
-      "title": "Il a vendu la tour Eiffel deux fois : l'arnaque incroyable de Victor Lustig",
-      "published": "2026-12-09",
-      "views": 1082,
-      "likes": 25,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#arnaque",
-        "#histoire",
-        "#shorts",
-        "#toureiffel",
-        "#victorlustig"
-      ],
-      "retention_pct": 0,
-      "avg_seconds": 0,
-      "subs_gained": 0
-    },
-    {
-      "id": "2PNUxN4fXZs",
-      "title": "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
-      "published": "2026-12-09",
-      "views": 1098,
-      "likes": 17,
-      "comments": 1,
-      "recent": true,
-      "hashtags": [
-        "#animaux",
-        "#flamantrose",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#nature",
-        "#science",
-        "#shorts"
-      ]
-    },
-    {
-      "id": "0FXRbXpT-Uk",
-      "title": "Pourquoi la musique te donne des frissons : ton cerveau te drogue !",
-      "published": "2026-12-09",
-      "views": 1064,
-      "likes": 23,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#cerveau",
-        "#frissons",
-        "#musique",
-        "#science",
-        "#shorts"
-      ],
-      "retention_pct": 0,
-      "avg_seconds": 0,
-      "subs_gained": 0
     }
   ],
-  "total_views": 7524
+  "total_views": 8746
 }
