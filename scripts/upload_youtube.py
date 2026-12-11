@@ -37,7 +37,8 @@ CHANNEL_TAGS = {"": ["#shorts", "#minutemystere", "#lesavaistu", "#histoirevraie
                 "ville": ["#danscetteville", "#histoire", "#roblox", "#animation", "#storytime", "#pourtoi", "#fyp",
                           "#ricocubik"]}
 # musiques de assets/music/ville : Kevin MacLeod, licence CC BY 4.0 (crédit obligatoire)
-MUSIC_CREDIT = {"ville": "Musique : Kevin MacLeod (incompetech.com), licence CC BY 4.0"}
+MUSIC_CREDIT = {"ville": "Musique : Kevin MacLeod (incompetech.com), licence CC BY 4.0",
+                "": "Musique : Kevin MacLeod (incompetech.com), licence CC BY 4.0"}
 
 
 def publish_at() -> str | None:
