@@ -36,7 +36,7 @@
           },
           "illustration": {
             "type": "string",
-            "description": "Description précise de l'illustration cartoon de la scène : décor, personnage(s), action, expression, objets. 25 à 70 mots. Jamais de texte écrit dans l'image."
+            "description": "Description précise de l'illustration (style nuit néon) : sujet principal, schéma ou silhouettes, action, objets, et 1 à 3 étiquettes courtes éventuelles (nom, année, légende). 25 à 70 mots."
           },
           "stat": {
             "type": "object",

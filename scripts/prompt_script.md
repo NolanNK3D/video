@@ -39,11 +39,11 @@ TEXTE DESTINÉ À UNE VOIX DE SYNTHÈSE (voiceover_text et hook)
 EXACTITUDE
 - N'utilise que des faits solides et largement établis. Si un chiffre est incertain, formule-le de façon approximative ou évite-le. N'invente ni citation ni source.
 
-ILLUSTRATIONS (la vidéo est illustrée en dessin cartoon, une image par scène)
-- character : description visuelle FIXE du personnage principal (vêtements, couleurs, coiffure), identique dans toutes les images.
-  Pour une explication sans personnage historique, invente un petit personnage « guide » sympathique.
+ILLUSTRATIONS (style « nuit néon » : fond bleu nuit étoilé, silhouettes lumineuses, schémas clairs ; une image par scène)
+- character : description visuelle FIXE du personnage principal en silhouette (genre, coiffure, vêtement reconnaissable, couleur de contour néon), identique dans toutes les images.
+  Pour une explication sans personnage historique, montre surtout l'objet ou le phénomène en schéma lumineux (personnage facultatif).
 - hook_illustration : le plan le plus intrigant possible pour accrocher en 1 seconde.
-- illustration (par scène) : décor + personnage + action + expression + objets, concret et visuel. Aucun texte dans l'image.
+- illustration (par scène) : décor + personnage + action + expression + objets, concret et visuel, UN seul message par image (schéma, comparaison, avant/après). Texte : seulement 1 à 3 étiquettes courtes (nom d'une personne, année, légende d'un schéma).
 - stat (par scène) : un chiffre clé si la scène en a un (année, température, distance, durée…), avec un emoji et 2 à 5 mots de légende.
   Au moins 2 scènes avec une stat. Sinon mets value à "".
 

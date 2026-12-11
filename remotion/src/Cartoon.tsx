@@ -8,15 +8,17 @@ import type {Timeline} from './common/timeline';
 import type {VideoProps} from './types';
 
 const FONT = 'Anton, Impact, sans-serif';
-const INK = '#1d1714';
+const INK = '#0a1030';
+const CAP = 'Montserrat, sans-serif';
+const NEON = ['#ffd84a', '#5cf28a', '#5ab4ff'];
 
 // Plans virtuels dans une même illustration : on "coupe" toutes les ~2,4 s (plan large, gros plan, plans moyens).
 const SHOTS = [
-  {s: 1.08, x: 0.5, y: 0.5},
-  {s: 1.5, x: 0.5, y: 0.36},
-  {s: 1.28, x: 0.36, y: 0.46},
-  {s: 1.28, x: 0.64, y: 0.42},
-  {s: 1.7, x: 0.5, y: 0.3},
+  {s: 1.0, x: 0.5, y: 0.5},
+  {s: 1.18, x: 0.5, y: 0.42},
+  {s: 1.1, x: 0.44, y: 0.46},
+  {s: 1.1, x: 0.56, y: 0.44},
+  {s: 1.22, x: 0.5, y: 0.38},
 ];
 const SHOT_S = 2.4;
 
@@ -25,7 +27,7 @@ const Background: React.FC<{tl: Timeline; src: string}> = ({tl, src}) => {
   const k = Math.floor(segT / SHOT_S);
   const shot = SHOTS[(k + (tl.seg.index % 2)) % SHOTS.length];
   const inShot = (segT - k * SHOT_S) / SHOT_S; // 0 → 1 dans le plan
-  const drift = 1 + inShot * 0.06; // zoom lent continu
+  const drift = 1 + inShot * 0.04; // zoom lent continu
   const pan = (inShot - 0.5) * 30 * (k % 2 ? 1 : -1);
   const s = shot.s * drift;
   // borné pour que l'image couvre toujours tout le cadre (jamais de bord vide)
@@ -34,7 +36,7 @@ const Background: React.FC<{tl: Timeline; src: string}> = ({tl, src}) => {
   const tx = Math.max(-mx, Math.min(mx, (0.5 - shot.x) * 1080 * s + pan));
   const ty = Math.max(-my, Math.min(my, (0.5 - shot.y) * 1920 * s));
   return (
-    <AbsoluteFill style={{background: '#f4e6c8'}}>
+    <AbsoluteFill style={{background: '#0a1030'}}>
       <Img
         src={staticFile(src)}
         style={{
@@ -46,7 +48,7 @@ const Background: React.FC<{tl: Timeline; src: string}> = ({tl, src}) => {
       />
       {/* léger vignettage pour la lisibilité des sous-titres */}
       <AbsoluteFill
-        style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.28) 100%)'}}
+        style={{background: 'linear-gradient(180deg, rgba(10,16,48,0) 55%, rgba(10,16,48,0.75) 100%)'}}
       />
     </AbsoluteFill>
   );
@@ -73,10 +75,10 @@ const StatCard: React.FC<{tl: Timeline; icon: string; value: string; label: stri
         alignItems: 'center',
         gap: 22,
         padding: '22px 40px 22px 22px',
-        background: '#fffdf7',
-        border: `9px solid ${INK}`,
+        background: 'rgba(16,26,68,0.92)',
+        border: '6px solid #5ab4ff',
         borderRadius: 40,
-        boxShadow: `0 12px 0 ${INK}`,
+        boxShadow: '0 0 40px rgba(90,180,255,0.55)',
         transform: `scale(${pop}) rotate(${(1 - pop) * -8 - 2}deg)`,
         transformOrigin: '0% 50%',
       }}
@@ -86,8 +88,8 @@ const StatCard: React.FC<{tl: Timeline; icon: string; value: string; label: stri
           width: 165,
           height: 165,
           borderRadius: '50%',
-          background: '#ff7a3d',
-          border: `6px solid ${INK}`,
+          background: 'rgba(255,216,74,0.18)',
+          border: '6px solid #ffd84a',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -97,8 +99,8 @@ const StatCard: React.FC<{tl: Timeline; icon: string; value: string; label: stri
         {icon}
       </div>
       <div style={{display: 'flex', flexDirection: 'column'}}>
-        <div style={{fontFamily: FONT, fontSize: 158, lineHeight: 1, color: INK}}>{countUp(value, count)}</div>
-        <div style={{fontFamily: FONT, fontSize: 58, lineHeight: 1.05, color: '#5a4f48', maxWidth: 560, textTransform: 'uppercase'}}>
+        <div style={{fontFamily: FONT, fontSize: 158, lineHeight: 1, color: '#ffd84a'}}>{countUp(value, count)}</div>
+        <div style={{fontFamily: FONT, fontSize: 58, lineHeight: 1.05, color: 'white', maxWidth: 560, textTransform: 'uppercase'}}>
           {label}
         </div>
       </div>
@@ -114,7 +116,7 @@ const HookText: React.FC<{tl: Timeline; text: string}> = ({tl, text}) => {
         position: 'absolute',
         left: 70,
         right: 150,
-        top: 1020,
+        top: 1370,
         display: 'flex',
         flexWrap: 'wrap',
         justifyContent: 'center',
@@ -128,17 +130,18 @@ const HookText: React.FC<{tl: Timeline; text: string}> = ({tl, text}) => {
           <span
             key={i}
             style={{
-              fontFamily: FONT,
-              fontSize: 112,
+              fontFamily: CAP,
+              fontWeight: 900,
+              fontSize: 82,
               lineHeight: 1.05,
               textTransform: 'uppercase',
-              color: 'white',
+              color: i === words.length - 1 ? NEON[0] : 'white',
               opacity: s > 0 ? 1 : 0,
               transform: `scale(${0.5 + 0.5 * s})`,
               display: 'inline-block',
-              WebkitTextStroke: `16px ${INK}`,
+              WebkitTextStroke: `10px ${INK}`,
               paintOrder: 'stroke fill',
-              textShadow: `0 10px 0 ${INK}`,
+              textShadow: '0 6px 24px rgba(0,0,0,0.7)',
             }}
           >
             {w}
@@ -150,7 +153,7 @@ const HookText: React.FC<{tl: Timeline; text: string}> = ({tl, text}) => {
 };
 
 export const Cartoon: React.FC<VideoProps> = (props) => {
-  useFonts(['400 80px Anton']);
+  useFonts(['400 80px Anton', '900 80px Montserrat']);
   const tl = useTimeline(props);
   const isHook = tl.seg.kind === 'hook';
   const idx = tl.seg.scene ?? 0;
@@ -171,8 +174,8 @@ export const Cartoon: React.FC<VideoProps> = (props) => {
             position: 'absolute',
             left: 60,
             right: 140,
-            top: 1150,
-            height: 260,
+            top: 1330,
+            height: 300,
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
@@ -183,15 +186,15 @@ export const Cartoon: React.FC<VideoProps> = (props) => {
             t={tl.t}
             fps={tl.fps}
             style={{
-              fontFamily: FONT,
-              fontWeight: 400,
-              fontSize: 158,
+              fontFamily: CAP,
+              fontWeight: 900,
+              fontSize: 104,
               color: 'white',
-              highlight: 'white',
+              highlight: NEON[idx % NEON.length],
               stroke: INK,
               uppercase: true,
-              maxWords: 2,
-              maxChars: 11,
+              maxWords: 3,
+              maxChars: 16,
             }}
           />
         </div>
