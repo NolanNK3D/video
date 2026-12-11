@@ -48,6 +48,14 @@ Règles :
 - Environ moitié "explication", moitié "histoire", dans un ordre mélangé.
 - Varie fortement les thèmes : jamais deux sujets proches dans la liste.
 - Sujets précis et intrigants, qui donnent envie de cliquer, avec des faits solides et vérifiables.
+- Formules qui cartonnent chez « Les génies des sciences » (174 k abonnés, jusqu'à 400 k vues) — idées nouvelles seulement :
+  • le PARADOXE : « Normalement, [chose évidente] ne devrait pas [exister / marcher] » ;
+  • le « ET SI… » : « Et si [constante du monde] était différente ? » (la lumière, la gravité, la Lune…) ;
+  • le GÉNIE + DÉTAIL HUMAIN inattendu : « [Savant célèbre] a [fait un truc fou]… avant de [l'exploit] » ;
+  • le CHIFFRE VERTIGINEUX : « Un nombre plus grand que tout », « plier une feuille 42 fois… » ;
+  • le FAIT CONTRE-INTUITIF du quotidien ou de saison (« le soleil se couche plus tôt le 12 décembre que le 21 ») ;
+  • le LIEN SURPRENANT entre toi et l'Histoire (« ton verre d'eau a été bu par un dinosaure »).
+- Titre = la phrase choc elle-même, 35 à 70 caractères, compréhensible sans contexte, sans « Comment fonctionne… ».
 - Pas de sujets politiques, médicaux (conseils de santé), financiers (conseils d'investissement) ni choquants.
 - N'en reprends AUCUN de cette liste (déjà traités ou prévus) :
 {existing}
