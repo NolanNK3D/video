@@ -72,6 +72,9 @@ Les FORMULES qui cartonnent (utilise-les, mais avec des idées 100 % nouvelles) 
 
 Règles :
 - INTERDIT ABSOLU : école, notes, profs, classe, bulletin, devoirs, examens (le public en a marre).
+- AUCUN RAPPORT entre deux sujets : chaque sujet dans un univers totalement différent (argent, pouvoir, sommeil, corps,
+  âge, vérité, émotions, musique, temps, fêtes…). Jamais deux sujets du même thème, et alterne les formules
+  (jamais deux « sauf moi » à la suite). Vérifie aussi qu'aucun sujet ne ressemble aux 5 derniers de la liste ci-dessous.
 - Sois ORIGINAL : des concepts qu'on n'a jamais vus, qui font dire « quoi ?! » en une seconde.
 - Pas de copie : n'utilise pas les idées déjà vues ailleurs (interdit de dire non, Père Noël méchant, premier réveillé roi,
   toucher le sol coûte 10 €, dieu qui choisit à 10 ans, tous les bébés nés le même jour, 100 mots par jour…).
