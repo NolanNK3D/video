@@ -68,10 +68,11 @@ Les FORMULES qui cartonnent (utilise-les, mais avec des idées 100 % nouvelles) 
 5. « TOUT LE MONDE … SAUF MOI » : tout le monde a / est quelque chose, sauf Rico (environ 1 sujet sur 3).
 6. « … ET C'EST DE MA FAUTE » : quelque chose d'énorme arrive à toute la ville, et c'est Rico la cause.
 7. LE MYSTÈRE : « Dans cette ville, on n'a pas le droit de …, alors pourquoi … ? » → question qui force à regarder la fin.
-8. L'ÉCOLE : notes, profs, récré, bulletin (notre meilleure vidéo : « ta taille dépend de ta note », 23 000 vues).
-9. LA SAISON : en décembre, Noël, le Père Noël, les cadeaux, le réveillon ; en été les vacances ; etc. (2 ou 3 sujets).
+8. LA SAISON : en décembre, Noël, le Père Noël, les cadeaux, le réveillon ; en été les vacances ; etc. (2 ou 3 sujets).
 
 Règles :
+- INTERDIT ABSOLU : école, notes, profs, classe, bulletin, devoirs, examens (le public en a marre).
+- Sois ORIGINAL : des concepts qu'on n'a jamais vus, qui font dire « quoi ?! » en une seconde.
 - Pas de copie : n'utilise pas les idées déjà vues ailleurs (interdit de dire non, Père Noël méchant, premier réveillé roi,
   toucher le sol coûte 10 €, dieu qui choisit à 10 ans, tous les bébés nés le même jour, 100 mots par jour…).
 - La vidéo ne montre QUE des personnages humains en blocs dans 6 décors (rue, parc, salle de classe, maison, magasin, stade),
