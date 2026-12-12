@@ -8,7 +8,7 @@ import {SafeZones, SceneFlash, useFonts} from '../common/Overlays';
 import {useTimeline} from '../common/timeline';
 import {H, W} from '../common/layout';
 import type {VideoProps} from '../types';
-import {Character, CHAR_HEIGHT, poseFor} from './Character';
+import {Character, CHAR_HEIGHT, fxCast, fxLook, fxPose, LookCtx, poseFor} from './Character';
 import {isIndoor, PlaceView, SKY} from './Places';
 import type {Actor, CastMember, Shot, Stage, VilleData} from './types';
 
@@ -227,12 +227,13 @@ export const Ville: React.FC<VideoProps> = (props) => {
           />
           <PlaceView place={stage.place} seed={seed} night={night} />
           {placed.map((p, i) => {
-            const pose = poseFor(p.actor.action, segT, segDur, i * 1.7);
+            const pose = fxPose(poseFor(p.actor.action, segT, segDur, i * 1.7), p.actor.fx, segT);
             const blink = (tl.frame + i * 23) % 97 < 3;
             return (
               <group key={`${p.actor.id}-${i}`} position={[p.x, 0, 0]} scale={p.scale}>
+                <LookCtx.Provider value={fxLook(p.actor.fx)}>
                 <Character
-                  c={p.c}
+                  c={fxCast(p.c, p.actor.fx)}
                   pose={pose}
                   expr={p.actor.expr}
                   talk={p.actor.id === narrator ? talk : 0}
@@ -240,6 +241,7 @@ export const Ville: React.FC<VideoProps> = (props) => {
                   t={segT}
                   cry={p.actor.action === 'cry'}
                 />
+                </LookCtx.Provider>
               </group>
             );
           })}
@@ -249,7 +251,7 @@ export const Ville: React.FC<VideoProps> = (props) => {
       {/* étiquettes au-dessus des têtes */}
       {placed.map((p, i) => {
         if (!p.actor.label) return null;
-        const pose = poseFor(p.actor.action, segT, segDur, i * 1.7);
+        const pose = fxPose(poseFor(p.actor.action, segT, segDur, i * 1.7), p.actor.fx, segT);
         const pt = project(cam, new THREE.Vector3(p.x + pose.dx * p.scale, (CHAR_HEIGHT + 0.5 + pose.y) * p.scale, pose.dz * p.scale));
         if (!pt.visible || pt.y < 380 || pt.x < 60 || pt.x > W - 60) return null;
         const pop = spring({frame: tl.segFrame - 6 - i * 4, fps: tl.fps, config: {damping: 9, mass: 0.5, stiffness: 170}});

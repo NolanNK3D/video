@@ -93,6 +93,10 @@ Règles :
 - Tout public, pas de violence, pas de marques, pas de noms de jeux vidéo, pas de religion ni de politique, pas de
   thème d'origine ou d'orientation.
 - Évite les règles compliquées à deux étages (« chaque like sur ta photo te fait grandir d'un centimètre » = trop long).
+- FORMAT 2 « COMPTEUR » (au moins 1 sujet sur 3, en alternance) : un pouvoir utilisable N fois, titre ultra court SANS
+  « Dans cette ville » : « 10 fois géant », « 3 vœux… pas un de plus », « 10 fois en glace ». Pouvoirs dessinables
+  seulement : géant, minuscule, en or, en glace, en slime, invisible, voler, super-vitesse, danser, faire rire…
+  Pas de copie de « 10 invisibilités », « 10 clones », « 10 fois en or », « 10 fois en slime », « Voler 10 secondes ».
 - type = "ville" pour tous.
 - Varie fortement les formules. N'en reprends AUCUNE de cette liste :
 {existing}

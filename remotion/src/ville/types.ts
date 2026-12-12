@@ -39,7 +39,10 @@ export type Actor = {
   scale?: number; // taille (1 = normale, 0.4 = minuscule, 3 = géant)
   label?: string; // étiquette au-dessus de la tête ("20/20", "1 m 90"…)
   labelColor?: string;
+  fx?: Fx; // effet visuel : en or, en glace, en slime, transparent, en train de voler
 };
+
+export type Fx = 'none' | 'gold' | 'ice' | 'slime' | 'ghost' | 'fly';
 
 export type Place = 'street' | 'park' | 'classroom' | 'house' | 'shop' | 'stadium';
 export type Shot = 'wide' | 'medium' | 'close' | 'low' | 'top';

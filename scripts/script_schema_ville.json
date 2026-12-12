@@ -3,7 +3,7 @@
  "properties": {
   "title": {
    "type": "string",
-   "description": "La règle de la ville, qui est aussi le titre : commence par « Dans cette ville, », 45 à 75 caractères"
+   "description": "Le titre. Format « Dans cette ville » : la règle, commence par « Dans cette ville, », 45 à 75 caractères. Format COMPTEUR (sujet qui commence par un nombre) : le sujet tel quel, très court (ex. « 10 fois géant »)."
   },
   "title_emojis": {
    "type": "string",
@@ -189,6 +189,18 @@
          "labelColor": {
           "type": "string",
           "description": "Couleur de l'étiquette : #2fbf71 (bon), #ff3b5c (mauvais), #ff9f43 (moyen), #4d96ff (neutre)"
+         },
+         "fx": {
+          "type": "string",
+          "enum": [
+           "none",
+           "gold",
+           "ice",
+           "slime",
+           "ghost",
+           "fly"
+          ],
+          "description": "Effet visuel : none (normal), gold (devenu en or), ice (en glace), slime (en slime), ghost (transparent / invisible), fly (en train de voler). Seulement si l'histoire le dit."
          }
         },
         "required": [
@@ -197,7 +209,8 @@
          "expr",
          "scale",
          "label",
-         "labelColor"
+         "labelColor",
+         "fx"
         ],
         "additionalProperties": false
        }
@@ -326,6 +339,18 @@
           "labelColor": {
            "type": "string",
            "description": "Couleur de l'étiquette : #2fbf71 (bon), #ff3b5c (mauvais), #ff9f43 (moyen), #4d96ff (neutre)"
+          },
+          "fx": {
+           "type": "string",
+           "enum": [
+            "none",
+            "gold",
+            "ice",
+            "slime",
+            "ghost",
+            "fly"
+           ],
+           "description": "Effet visuel : none (normal), gold (devenu en or), ice (en glace), slime (en slime), ghost (transparent / invisible), fly (en train de voler). Seulement si l'histoire le dit."
           }
          },
          "required": [
@@ -334,7 +359,8 @@
           "expr",
           "scale",
           "label",
-          "labelColor"
+          "labelColor",
+          "fx"
          ],
          "additionalProperties": false
         }

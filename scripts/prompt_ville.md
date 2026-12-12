@@ -2,12 +2,26 @@
 
 Règle de départ : {{SUJET}}
 
+## FORMAT « COMPTEUR » (si le sujet commence par un nombre, ex. « 10 fois géant », « 5 vœux »)
+Ce format remplace la règle de la ville (ces vidéos font des millions de vues) :
+- Rico reçoit un pouvoir utilisable N fois. Le NOMBRE RESTANT est TOUJOURS affiché en étiquette au-dessus de sa tête
+  (label « 10 », puis « 9 », « 8 »… labelColor #ffd84a) et baisse à chaque utilisation, sans jamais remonter.
+- title = le sujet tel quel (court). hook = une phrase choc de 5 à 10 mots qui pose le pouvoir et l'enjeu
+  (ex. « J'avais dix vœux… et j'ai tout gâché en une journée. »). thumb_text = le pouvoir + le chiffre (« 10 FOIS GÉANT »).
+- Chaque utilisation = une mini-situation drôle et rapide (1 à 2 scènes), de plus en plus folle : il gaspille les premières
+  bêtement, puis l'enjeu monte (un rival, quelqu'un à sauver, toute la ville qui regarde).
+- Rends le pouvoir VISIBLE avec fx et scale : gold (en or), ice (en glace), slime, ghost (invisible), fly (il vole),
+  scale 3 (géant) ou 0.4 (minuscule). Quand le pouvoir s'arrête, fx revient à none.
+- « Ah non hein ! » quand il ne reste presque plus rien. La DERNIÈRE utilisation est la plus maline : fin heureuse avec
+  un retournement (il sauve quelqu'un, il gagne tout, ou il découvre que le vrai pouvoir c'était autre chose).
+- Mêmes règles de durée, de style, de cohérence et de mise en scène que ci-dessous. Pas de « Dans cette ville » dans le titre.
+
 ## LA MASCOTTE (toujours le premier personnage du casting, c'est le narrateur « je »)
 - id "rico", name "Rico", shirt "#2fbf71", pants "#2d3a8c", skin "#ffd9b3", hair "#ff8a1e", hairStyle "spiky", accessory "headphones".
 - Sa réplique fétiche : « Ah non hein ! ». Il la dit UNE fois par vidéo, au moment où tout semble perdu (avant qu'il trouve la solution).
 - Il est malin, un peu malchanceux, attachant.
 
-## LE TWIST « SAUF MOI » (quand le sujet s'y prête)
+## LE TWIST « SAUF MOI » (format « Dans cette ville ») (quand le sujet s'y prête)
 Si la règle s'applique à tout le monde, le plus fort est souvent que Rico soit L'EXCEPTION (« …sauf moi ») ou celui à qui
 la règle arrive en premier (« …et le géant, c'est moi »). Le spectateur doit se demander : pourquoi lui ?
 

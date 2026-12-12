@@ -42,7 +42,7 @@ def ask_claude(prompt: str, schema: dict, model: str, system_file: Path, cwd: Pa
     return p.returncode, p.stdout, p.stderr
 
 
-def validate_ville(stdout: str) -> dict:
+def validate_ville(stdout: str, sujet: str = "") -> dict:
     """Contrôles du format « Dans cette ville » (le schéma JSON fait déjà l'essentiel)."""
     from validate_script import extract
     try:
@@ -77,7 +77,8 @@ def validate_ville(stdout: str) -> dict:
             errs.append(f"scène {i} : aucun personnage")
         for a in st.get("actors", []):
             a["scale"] = max(0.3, min(3.0, float(a.get("scale") or 1)))
-    if not d.get("title", "").lower().startswith("dans cette ville"):
+    compteur = sujet[:1].isdigit()
+    if not compteur and not d.get("title", "").lower().startswith("dans cette ville"):
         errs.append("le titre doit commencer par « Dans cette ville, »")
     if errs:
         return {"ok": False, "errors": errs, "script": d}
@@ -129,7 +130,7 @@ def main() -> None:
             continue
 
         if ville:
-            res = validate_ville(stdout)
+            res = validate_ville(stdout, args.sujet)
             if res.get("ok"):
                 write_json(script_path, res["script"])
                 log(f"  script valide : {res['words']} mots")

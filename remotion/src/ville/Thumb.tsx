@@ -2,7 +2,7 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
-import {Character, poseFor} from './Character';
+import {Character, fxCast, fxLook, LookCtx, poseFor} from './Character';
 import {isIndoor, PlaceView, SKY} from './Places';
 import {useFonts} from '../common/Overlays';
 import type {VideoProps} from '../types';
@@ -40,6 +40,7 @@ export const Thumb: React.FC<VideoProps> = (props) => {
   const last = words[words.length - 1];
   const fs = text.length > 18 ? 150 : 185;
   const xs = [-3.6, 3.8, -1.5];
+  const ricoFx = stage?.actors.find((a) => a.id === 'rico')?.fx;
   return (
     <AbsoluteFill style={{background: sky}}>
       {stage && rico ? (
@@ -59,7 +60,9 @@ export const Thumb: React.FC<VideoProps> = (props) => {
             </group>
           ))}
           <group position={[0, 0, 0]} rotation={[0, 0.12, 0]}>
-            <Character c={rico} pose={{...poseFor('shocked', 0.25, 1, 0), headZ: 0.08}} expr="shocked" talk={0} blink={false} t={0} cry={false} />
+            <LookCtx.Provider value={fxLook(ricoFx === 'ghost' ? 'none' : ricoFx)}>
+              <Character c={fxCast(rico, ricoFx)} pose={{...poseFor('shocked', 0.25, 1, 0), headZ: 0.08}} expr="shocked" talk={0} blink={false} t={0} cry={false} />
+            </LookCtx.Provider>
           </group>
         </ThreeCanvas>
       ) : null}

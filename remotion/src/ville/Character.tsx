@@ -1,6 +1,6 @@
 import React, {useMemo} from 'react';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import type {Action, CastMember, Expr} from './types';
+import type {Action, CastMember, Expr, Fx} from './types';
 
 // Personnage "en blocs" (design original) : pieds à y = 0, hauteur ~5,6 unités à l'échelle 1.
 const HEAD_Y = 4.85;
@@ -13,9 +13,22 @@ const rounded = (w: number, h: number, d: number, r: number) => {
   return geoCache[k];
 };
 
-const Mat: React.FC<{color: string; emissive?: string}> = ({color, emissive}) => (
-  <meshStandardMaterial color={color} roughness={0.75} metalness={0} emissive={emissive ?? '#000000'} />
-);
+export const LookCtx = React.createContext<{opacity: number; metal: number}>({opacity: 1, metal: 0});
+
+const Mat: React.FC<{color: string; emissive?: string}> = ({color, emissive}) => {
+  const look = React.useContext(LookCtx);
+  return (
+    <meshStandardMaterial
+      color={color}
+      roughness={look.metal ? 0.3 : 0.75}
+      metalness={look.metal}
+      emissive={emissive ?? '#000000'}
+      transparent={look.opacity < 1}
+      opacity={look.opacity}
+      depthWrite={look.opacity >= 1}
+    />
+  );
+};
 
 const Box: React.FC<{
   size: [number, number, number];
@@ -376,3 +389,21 @@ export const Character: React.FC<{
 export const useCastMap = (cast: CastMember[]) => useMemo(() => new Map(cast.map((c) => [c.id, c])), [cast]);
 export const CHAR_HEIGHT = 5.6;
 export const HEAD_CENTER = HEAD_Y;
+
+const FX_COLORS: Partial<Record<Fx, [string, string, string, string]>> = {
+  gold: ['#ffcc33', '#e0a400', '#ffd75e', '#c98f00'],
+  ice: ['#bfe9ff', '#8fd3ff', '#e2f6ff', '#6cc4ff'],
+  slime: ['#6be36b', '#3fbf3f', '#8cf28c', '#2fa02f'],
+};
+
+/** Apparence modifiée par un effet (couleurs) ; le visage reste lisible. */
+export const fxCast = (c: CastMember, fx?: Fx): CastMember => {
+  const k = fx ? FX_COLORS[fx] : undefined;
+  return k ? {...c, shirt: k[0], pants: k[1], skin: k[2], hair: k[3]} : c;
+};
+
+export const fxLook = (fx?: Fx) => ({opacity: fx === 'ghost' ? 0.28 : fx === 'slime' ? 0.85 : 1, metal: fx === 'gold' ? 0.6 : 0});
+
+/** Décalage de pose pour un effet (vol). */
+export const fxPose = (pose: Pose, fx: Fx | undefined, t: number): Pose =>
+  fx === 'fly' ? {...pose, y: pose.y + 2.6 + Math.sin(t * 2.4) * 0.35, rotX: pose.rotX + 0.12} : pose;
