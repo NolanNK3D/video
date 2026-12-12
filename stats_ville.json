@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "retention": true,
   "count": 3,
   "top": [],
@@ -10,8 +10,8 @@
       "id": "w7t7QPl27yA",
       "title": "Dans cette ville, ta taille dépend de ta note",
       "published": "2026-12-07",
-      "views": 24588,
-      "likes": 356,
+      "views": 24625,
+      "likes": 357,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -23,14 +23,14 @@
       ],
       "retention_pct": 84.8,
       "avg_seconds": 33,
-      "subs_gained": 41
+      "subs_gained": 52
     },
     {
       "id": "pRHoqiIvN6c",
       "title": "Dans cette ville, chaque like sur ta photo te fait grandir d'un centimètre 📸📏",
       "published": "2026-12-09",
-      "views": 4123,
-      "likes": 112,
+      "views": 4878,
+      "likes": 127,
       "comments": 1,
       "recent": false,
       "hashtags": [
@@ -43,13 +43,16 @@
         "#roblox",
         "#selfie",
         "#storytime"
-      ]
+      ],
+      "retention_pct": 52.6,
+      "avg_seconds": 27,
+      "subs_gained": 6
     },
     {
       "id": "S5sLnVSD-Ps",
       "title": "Dans cette ville, tout le monde a un super-pouvoir, sauf moi 🦸🙋",
       "published": "2026-12-08",
-      "views": 3297,
+      "views": 3326,
       "likes": 44,
       "comments": 2,
       "recent": false,
@@ -64,9 +67,9 @@
         "#storytime",
         "#superpouvoir"
       ],
-      "retention_pct": 46.3,
-      "avg_seconds": 36,
-      "subs_gained": 6
+      "retention_pct": 54.8,
+      "avg_seconds": 42,
+      "subs_gained": 10
     }
   ],
   "recent": [
@@ -74,8 +77,8 @@
       "id": "b4fvGNlg3io",
       "title": "Dans cette ville, la pire note de la classe gagne un million 📝💰",
       "published": "2026-12-11",
-      "views": 540,
-      "likes": 17,
+      "views": 2968,
+      "likes": 49,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -94,8 +97,8 @@
       "id": "ZMd-rsiTR5A",
       "title": "Dans cette ville, le Père Noël ne livre que le plus sage 🎅😇",
       "published": "2026-12-10",
-      "views": 4709,
-      "likes": 101,
+      "views": 6697,
+      "likes": 106,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -111,5 +114,5 @@
       ]
     }
   ],
-  "total_views": 37257
+  "total_views": 42494
 }
