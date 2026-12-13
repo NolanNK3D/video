@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "retention": true,
-  "count": 13,
+  "count": 15,
   "top": [
     "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
     "Il a vendu la tour Eiffel deux fois : l'arnaque incroyable de Victor Lustig",
-    "Pourquoi la musique te donne des frissons : ton cerveau te drogue !"
+    "Carte sans contact : comment elle paie SANS batterie ?"
   ],
   "flop": [
     "Pourquoi les avions laissent des traînées blanches dans le ciel ? La vraie raison",
@@ -18,16 +18,16 @@
     "#histoirevraie",
     "#lesavaistu",
     "#minutemystere",
+    "#mystere",
     "#shorts",
-    "#histoire",
-    "#savoir"
+    "#technologie"
   ],
   "videos": [
     {
       "id": "2PNUxN4fXZs",
       "title": "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
       "published": "2026-12-09",
-      "views": 1199,
+      "views": 1198,
       "likes": 17,
       "comments": 1,
       "recent": false,
@@ -41,7 +41,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 58.9,
+      "retention_pct": 58.8,
       "avg_seconds": 29,
       "subs_gained": 1
     },
@@ -50,7 +50,7 @@
       "title": "Il a vendu la tour Eiffel deux fois : l'arnaque incroyable de Victor Lustig",
       "published": "2026-12-09",
       "views": 1194,
-      "likes": 27,
+      "likes": 26,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -60,15 +60,37 @@
         "#toureiffel",
         "#victorlustig"
       ],
-      "retention_pct": 46.7,
+      "retention_pct": 46.9,
       "avg_seconds": 23,
       "subs_gained": 2
+    },
+    {
+      "id": "VVruVstAdZg",
+      "title": "Carte sans contact : comment elle paie SANS batterie ?",
+      "published": "2026-12-10",
+      "views": 1008,
+      "likes": 29,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#carte",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#sanscontact",
+        "#science",
+        "#shorts",
+        "#technologie"
+      ],
+      "retention_pct": 42.9,
+      "avg_seconds": 23,
+      "subs_gained": 3
     },
     {
       "id": "0FXRbXpT-Uk",
       "title": "Pourquoi la musique te donne des frissons : ton cerveau te drogue !",
       "published": "2026-12-09",
-      "views": 1090,
+      "views": 1093,
       "likes": 25,
       "comments": 0,
       "recent": false,
@@ -79,7 +101,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 35.2,
+      "retention_pct": 35.6,
       "avg_seconds": 16,
       "subs_gained": 2
     },
@@ -101,7 +123,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 22.6,
+      "retention_pct": 23.1,
       "avg_seconds": 11,
       "subs_gained": 1
     },
@@ -120,8 +142,30 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 31.3,
+      "retention_pct": 31.5,
       "avg_seconds": 14,
+      "subs_gained": 2
+    },
+    {
+      "id": "NagpyFGQCcI",
+      "title": "Évasion d'Alcatraz 1962 : les 3 détenus qu'on n'a jamais retrouvés",
+      "published": "2026-12-10",
+      "views": 764,
+      "likes": 19,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#alcatraz",
+        "#evasion",
+        "#histoire",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#mystere",
+        "#shorts"
+      ],
+      "retention_pct": 42.7,
+      "avg_seconds": 25,
       "subs_gained": 2
     },
     {
@@ -142,8 +186,8 @@
         "#navirefantome",
         "#shorts"
       ],
-      "retention_pct": 106.1,
-      "avg_seconds": 58,
+      "retention_pct": 104.4,
+      "avg_seconds": 57,
       "subs_gained": 0
     },
     {
@@ -161,7 +205,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 41.0,
+      "retention_pct": 40.9,
       "avg_seconds": 18,
       "subs_gained": 3
     },
@@ -262,15 +306,15 @@
         "#tchernobyl",
         "#urss"
       ],
-      "retention_pct": 70.7,
-      "avg_seconds": 43,
+      "retention_pct": 55.5,
+      "avg_seconds": 33,
       "subs_gained": 0
     },
     {
       "id": "6nTyRUvsK78",
       "title": "Apollo 13 : le filtre bricolé qui a sauvé 3 astronautes",
       "published": "2026-12-08",
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 0,
       "recent": false,
@@ -288,11 +332,48 @@
   ],
   "recent": [
     {
+      "id": "obMRwmA63FA",
+      "title": "Il a inventé un peuple entier et Londres l'a cru : l'imposteur Psalmanazar",
+      "published": "2026-12-12",
+      "views": 705,
+      "likes": 14,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#histoire",
+        "#histoirevraie",
+        "#imposteur",
+        "#lesavaistu",
+        "#minutemystere",
+        "#psalmanazar",
+        "#shorts"
+      ]
+    },
+    {
+      "id": "vXGyo8yiw8I",
+      "title": "Comment le gecko marche au plafond sans aucune colle ?",
+      "published": "2026-12-12",
+      "views": 1102,
+      "likes": 22,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animaux",
+        "#gecko",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#savoir",
+        "#science",
+        "#shorts"
+      ]
+    },
+    {
       "id": "pt3M2VHscYc",
       "title": "Mars Climate Orbiter : 125 millions de dollars perdus à cause d'une erreur d'unités",
       "published": "2026-12-11",
-      "views": 143,
-      "likes": 5,
+      "views": 196,
+      "likes": 7,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -309,8 +390,8 @@
       "id": "UYqcq2XPXsk",
       "title": "Pourquoi les oignons te font pleurer (c'est une arme chimique !)",
       "published": "2026-12-11",
-      "views": 897,
-      "likes": 21,
+      "views": 1009,
+      "likes": 23,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -323,45 +404,7 @@
         "#science",
         "#shorts"
       ]
-    },
-    {
-      "id": "NagpyFGQCcI",
-      "title": "Évasion d'Alcatraz 1962 : les 3 détenus qu'on n'a jamais retrouvés",
-      "published": "2026-12-10",
-      "views": 612,
-      "likes": 14,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#alcatraz",
-        "#evasion",
-        "#histoire",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#mystere",
-        "#shorts"
-      ]
-    },
-    {
-      "id": "VVruVstAdZg",
-      "title": "Carte sans contact : comment elle paie SANS batterie ?",
-      "published": "2026-12-10",
-      "views": 919,
-      "likes": 31,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#carte",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#sanscontact",
-        "#science",
-        "#shorts",
-        "#technologie"
-      ]
     }
   ],
-  "total_views": 9145
+  "total_views": 11361
 }
