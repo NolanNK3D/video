@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "retention": true,
-  "count": 4,
+  "count": 5,
   "top": [],
   "flop": [],
   "best_hashtags": [],
@@ -10,8 +10,8 @@
       "id": "w7t7QPl27yA",
       "title": "Dans cette ville, ta taille dépend de ta note",
       "published": "2026-12-07",
-      "views": 24667,
-      "likes": 358,
+      "views": 24672,
+      "likes": 359,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -21,16 +21,39 @@
         "#humour",
         "#shorts"
       ],
-      "retention_pct": 84.8,
+      "retention_pct": 84.7,
       "avg_seconds": 33,
       "subs_gained": 52
+    },
+    {
+      "id": "b4fvGNlg3io",
+      "title": "Dans cette ville, la pire note de la classe gagne un million 📝💰",
+      "published": "2026-12-11",
+      "views": 10637,
+      "likes": 116,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#ecole",
+        "#fyp",
+        "#histoire",
+        "#notes",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ],
+      "retention_pct": 78.0,
+      "avg_seconds": 34,
+      "subs_gained": 10
     },
     {
       "id": "ZMd-rsiTR5A",
       "title": "Dans cette ville, le Père Noël ne livre que le plus sage 🎅😇",
       "published": "2026-12-10",
-      "views": 7736,
-      "likes": 122,
+      "views": 7812,
+      "likes": 123,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -44,16 +67,16 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 83.5,
-      "avg_seconds": 37,
-      "subs_gained": 9
+      "retention_pct": 85.7,
+      "avg_seconds": 38,
+      "subs_gained": 11
     },
     {
       "id": "pRHoqiIvN6c",
       "title": "Dans cette ville, chaque like sur ta photo te fait grandir d'un centimètre 📸📏",
       "published": "2026-12-09",
-      "views": 5523,
-      "likes": 139,
+      "views": 5578,
+      "likes": 140,
       "comments": 1,
       "recent": false,
       "hashtags": [
@@ -67,16 +90,16 @@
         "#selfie",
         "#storytime"
       ],
-      "retention_pct": 52.8,
-      "avg_seconds": 27,
-      "subs_gained": 19
+      "retention_pct": 61.6,
+      "avg_seconds": 32,
+      "subs_gained": 24
     },
     {
       "id": "S5sLnVSD-Ps",
       "title": "Dans cette ville, tout le monde a un super-pouvoir, sauf moi 🦸🙋",
       "published": "2026-12-08",
-      "views": 3369,
-      "likes": 44,
+      "views": 3373,
+      "likes": 45,
       "comments": 2,
       "recent": false,
       "hashtags": [
@@ -90,18 +113,38 @@
         "#storytime",
         "#superpouvoir"
       ],
-      "retention_pct": 54.2,
+      "retention_pct": 54.1,
       "avg_seconds": 42,
       "subs_gained": 10
     }
   ],
   "recent": [
     {
+      "id": "nSRUHqWQA-w",
+      "title": "10 fois géant 🦖🔟",
+      "published": "2026-12-13",
+      "views": 1358,
+      "likes": 23,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#fyp",
+        "#geant",
+        "#histoire",
+        "#pourtoi",
+        "#pouvoir",
+        "#roblox",
+        "#storytime"
+      ]
+    },
+    {
       "id": "ZEHTGefTl3I",
       "title": "Dans cette ville, tout le monde est millionnaire… sauf moi 💸🪙",
       "published": "2026-12-12",
-      "views": 2706,
-      "likes": 41,
+      "views": 5189,
+      "likes": 55,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -115,27 +158,7 @@
         "#roblox",
         "#storytime"
       ]
-    },
-    {
-      "id": "b4fvGNlg3io",
-      "title": "Dans cette ville, la pire note de la classe gagne un million 📝💰",
-      "published": "2026-12-11",
-      "views": 9090,
-      "likes": 105,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#animation",
-        "#danscetteville",
-        "#ecole",
-        "#fyp",
-        "#histoire",
-        "#notes",
-        "#pourtoi",
-        "#roblox",
-        "#storytime"
-      ]
     }
   ],
-  "total_views": 53091
+  "total_views": 58619
 }
