@@ -1,24 +1,26 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "retention": true,
-  "count": 15,
+  "count": 17,
   "top": [
     "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
     "Il a vendu la tour Eiffel deux fois : l'arnaque incroyable de Victor Lustig",
-    "Carte sans contact : comment elle paie SANS batterie ?"
+    "Carte sans contact : comment elle paie SANS batterie ?",
+    "Pourquoi les oignons te font pleurer (c'est une arme chimique !)"
   ],
   "flop": [
+    "Violette Jessop : la femme qui a survécu au Titanic et à ses deux jumeaux",
     "Pourquoi les avions laissent des traînées blanches dans le ciel ? La vraie raison",
     "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
     "Apollo 13 : le filtre bricolé qui a sauvé 3 astronautes"
   ],
   "best_hashtags": [
     "#animaux",
+    "#mystere",
     "#science",
     "#histoirevraie",
     "#lesavaistu",
     "#minutemystere",
-    "#mystere",
     "#shorts",
     "#technologie"
   ],
@@ -27,8 +29,8 @@
       "id": "2PNUxN4fXZs",
       "title": "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
       "published": "2026-12-09",
-      "views": 1198,
-      "likes": 17,
+      "views": 1199,
+      "likes": 18,
       "comments": 1,
       "recent": false,
       "hashtags": [
@@ -41,16 +43,16 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 58.8,
-      "avg_seconds": 29,
+      "retention_pct": 57.8,
+      "avg_seconds": 28,
       "subs_gained": 1
     },
     {
       "id": "pCSv74q_M4w",
       "title": "Il a vendu la tour Eiffel deux fois : l'arnaque incroyable de Victor Lustig",
       "published": "2026-12-09",
-      "views": 1194,
-      "likes": 26,
+      "views": 1195,
+      "likes": 27,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -60,7 +62,7 @@
         "#toureiffel",
         "#victorlustig"
       ],
-      "retention_pct": 46.9,
+      "retention_pct": 47.6,
       "avg_seconds": 23,
       "subs_gained": 2
     },
@@ -68,8 +70,8 @@
       "id": "VVruVstAdZg",
       "title": "Carte sans contact : comment elle paie SANS batterie ?",
       "published": "2026-12-10",
-      "views": 1008,
-      "likes": 29,
+      "views": 1011,
+      "likes": 30,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -82,16 +84,60 @@
         "#shorts",
         "#technologie"
       ],
-      "retention_pct": 42.9,
+      "retention_pct": 43.2,
       "avg_seconds": 23,
-      "subs_gained": 3
+      "subs_gained": 4
+    },
+    {
+      "id": "UYqcq2XPXsk",
+      "title": "Pourquoi les oignons te font pleurer (c'est une arme chimique !)",
+      "published": "2026-12-11",
+      "views": 1018,
+      "likes": 24,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#cuisine",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#oignon",
+        "#savoir",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 44.2,
+      "avg_seconds": 21,
+      "subs_gained": 1
+    },
+    {
+      "id": "NagpyFGQCcI",
+      "title": "Évasion d'Alcatraz 1962 : les 3 détenus qu'on n'a jamais retrouvés",
+      "published": "2026-12-10",
+      "views": 770,
+      "likes": 20,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#alcatraz",
+        "#evasion",
+        "#histoire",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#mystere",
+        "#shorts"
+      ],
+      "retention_pct": 71.1,
+      "avg_seconds": 42,
+      "subs_gained": 2
     },
     {
       "id": "0FXRbXpT-Uk",
       "title": "Pourquoi la musique te donne des frissons : ton cerveau te drogue !",
       "published": "2026-12-09",
-      "views": 1093,
-      "likes": 25,
+      "views": 1095,
+      "likes": 26,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -101,7 +147,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 35.6,
+      "retention_pct": 35.7,
       "avg_seconds": 16,
       "subs_gained": 2
     },
@@ -109,8 +155,8 @@
       "id": "Jvf4RTGatTU",
       "title": "Ton micro-ondes ne chauffe pas ton repas : il fait danser l'eau !",
       "published": "2026-12-08",
-      "views": 1195,
-      "likes": 24,
+      "views": 1196,
+      "likes": 25,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -131,8 +177,8 @@
       "id": "gXZLVp5ySC0",
       "title": "Comment les chauves-souris voient dans le noir avec leurs oreilles",
       "published": "2026-12-08",
-      "views": 1031,
-      "likes": 18,
+      "views": 1034,
+      "likes": 19,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -147,33 +193,11 @@
       "subs_gained": 2
     },
     {
-      "id": "NagpyFGQCcI",
-      "title": "Évasion d'Alcatraz 1962 : les 3 détenus qu'on n'a jamais retrouvés",
-      "published": "2026-12-10",
-      "views": 764,
-      "likes": 19,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#alcatraz",
-        "#evasion",
-        "#histoire",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#mystere",
-        "#shorts"
-      ],
-      "retention_pct": 42.7,
-      "avg_seconds": 25,
-      "subs_gained": 2
-    },
-    {
       "id": "n0K_894cYEg",
       "title": "Mary Celeste : le navire retrouvé sans personne à bord, 10 disparus jamais retrouvés",
       "published": "2026-12-08",
-      "views": 328,
-      "likes": 8,
+      "views": 329,
+      "likes": 9,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -194,8 +218,8 @@
       "id": "4ClHlsAlQpw",
       "title": "Pourquoi le ciel est bleu ? La vraie explication en 45 secondes",
       "published": "2026-12-07",
-      "views": 445,
-      "likes": 6,
+      "views": 446,
+      "likes": 7,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -205,16 +229,37 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 40.9,
-      "avg_seconds": 18,
+      "retention_pct": 40.8,
+      "avg_seconds": 17,
       "subs_gained": 3
+    },
+    {
+      "id": "pt3M2VHscYc",
+      "title": "Mars Climate Orbiter : 125 millions de dollars perdus à cause d'une erreur d'unités",
+      "published": "2026-12-11",
+      "views": 217,
+      "likes": 8,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#histoirevraie",
+        "#lesavaistu",
+        "#mars",
+        "#minutemystere",
+        "#nasa",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 48.5,
+      "avg_seconds": 31,
+      "subs_gained": 1
     },
     {
       "id": "tjTypPSsYak",
       "title": "Il a combattu 29 ans après la fin de la guerre : l'histoire folle de Hiroo Onoda",
       "published": "2026-12-07",
-      "views": 27,
-      "likes": 3,
+      "views": 28,
+      "likes": 4,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -232,8 +277,8 @@
       "id": "GifPmKko4kY",
       "title": "Comment le GPS de ton téléphone te trouve sans jamais parler aux satellites",
       "published": "2026-12-07",
-      "views": 34,
-      "likes": 1,
+      "views": 35,
+      "likes": 2,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -251,8 +296,8 @@
       "id": "GY-QS87lmHQ",
       "title": "Violette Jessop : la femme qui a survécu au Titanic et à ses deux jumeaux",
       "published": "2026-12-08",
-      "views": 15,
-      "likes": 1,
+      "views": 16,
+      "likes": 2,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -273,8 +318,8 @@
       "id": "oNvulEEgsWA",
       "title": "Pourquoi les avions laissent des traînées blanches dans le ciel ? La vraie raison",
       "published": "2026-12-07",
-      "views": 4,
-      "likes": 2,
+      "views": 5,
+      "likes": 3,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -292,8 +337,8 @@
       "id": "yzxYJj_rTEU",
       "title": "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
       "published": "2026-12-09",
-      "views": 12,
-      "likes": 0,
+      "views": 13,
+      "likes": 1,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -314,8 +359,8 @@
       "id": "6nTyRUvsK78",
       "title": "Apollo 13 : le filtre bricolé qui a sauvé 3 astronautes",
       "published": "2026-12-08",
-      "views": 1,
-      "likes": 0,
+      "views": 2,
+      "likes": 1,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -332,11 +377,47 @@
   ],
   "recent": [
     {
+      "id": "Ssif2k6o72M",
+      "title": "Ton café ne te réveille pas vraiment : ce qu'il fait à ton cerveau",
+      "published": "2026-12-13",
+      "views": 286,
+      "likes": 15,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#cafe",
+        "#cafeine",
+        "#cerveau",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#science",
+        "#shorts"
+      ]
+    },
+    {
+      "id": "0GfEK8Jpi2s",
+      "title": "1518 : toute une ville danse jusqu'à l'épuisement, sans pouvoir s'arrêter",
+      "published": "2026-12-13",
+      "views": 1019,
+      "likes": 15,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#mystere",
+        "#shorts",
+        "#strasbourg"
+      ]
+    },
+    {
       "id": "obMRwmA63FA",
       "title": "Il a inventé un peuple entier et Londres l'a cru : l'imposteur Psalmanazar",
       "published": "2026-12-12",
-      "views": 705,
-      "likes": 14,
+      "views": 842,
+      "likes": 18,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -353,8 +434,8 @@
       "id": "vXGyo8yiw8I",
       "title": "Comment le gecko marche au plafond sans aucune colle ?",
       "published": "2026-12-12",
-      "views": 1102,
-      "likes": 22,
+      "views": 1145,
+      "likes": 23,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -367,44 +448,7 @@
         "#science",
         "#shorts"
       ]
-    },
-    {
-      "id": "pt3M2VHscYc",
-      "title": "Mars Climate Orbiter : 125 millions de dollars perdus à cause d'une erreur d'unités",
-      "published": "2026-12-11",
-      "views": 196,
-      "likes": 7,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#histoirevraie",
-        "#lesavaistu",
-        "#mars",
-        "#minutemystere",
-        "#nasa",
-        "#science",
-        "#shorts"
-      ]
-    },
-    {
-      "id": "UYqcq2XPXsk",
-      "title": "Pourquoi les oignons te font pleurer (c'est une arme chimique !)",
-      "published": "2026-12-11",
-      "views": 1009,
-      "likes": 23,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#cuisine",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#oignon",
-        "#savoir",
-        "#science",
-        "#shorts"
-      ]
     }
   ],
-  "total_views": 11361
+  "total_views": 12901
 }
