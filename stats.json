@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "retention": true,
-  "count": 17,
+  "count": 19,
   "top": [
     "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
     "Il a vendu la tour Eiffel deux fois : l'arnaque incroyable de Victor Lustig",
@@ -17,10 +17,10 @@
   "best_hashtags": [
     "#animaux",
     "#mystere",
-    "#science",
     "#histoirevraie",
     "#lesavaistu",
     "#minutemystere",
+    "#science",
     "#shorts",
     "#technologie"
   ],
@@ -70,7 +70,7 @@
       "id": "VVruVstAdZg",
       "title": "Carte sans contact : comment elle paie SANS batterie ?",
       "published": "2026-12-10",
-      "views": 1011,
+      "views": 1012,
       "likes": 30,
       "comments": 0,
       "recent": false,
@@ -106,9 +106,49 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 44.2,
+      "retention_pct": 44.0,
       "avg_seconds": 21,
       "subs_gained": 1
+    },
+    {
+      "id": "obMRwmA63FA",
+      "title": "Il a inventé un peuple entier et Londres l'a cru : l'imposteur Psalmanazar",
+      "published": "2026-12-12",
+      "views": 846,
+      "likes": 18,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#histoire",
+        "#histoirevraie",
+        "#imposteur",
+        "#lesavaistu",
+        "#minutemystere",
+        "#psalmanazar",
+        "#shorts"
+      ],
+      "retention_pct": 63.8,
+      "avg_seconds": 37,
+      "subs_gained": 0
+    },
+    {
+      "id": "0FXRbXpT-Uk",
+      "title": "Pourquoi la musique te donne des frissons : ton cerveau te drogue !",
+      "published": "2026-12-09",
+      "views": 1095,
+      "likes": 26,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#cerveau",
+        "#frissons",
+        "#musique",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 35.6,
+      "avg_seconds": 16,
+      "subs_gained": 2
     },
     {
       "id": "NagpyFGQCcI",
@@ -128,28 +168,31 @@
         "#mystere",
         "#shorts"
       ],
-      "retention_pct": 71.1,
-      "avg_seconds": 42,
-      "subs_gained": 2
+      "retention_pct": 68.8,
+      "avg_seconds": 41,
+      "subs_gained": 3
     },
     {
-      "id": "0FXRbXpT-Uk",
-      "title": "Pourquoi la musique te donne des frissons : ton cerveau te drogue !",
-      "published": "2026-12-09",
-      "views": 1095,
-      "likes": 26,
+      "id": "vXGyo8yiw8I",
+      "title": "Comment le gecko marche au plafond sans aucune colle ?",
+      "published": "2026-12-12",
+      "views": 1152,
+      "likes": 23,
       "comments": 0,
       "recent": false,
       "hashtags": [
-        "#cerveau",
-        "#frissons",
-        "#musique",
+        "#animaux",
+        "#gecko",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#savoir",
         "#science",
         "#shorts"
       ],
-      "retention_pct": 35.7,
-      "avg_seconds": 16,
-      "subs_gained": 2
+      "retention_pct": 33.0,
+      "avg_seconds": 17,
+      "subs_gained": 1
     },
     {
       "id": "Jvf4RTGatTU",
@@ -177,7 +220,7 @@
       "id": "gXZLVp5ySC0",
       "title": "Comment les chauves-souris voient dans le noir avec leurs oreilles",
       "published": "2026-12-08",
-      "views": 1034,
+      "views": 1036,
       "likes": 19,
       "comments": 0,
       "recent": false,
@@ -218,7 +261,7 @@
       "id": "4ClHlsAlQpw",
       "title": "Pourquoi le ciel est bleu ? La vraie explication en 45 secondes",
       "published": "2026-12-07",
-      "views": 446,
+      "views": 448,
       "likes": 7,
       "comments": 0,
       "recent": false,
@@ -250,7 +293,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 48.5,
+      "retention_pct": 49.1,
       "avg_seconds": 31,
       "subs_gained": 1
     },
@@ -370,17 +413,54 @@
         "#nasa",
         "#shorts"
       ],
-      "retention_pct": 0,
-      "avg_seconds": 0,
+      "retention_pct": 13.2,
+      "avg_seconds": 7,
       "subs_gained": 0
     }
   ],
   "recent": [
     {
+      "id": "jcRCpOSIC0E",
+      "title": "Et si la Lune disparaissait cette nuit ? Ce qui arrive vraiment à la Terre",
+      "published": "2026-12-14",
+      "views": 85,
+      "likes": 2,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#astronomie",
+        "#espace",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#lune",
+        "#minutemystere",
+        "#science",
+        "#shorts"
+      ]
+    },
+    {
+      "id": "Jn1YNmtJYYU",
+      "title": "Cette star d'Hollywood a inventé l'idée cachée dans ton Wi-Fi",
+      "published": "2026-12-14",
+      "views": 11,
+      "likes": 0,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#hedylamarr",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#shorts",
+        "#technologie",
+        "#wifi"
+      ]
+    },
+    {
       "id": "Ssif2k6o72M",
       "title": "Ton café ne te réveille pas vraiment : ce qu'il fait à ton cerveau",
       "published": "2026-12-13",
-      "views": 286,
+      "views": 296,
       "likes": 15,
       "comments": 0,
       "recent": true,
@@ -399,7 +479,7 @@
       "id": "0GfEK8Jpi2s",
       "title": "1518 : toute une ville danse jusqu'à l'épuisement, sans pouvoir s'arrêter",
       "published": "2026-12-13",
-      "views": 1019,
+      "views": 1015,
       "likes": 15,
       "comments": 0,
       "recent": true,
@@ -411,44 +491,7 @@
         "#shorts",
         "#strasbourg"
       ]
-    },
-    {
-      "id": "obMRwmA63FA",
-      "title": "Il a inventé un peuple entier et Londres l'a cru : l'imposteur Psalmanazar",
-      "published": "2026-12-12",
-      "views": 842,
-      "likes": 18,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#histoire",
-        "#histoirevraie",
-        "#imposteur",
-        "#lesavaistu",
-        "#minutemystere",
-        "#psalmanazar",
-        "#shorts"
-      ]
-    },
-    {
-      "id": "vXGyo8yiw8I",
-      "title": "Comment le gecko marche au plafond sans aucune colle ?",
-      "published": "2026-12-12",
-      "views": 1145,
-      "likes": 23,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#animaux",
-        "#gecko",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#savoir",
-        "#science",
-        "#shorts"
-      ]
     }
   ],
-  "total_views": 12901
+  "total_views": 13019
 }
