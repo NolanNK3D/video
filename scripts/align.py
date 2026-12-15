@@ -27,7 +27,7 @@ import subprocess
 
 import numpy as np
 
-from common import emit, ffmpeg_bin, log, norm, read_json, write_json
+from common import LANG, emit, ffmpeg_bin, log, norm, read_json, write_json
 
 MODEL = os.environ.get("VF_WHISPER_MODEL", "large-v3-turbo")
 
@@ -154,7 +154,7 @@ def transcribe(wav: Path, texts: list[str]) -> list[dict]:
     pcm = subprocess.run([ffmpeg_bin(), "-v", "error", "-i", str(wav), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
                          capture_output=True, check=True).stdout
     audio = np.frombuffer(pcm, dtype=np.float32)
-    result, _info = model.transcribe(audio, language="fr", word_timestamps=True, beam_size=1,
+    result, _info = model.transcribe(audio, language=LANG, word_timestamps=True, beam_size=1,
                                      condition_on_previous_text=False, initial_prompt=prompt,
                                      hallucination_silence_threshold=0.5)
     heard = [{"word": w.word.strip(), "start": w.start, "end": w.end, "k": key(w.word)}

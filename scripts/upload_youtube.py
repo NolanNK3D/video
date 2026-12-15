@@ -21,7 +21,7 @@ import random
 import time
 from pathlib import Path
 
-from common import CHANNEL, SECRETS, emit, fail, log, read_json
+from common import CHANNEL, LANG, RICO, SECRETS, emit, fail, log, read_json
 
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
@@ -30,14 +30,16 @@ SCOPES = [
 ]
 CLIENT_SECRET = SECRETS / "client_secret.json"
 TOKEN = SECRETS / (f"youtube_token_{CHANNEL}.json" if CHANNEL else "youtube_token.json")  # un jeton par chaîne
-CATEGORIES = {"explication": "27", "histoire": "27", "ville": "24"}  # 27 = Éducation (24 = Divertissement)
+CATEGORIES = {"explication": "27", "histoire": "27", "ville": "24"}  # le format Rico (type ville) sert aussi à la chaîne anglaise  # 27 = Éducation (24 = Divertissement)
 RETRIABLE_STATUS = {500, 502, 503, 504}
 # hashtags ajoutés à chaque vidéo, en plus de ceux écrits par Claude
 CHANNEL_TAGS = {"": ["#shorts", "#minutemystere", "#lesavaistu", "#histoirevraie"],
+                "town": ["#inthistown", "#story", "#roblox", "#animation", "#storytime", "#fyp", "#ricocubik"],
                 "ville": ["#danscetteville", "#histoire", "#roblox", "#animation", "#storytime", "#pourtoi", "#fyp",
                           "#ricocubik"]}
 # musiques de assets/music/ville : Kevin MacLeod, licence CC BY 4.0 (crédit obligatoire)
-MUSIC_CREDIT = {"ville": "Musique : Kevin MacLeod (incompetech.com), licence CC BY 4.0",
+MUSIC_CREDIT = {"town": "Music: Kevin MacLeod (incompetech.com), licensed under CC BY 4.0",
+                "ville": "Musique : Kevin MacLeod (incompetech.com), licence CC BY 4.0",
                 "": "Musique : Kevin MacLeod (incompetech.com), licence CC BY 4.0"}
 
 
@@ -50,7 +52,7 @@ def publish_at() -> str | None:
         return None
     from datetime import datetime, timedelta
     from zoneinfo import ZoneInfo
-    tz = ZoneInfo("Europe/Paris")
+    tz = ZoneInfo(cfg.get(f"publish_tz_{CHANNEL}") or "Europe/Paris")
     slot = int(os.environ.get("VF_SLOT", "0"))
     now = datetime.now(tz)
     h = hours[slot % len(hours)]
@@ -138,8 +140,8 @@ def upload(video: Path, script: dict, privacy: str, synthetic: bool, thumb: Path
             seen.add(h.lower())
             hts.append(h)
     tags = [h.lstrip("#") for h in hts]
-    if CHANNEL == "ville":  # même ordre que les chaînes qui marchent : 5 fixes, 1 thème, #pourtoi #fyp
-        core = CHANNEL_TAGS["ville"]
+    if RICO:  # même ordre que les chaînes qui marchent : 5 fixes, 1 thème, #pourtoi #fyp
+        core = CHANNEL_TAGS[CHANNEL]
         theme = [h for h in hts if h.lower() not in {c.lower() for c in core} and h.lower() != "#shorts"][:2]
         hts = core[:5] + theme + core[5:7]
     hashtags = " ".join(hts[:9])
@@ -156,8 +158,8 @@ def upload(video: Path, script: dict, privacy: str, synthetic: bool, thumb: Path
             "description": description[:4900],
             "tags": tags,
             "categoryId": CATEGORIES.get(script.get("type", ""), "27"),
-            "defaultLanguage": "fr",
-            "defaultAudioLanguage": "fr",
+            "defaultLanguage": LANG,
+            "defaultAudioLanguage": LANG,
         },
         "status": {
             "privacyStatus": "private" if privacy == "scheduled" else privacy,

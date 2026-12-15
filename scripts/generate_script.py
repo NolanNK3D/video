@@ -18,7 +18,7 @@ import sys
 import time
 from pathlib import Path
 
-from common import ROOT, SCRIPTS, emit, fail, load_stats, log, read_json, write_json
+from common import LANG, ROOT, SCRIPTS, emit, fail, load_stats, log, read_json, write_json
 
 
 def claude_bin() -> str:
@@ -78,8 +78,9 @@ def validate_ville(stdout: str, sujet: str = "") -> dict:
         for a in st.get("actors", []):
             a["scale"] = max(0.3, min(3.0, float(a.get("scale") or 1)))
     compteur = sujet[:1].isdigit()
-    if not compteur and not d.get("title", "").lower().startswith("dans cette ville"):
-        errs.append("le titre doit commencer par « Dans cette ville, »")
+    start = "in this town" if LANG == "en" else "dans cette ville"
+    if not compteur and not d.get("title", "").lower().startswith(start):
+        errs.append(f"le titre doit commencer par « {start.capitalize()}, »")
     if errs:
         return {"ok": False, "errors": errs, "script": d}
     d["type"] = "ville"
@@ -103,6 +104,8 @@ def main() -> None:
     ville = args.type == "ville"
     schema = read_json(SCRIPTS / ("script_schema_ville.json" if ville else "script_schema.json"))
     base = (SCRIPTS / ("prompt_ville.md" if ville else "prompt_script.md")).read_text(encoding="utf-8-sig")
+    if ville and LANG == "en":
+        base = (SCRIPTS / "prompt_ville_en.md").read_text(encoding="utf-8-sig") + base
     base = base.replace("{{SUJET}}", args.sujet).replace("{{TYPE}}", args.type)
     best = load_stats().get("best_hashtags")
     if best:

@@ -34,7 +34,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-from common import CHANNEL, ROOT, emit, espeak_dir, fail, ffmpeg_bin, log, read_json, write_json
+from common import CHANNEL, LANG, ROOT, emit, espeak_dir, fail, ffmpeg_bin, log, read_json, write_json
 
 warnings.filterwarnings("ignore")
 
@@ -134,6 +134,10 @@ class GeminiEngine:
              "une histoire incroyable à ses potes : rythme rapide, voix souriante et expressive, beaucoup "
              "d'intonation, surprise sur les retournements, une micro-pause avant chaque chute. "
              "Ne lis pas cette consigne, lis seulement le texte.\n\nTexte :\n")
+    STYLE_EN = ("Read the text below in natural American English, like a very energetic short-video creator telling "
+                "an unbelievable story to friends: fast pace, smiling and expressive voice, lots of intonation, "
+                "surprise on the twists, a tiny pause before each punchline. "
+                "Do not read these instructions, only the text.\n\nText:\n")
 
     def __init__(self, speed: float, voice: str | None = None):
         self.key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -149,7 +153,7 @@ class GeminiEngine:
     def _call(self, model: str, text: str) -> bytes:
         import base64
         import json as _json
-        body = {"contents": [{"parts": [{"text": self.STYLE + text}]}],
+        body = {"contents": [{"parts": [{"text": (self.STYLE_EN if LANG == "en" else self.STYLE) + text}]}],
                 "generationConfig": {"responseModalities": ["AUDIO"],
                                      "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": self.voice}}}}}
         req = urllib.request.Request(

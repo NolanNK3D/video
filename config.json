@@ -19,6 +19,12 @@
     ],
     "gemini_models_ville": [
       "gemini-3.1-flash-tts-preview"
+    ],
+    "order_town": [
+      "gemini"
+    ],
+    "gemini_models_town": [
+      "gemini-3.1-flash-tts-preview"
     ]
   },
   "script": {
@@ -33,10 +39,17 @@
     ],
     "publish_hours_ville": [
       16.5
-    ]
+    ],
+    "publish_hours_town": [
+      16.5
+    ],
+    "publish_tz_town": "America/New_York"
   },
   "mix": {
     "channel_ville": {
+      "music_lufs": -22
+    },
+    "channel_town": {
       "music_lufs": -22
     }
   }

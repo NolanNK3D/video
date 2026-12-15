@@ -27,7 +27,7 @@ SCHEMA = {
                 "type": "object",
                 "properties": {
                     "sujet": {"type": "string", "description": "Sujet précis et intrigant, 4 à 14 mots"},
-                    "type": {"type": "string", "enum": ["ville"] if CHANNEL == "ville" else ["explication", "histoire"]},
+                    "type": {"type": "string", "enum": ["ville"] if CHANNEL in ("ville", "town") else ["explication", "histoire"]},
                 },
                 "required": ["sujet", "type"],
                 "additionalProperties": False,
@@ -117,10 +117,14 @@ def main() -> None:
         return
 
     existing = "\n".join(f"- {r['sujet']}" for r in rows[-300:]) or "- (aucun)"
-    prompt = (PROMPT_VILLE if CHANNEL == "ville" else PROMPT).format(
+    prompt = (PROMPT_VILLE if CHANNEL in ("ville", "town") else PROMPT).format(
         count=args.count, existing=existing,
         month=["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",
                "novembre", "décembre"][__import__("datetime").date.today().month - 1])
+    if CHANNEL == "town":
+        prompt = ("CHAÎNE ANGLAISE : écris tous les sujets en anglais américain naturel. « Dans cette ville, » devient "
+                  "« In this town, » ; format compteur en anglais (« 10 times giant »). Thèmes qui parlent aux ados "
+                  "américains (money, phones, friends, holidays like Christmas…).\n\n") + prompt
     st = load_stats()
     if st.get("top"):
         prompt += ("\nStatistiques de la chaîne. Vidéos qui ont LE MIEUX marché :\n" + "\n".join(f"- {t}" for t in st["top"])
@@ -145,7 +149,7 @@ def main() -> None:
     added = 0
     for t in topics:
         s, ty = " ".join(t.get("sujet", "").split()), t.get("type")
-        if CHANNEL != "ville" and re.search(r"\bexcept[ée]\b|\bsauf\b|\bhors\b", s, re.I):
+        if CHANNEL not in ("ville", "town") and re.search(r"\bexcept[ée]\b|\bsauf\b|\bhors\b", s, re.I):
             log(f"sujet rejeté (fait référence à la liste d'exclusion) : {s}")
             continue
         if s and ty in TYPES and norm(s) not in seen:
