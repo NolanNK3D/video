@@ -1,16 +1,29 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "retention": true,
-  "count": 5,
-  "top": [],
-  "flop": [],
-  "best_hashtags": [],
+  "count": 6,
+  "top": [
+    "Dans cette ville, ta taille dépend de ta note"
+  ],
+  "flop": [
+    "Dans cette ville, tout le monde a un super-pouvoir, sauf moi 🦸🙋"
+  ],
+  "best_hashtags": [
+    "#ecole",
+    "#animation",
+    "#danscetteville",
+    "#fyp",
+    "#histoire",
+    "#pourtoi",
+    "#roblox",
+    "#storytime"
+  ],
   "videos": [
     {
       "id": "w7t7QPl27yA",
       "title": "Dans cette ville, ta taille dépend de ta note",
       "published": "2026-12-07",
-      "views": 24672,
+      "views": 24677,
       "likes": 359,
       "comments": 0,
       "recent": false,
@@ -29,7 +42,7 @@
       "id": "b4fvGNlg3io",
       "title": "Dans cette ville, la pire note de la classe gagne un million 📝💰",
       "published": "2026-12-11",
-      "views": 10637,
+      "views": 10740,
       "likes": 116,
       "comments": 0,
       "recent": false,
@@ -44,15 +57,15 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 78.0,
-      "avg_seconds": 34,
-      "subs_gained": 10
+      "retention_pct": 85.5,
+      "avg_seconds": 37,
+      "subs_gained": 14
     },
     {
       "id": "ZMd-rsiTR5A",
       "title": "Dans cette ville, le Père Noël ne livre que le plus sage 🎅😇",
       "published": "2026-12-10",
-      "views": 7812,
+      "views": 7818,
       "likes": 123,
       "comments": 0,
       "recent": false,
@@ -67,9 +80,9 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 85.7,
+      "retention_pct": 84.8,
       "avg_seconds": 38,
-      "subs_gained": 11
+      "subs_gained": 15
     },
     {
       "id": "pRHoqiIvN6c",
@@ -90,15 +103,38 @@
         "#selfie",
         "#storytime"
       ],
-      "retention_pct": 61.6,
-      "avg_seconds": 32,
-      "subs_gained": 24
+      "retention_pct": 61.3,
+      "avg_seconds": 31,
+      "subs_gained": 28
+    },
+    {
+      "id": "ZEHTGefTl3I",
+      "title": "Dans cette ville, tout le monde est millionnaire… sauf moi 💸🪙",
+      "published": "2026-12-12",
+      "views": 5450,
+      "likes": 57,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#argent",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#millionnaire",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ],
+      "retention_pct": 72.1,
+      "avg_seconds": 34,
+      "subs_gained": 8
     },
     {
       "id": "S5sLnVSD-Ps",
       "title": "Dans cette ville, tout le monde a un super-pouvoir, sauf moi 🦸🙋",
       "published": "2026-12-08",
-      "views": 3373,
+      "views": 3376,
       "likes": 45,
       "comments": 2,
       "recent": false,
@@ -113,18 +149,38 @@
         "#storytime",
         "#superpouvoir"
       ],
-      "retention_pct": 54.1,
-      "avg_seconds": 42,
+      "retention_pct": 53.8,
+      "avg_seconds": 41,
       "subs_gained": 10
     }
   ],
   "recent": [
     {
+      "id": "XOKrsYaZZ80",
+      "title": "Dans cette ville, le roi est tiré au sort chaque matin 👑🎲",
+      "published": "2026-12-14",
+      "views": 1848,
+      "likes": 25,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#pourtoi",
+        "#roblox",
+        "#roi",
+        "#storytime",
+        "#tirageausort"
+      ]
+    },
+    {
       "id": "nSRUHqWQA-w",
       "title": "10 fois géant 🦖🔟",
       "published": "2026-12-13",
-      "views": 1358,
-      "likes": 23,
+      "views": 1544,
+      "likes": 28,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -138,27 +194,7 @@
         "#roblox",
         "#storytime"
       ]
-    },
-    {
-      "id": "ZEHTGefTl3I",
-      "title": "Dans cette ville, tout le monde est millionnaire… sauf moi 💸🪙",
-      "published": "2026-12-12",
-      "views": 5189,
-      "likes": 55,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#animation",
-        "#argent",
-        "#danscetteville",
-        "#fyp",
-        "#histoire",
-        "#millionnaire",
-        "#pourtoi",
-        "#roblox",
-        "#storytime"
-      ]
     }
   ],
-  "total_views": 58619
+  "total_views": 61031
 }
