@@ -49,7 +49,7 @@ export const Avatar: React.FC = () => (
   </AbsoluteFill>
 );
 
-export const Banner: React.FC = () => (
+export const Banner: React.FC<{tagline?: string}> = ({tagline}) => (
   <AbsoluteFill style={{background: '#8fd3ff'}}>
     <ThreeCanvas width={2560} height={1440} shadows gl={{antialias: true}}>
       <color attach="background" args={['#8fd3ff']} />
@@ -77,7 +77,7 @@ export const Banner: React.FC = () => (
     </div>
     <div style={{position: 'absolute', left: 507, top: 745, width: 1546, display: 'flex', justifyContent: 'center'}}>
       <div style={{fontFamily: FONT, fontSize: 64, color: INK, background: '#ffd23f', border: `8px solid ${INK}`, borderRadius: 28, padding: '10px 40px', boxShadow: `0 10px 0 ${INK}`}}>
-        HISTOIRES · DÉFIS · VILLES ABSURDES
+        {tagline ?? "HISTOIRES · DÉFIS · VILLES ABSURDES"}
       </div>
     </div>
   </AbsoluteFill>
