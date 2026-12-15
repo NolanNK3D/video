@@ -30,7 +30,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - channel: "town"    # Rico Cubik EN (ancienne chaîne Minute Mystère) : 1 histoire à 16h30 New York
+          - channel: ""        # Minute Mystère (FR) jusqu'au 31/12/2026
+            count: "2"
+          - channel: "town"    # Rico Cubik EN sur la même chaîne, à partir du 01/01/2027 : 1 histoire à 16h30 New York
             count: "1"
           - channel: "ville"   # Rico Cubik : 1 histoire d'1 min à 16h30
             count: "1"
@@ -52,10 +54,15 @@ jobs:
 
       - name: Chaîne concernée ?
         run: |
-          # lancement manuel (.github/run-now) : « ville » = Rico Cubik FR, « town » = Rico Cubik EN
+          # lancement manuel (.github/run-now) : « ville » = Rico Cubik FR, « town » = Rico Cubik EN, sinon Minute Mystère
           if [ "${{ github.event_name }}" = "push" ]; then
             want=""; grep -qi "ville" .github/run-now && want="ville"; grep -qi "town" .github/run-now && want="town"
             [ "$want" = "$VF_CHANNEL" ] || { echo "SKIP=1" >> "$GITHUB_ENV"; echo "Chaîne non demandée : rien à faire"; }
+          fi
+          # même chaîne YouTube : Minute Mystère FR jusqu'à fin 2026, puis Rico EN à partir de 2027
+          if [ "${{ github.event_name }}" != "push" ]; then
+            if [ "$VF_CHANNEL" = "town" ] && [ "$(date -u +%Y)" -lt 2027 ]; then echo "Rico EN : démarre en 2027"; echo "SKIP=1" >> "$GITHUB_ENV"; fi
+            if [ "$VF_CHANNEL" = "" ] && [ "$(date -u +%Y)" -ge 2027 ]; then echo "Minute Mystère : remplacée par Rico EN"; echo "SKIP=1" >> "$GITHUB_ENV"; fi
           fi
           # créneau de secours (3h47) : si le lot du jour est déjà fait, on s'arrête avant toute installation
           marker="last_batch${VF_CHANNEL:+_$VF_CHANNEL}.txt"
