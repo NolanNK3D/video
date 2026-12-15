@@ -1,0 +1,497 @@
+{
+  "updated": "2026-12-15",
+  "retention": true,
+  "count": 19,
+  "top": [
+    "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
+    "Il a vendu la tour Eiffel deux fois : l'arnaque incroyable de Victor Lustig",
+    "Carte sans contact : comment elle paie SANS batterie ?",
+    "Pourquoi les oignons te font pleurer (c'est une arme chimique !)"
+  ],
+  "flop": [
+    "Violette Jessop : la femme qui a survécu au Titanic et à ses deux jumeaux",
+    "Pourquoi les avions laissent des traînées blanches dans le ciel ? La vraie raison",
+    "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
+    "Apollo 13 : le filtre bricolé qui a sauvé 3 astronautes"
+  ],
+  "best_hashtags": [
+    "#animaux",
+    "#mystere",
+    "#histoirevraie",
+    "#lesavaistu",
+    "#minutemystere",
+    "#science",
+    "#shorts",
+    "#technologie"
+  ],
+  "videos": [
+    {
+      "id": "2PNUxN4fXZs",
+      "title": "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
+      "published": "2026-12-09",
+      "views": 1199,
+      "likes": 18,
+      "comments": 1,
+      "recent": false,
+      "hashtags": [
+        "#animaux",
+        "#flamantrose",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#nature",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 57.8,
+      "avg_seconds": 28,
+      "subs_gained": 1
+    },
+    {
+      "id": "pCSv74q_M4w",
+      "title": "Il a vendu la tour Eiffel deux fois : l'arnaque incroyable de Victor Lustig",
+      "published": "2026-12-09",
+      "views": 1195,
+      "likes": 27,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#arnaque",
+        "#histoire",
+        "#shorts",
+        "#toureiffel",
+        "#victorlustig"
+      ],
+      "retention_pct": 47.6,
+      "avg_seconds": 23,
+      "subs_gained": 2
+    },
+    {
+      "id": "VVruVstAdZg",
+      "title": "Carte sans contact : comment elle paie SANS batterie ?",
+      "published": "2026-12-10",
+      "views": 1012,
+      "likes": 30,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#carte",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#sanscontact",
+        "#science",
+        "#shorts",
+        "#technologie"
+      ],
+      "retention_pct": 43.3,
+      "avg_seconds": 23,
+      "subs_gained": 4
+    },
+    {
+      "id": "UYqcq2XPXsk",
+      "title": "Pourquoi les oignons te font pleurer (c'est une arme chimique !)",
+      "published": "2026-12-11",
+      "views": 1018,
+      "likes": 24,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#cuisine",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#oignon",
+        "#savoir",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 44.0,
+      "avg_seconds": 21,
+      "subs_gained": 1
+    },
+    {
+      "id": "obMRwmA63FA",
+      "title": "Il a inventé un peuple entier et Londres l'a cru : l'imposteur Psalmanazar",
+      "published": "2026-12-12",
+      "views": 846,
+      "likes": 18,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#histoire",
+        "#histoirevraie",
+        "#imposteur",
+        "#lesavaistu",
+        "#minutemystere",
+        "#psalmanazar",
+        "#shorts"
+      ],
+      "retention_pct": 63.8,
+      "avg_seconds": 37,
+      "subs_gained": 0
+    },
+    {
+      "id": "0FXRbXpT-Uk",
+      "title": "Pourquoi la musique te donne des frissons : ton cerveau te drogue !",
+      "published": "2026-12-09",
+      "views": 1095,
+      "likes": 26,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#cerveau",
+        "#frissons",
+        "#musique",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 35.6,
+      "avg_seconds": 16,
+      "subs_gained": 2
+    },
+    {
+      "id": "NagpyFGQCcI",
+      "title": "Évasion d'Alcatraz 1962 : les 3 détenus qu'on n'a jamais retrouvés",
+      "published": "2026-12-10",
+      "views": 770,
+      "likes": 20,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#alcatraz",
+        "#evasion",
+        "#histoire",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#mystere",
+        "#shorts"
+      ],
+      "retention_pct": 68.9,
+      "avg_seconds": 41,
+      "subs_gained": 3
+    },
+    {
+      "id": "vXGyo8yiw8I",
+      "title": "Comment le gecko marche au plafond sans aucune colle ?",
+      "published": "2026-12-12",
+      "views": 1153,
+      "likes": 23,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animaux",
+        "#gecko",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#savoir",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 33.0,
+      "avg_seconds": 17,
+      "subs_gained": 1
+    },
+    {
+      "id": "Jvf4RTGatTU",
+      "title": "Ton micro-ondes ne chauffe pas ton repas : il fait danser l'eau !",
+      "published": "2026-12-08",
+      "views": 1196,
+      "likes": 25,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#comment",
+        "#culturegenerale",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#microondes",
+        "#minutemystere",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 23.1,
+      "avg_seconds": 11,
+      "subs_gained": 1
+    },
+    {
+      "id": "gXZLVp5ySC0",
+      "title": "Comment les chauves-souris voient dans le noir avec leurs oreilles",
+      "published": "2026-12-08",
+      "views": 1036,
+      "likes": 19,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animaux",
+        "#chauvesouris",
+        "#echolocation",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 31.5,
+      "avg_seconds": 14,
+      "subs_gained": 2
+    },
+    {
+      "id": "n0K_894cYEg",
+      "title": "Mary Celeste : le navire retrouvé sans personne à bord, 10 disparus jamais retrouvés",
+      "published": "2026-12-08",
+      "views": 329,
+      "likes": 9,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#histoire",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#maryceleste",
+        "#minutemystere",
+        "#mystere",
+        "#navirefantome",
+        "#shorts"
+      ],
+      "retention_pct": 104.4,
+      "avg_seconds": 57,
+      "subs_gained": 0
+    },
+    {
+      "id": "4ClHlsAlQpw",
+      "title": "Pourquoi le ciel est bleu ? La vraie explication en 45 secondes",
+      "published": "2026-12-07",
+      "views": 448,
+      "likes": 7,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#ciel",
+        "#physique",
+        "#savoir",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 40.8,
+      "avg_seconds": 17,
+      "subs_gained": 3
+    },
+    {
+      "id": "pt3M2VHscYc",
+      "title": "Mars Climate Orbiter : 125 millions de dollars perdus à cause d'une erreur d'unités",
+      "published": "2026-12-11",
+      "views": 217,
+      "likes": 8,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#histoirevraie",
+        "#lesavaistu",
+        "#mars",
+        "#minutemystere",
+        "#nasa",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 49.1,
+      "avg_seconds": 31,
+      "subs_gained": 1
+    },
+    {
+      "id": "tjTypPSsYak",
+      "title": "Il a combattu 29 ans après la fin de la guerre : l'histoire folle de Hiroo Onoda",
+      "published": "2026-12-07",
+      "views": 28,
+      "likes": 4,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#hirooonoda",
+        "#histoire",
+        "#japon",
+        "#secondeguerremondiale",
+        "#shorts"
+      ],
+      "retention_pct": 39.6,
+      "avg_seconds": 22,
+      "subs_gained": 0
+    },
+    {
+      "id": "GifPmKko4kY",
+      "title": "Comment le GPS de ton téléphone te trouve sans jamais parler aux satellites",
+      "published": "2026-12-07",
+      "views": 35,
+      "likes": 2,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#gps",
+        "#savoir",
+        "#science",
+        "#shorts",
+        "#technologie"
+      ],
+      "retention_pct": 28.6,
+      "avg_seconds": 13,
+      "subs_gained": 0
+    },
+    {
+      "id": "GY-QS87lmHQ",
+      "title": "Violette Jessop : la femme qui a survécu au Titanic et à ses deux jumeaux",
+      "published": "2026-12-08",
+      "views": 16,
+      "likes": 2,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#histoire",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#naufrage",
+        "#shorts",
+        "#titanic",
+        "#violetjessop"
+      ],
+      "retention_pct": 40.9,
+      "avg_seconds": 22,
+      "subs_gained": 0
+    },
+    {
+      "id": "oNvulEEgsWA",
+      "title": "Pourquoi les avions laissent des traînées blanches dans le ciel ? La vraie raison",
+      "published": "2026-12-07",
+      "views": 5,
+      "likes": 3,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#avion",
+        "#meteo",
+        "#savoir",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 29.5,
+      "avg_seconds": 14,
+      "subs_gained": 1
+    },
+    {
+      "id": "yzxYJj_rTEU",
+      "title": "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
+      "published": "2026-12-09",
+      "views": 13,
+      "likes": 1,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#catastrophe",
+        "#histoire",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#shorts",
+        "#tchernobyl",
+        "#urss"
+      ],
+      "retention_pct": 55.5,
+      "avg_seconds": 33,
+      "subs_gained": 0
+    },
+    {
+      "id": "6nTyRUvsK78",
+      "title": "Apollo 13 : le filtre bricolé qui a sauvé 3 astronautes",
+      "published": "2026-12-08",
+      "views": 2,
+      "likes": 1,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#apollo13",
+        "#espace",
+        "#histoire",
+        "#nasa",
+        "#shorts"
+      ],
+      "retention_pct": 13.2,
+      "avg_seconds": 7,
+      "subs_gained": 0
+    }
+  ],
+  "recent": [
+    {
+      "id": "jcRCpOSIC0E",
+      "title": "Et si la Lune disparaissait cette nuit ? Ce qui arrive vraiment à la Terre",
+      "published": "2026-12-14",
+      "views": 103,
+      "likes": 3,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#astronomie",
+        "#espace",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#lune",
+        "#minutemystere",
+        "#science",
+        "#shorts"
+      ]
+    },
+    {
+      "id": "Jn1YNmtJYYU",
+      "title": "Cette star d'Hollywood a inventé l'idée cachée dans ton Wi-Fi",
+      "published": "2026-12-14",
+      "views": 22,
+      "likes": 0,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#hedylamarr",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#shorts",
+        "#technologie",
+        "#wifi"
+      ]
+    },
+    {
+      "id": "Ssif2k6o72M",
+      "title": "Ton café ne te réveille pas vraiment : ce qu'il fait à ton cerveau",
+      "published": "2026-12-13",
+      "views": 303,
+      "likes": 15,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#cafe",
+        "#cafeine",
+        "#cerveau",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#science",
+        "#shorts"
+      ]
+    },
+    {
+      "id": "0GfEK8Jpi2s",
+      "title": "1518 : toute une ville danse jusqu'à l'épuisement, sans pouvoir s'arrêter",
+      "published": "2026-12-13",
+      "views": 1015,
+      "likes": 15,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#mystere",
+        "#shorts",
+        "#strasbourg"
+      ]
+    }
+  ],
+  "total_views": 13056
+}
