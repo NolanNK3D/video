@@ -1,14 +1,16 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "retention": true,
-  "count": 19,
+  "count": 21,
   "top": [
     "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
     "Il a vendu la tour Eiffel deux fois : l'arnaque incroyable de Victor Lustig",
     "Carte sans contact : comment elle paie SANS batterie ?",
-    "Pourquoi les oignons te font pleurer (c'est une arme chimique !)"
+    "Pourquoi les oignons te font pleurer (c'est une arme chimique !)",
+    "Pourquoi la musique te donne des frissons : ton cerveau te drogue !"
   ],
   "flop": [
+    "Comment le GPS de ton téléphone te trouve sans jamais parler aux satellites",
     "Violette Jessop : la femme qui a survécu au Titanic et à ses deux jumeaux",
     "Pourquoi les avions laissent des traînées blanches dans le ciel ? La vraie raison",
     "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
@@ -20,9 +22,9 @@
     "#histoirevraie",
     "#lesavaistu",
     "#minutemystere",
+    "#cerveau",
     "#science",
-    "#shorts",
-    "#technologie"
+    "#shorts"
   ],
   "videos": [
     {
@@ -106,30 +108,9 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 44.0,
+      "retention_pct": 44.2,
       "avg_seconds": 21,
       "subs_gained": 1
-    },
-    {
-      "id": "obMRwmA63FA",
-      "title": "Il a inventé un peuple entier et Londres l'a cru : l'imposteur Psalmanazar",
-      "published": "2026-12-12",
-      "views": 846,
-      "likes": 18,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#histoire",
-        "#histoirevraie",
-        "#imposteur",
-        "#lesavaistu",
-        "#minutemystere",
-        "#psalmanazar",
-        "#shorts"
-      ],
-      "retention_pct": 63.8,
-      "avg_seconds": 37,
-      "subs_gained": 0
     },
     {
       "id": "0FXRbXpT-Uk",
@@ -146,9 +127,30 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 35.6,
+      "retention_pct": 35.7,
       "avg_seconds": 16,
       "subs_gained": 2
+    },
+    {
+      "id": "obMRwmA63FA",
+      "title": "Il a inventé un peuple entier et Londres l'a cru : l'imposteur Psalmanazar",
+      "published": "2026-12-12",
+      "views": 847,
+      "likes": 18,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#histoire",
+        "#histoirevraie",
+        "#imposteur",
+        "#lesavaistu",
+        "#minutemystere",
+        "#psalmanazar",
+        "#shorts"
+      ],
+      "retention_pct": 62.6,
+      "avg_seconds": 36,
+      "subs_gained": 0
     },
     {
       "id": "NagpyFGQCcI",
@@ -168,7 +170,7 @@
         "#mystere",
         "#shorts"
       ],
-      "retention_pct": 68.8,
+      "retention_pct": 68.7,
       "avg_seconds": 41,
       "subs_gained": 3
     },
@@ -176,7 +178,7 @@
       "id": "vXGyo8yiw8I",
       "title": "Comment le gecko marche au plafond sans aucune colle ?",
       "published": "2026-12-12",
-      "views": 1152,
+      "views": 1154,
       "likes": 23,
       "comments": 0,
       "recent": false,
@@ -190,7 +192,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 33.0,
+      "retention_pct": 32.9,
       "avg_seconds": 17,
       "subs_gained": 1
     },
@@ -214,6 +216,26 @@
       ],
       "retention_pct": 23.1,
       "avg_seconds": 11,
+      "subs_gained": 1
+    },
+    {
+      "id": "0GfEK8Jpi2s",
+      "title": "1518 : toute une ville danse jusqu'à l'épuisement, sans pouvoir s'arrêter",
+      "published": "2026-12-13",
+      "views": 1016,
+      "likes": 15,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#mystere",
+        "#shorts",
+        "#strasbourg"
+      ],
+      "retention_pct": 36.0,
+      "avg_seconds": 20,
       "subs_gained": 1
     },
     {
@@ -261,8 +283,8 @@
       "id": "4ClHlsAlQpw",
       "title": "Pourquoi le ciel est bleu ? La vraie explication en 45 secondes",
       "published": "2026-12-07",
-      "views": 448,
-      "likes": 7,
+      "views": 450,
+      "likes": 8,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -272,9 +294,31 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 40.8,
-      "avg_seconds": 17,
+      "retention_pct": 40.9,
+      "avg_seconds": 18,
       "subs_gained": 3
+    },
+    {
+      "id": "Ssif2k6o72M",
+      "title": "Ton café ne te réveille pas vraiment : ce qu'il fait à ton cerveau",
+      "published": "2026-12-13",
+      "views": 326,
+      "likes": 16,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#cafe",
+        "#cafeine",
+        "#cerveau",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 45.7,
+      "avg_seconds": 20,
+      "subs_gained": 4
     },
     {
       "id": "pt3M2VHscYc",
@@ -293,7 +337,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 49.1,
+      "retention_pct": 48.9,
       "avg_seconds": 31,
       "subs_gained": 1
     },
@@ -320,7 +364,7 @@
       "id": "GifPmKko4kY",
       "title": "Comment le GPS de ton téléphone te trouve sans jamais parler aux satellites",
       "published": "2026-12-07",
-      "views": 35,
+      "views": 36,
       "likes": 2,
       "comments": 0,
       "recent": false,
@@ -353,8 +397,8 @@
         "#titanic",
         "#violetjessop"
       ],
-      "retention_pct": 40.9,
-      "avg_seconds": 22,
+      "retention_pct": 38.1,
+      "avg_seconds": 21,
       "subs_gained": 0
     },
     {
@@ -380,7 +424,7 @@
       "id": "yzxYJj_rTEU",
       "title": "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
       "published": "2026-12-09",
-      "views": 13,
+      "views": 14,
       "likes": 1,
       "comments": 0,
       "recent": false,
@@ -420,11 +464,68 @@
   ],
   "recent": [
     {
+      "id": "beNIb9WGM-o",
+      "title": "In this town, everyone is a millionaire… except me 💰😭",
+      "published": "2026-12-15",
+      "views": 1095,
+      "likes": 14,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animation",
+        "#fyp",
+        "#inthistown",
+        "#millionaire",
+        "#money",
+        "#ricocubik",
+        "#roblox",
+        "#story",
+        "#storytime"
+      ]
+    },
+    {
+      "id": "x6WNC3Fg8rU",
+      "title": "Ton écran ne sent pas ton doigt : il sent ton électricité",
+      "published": "2026-12-15",
+      "views": 282,
+      "likes": 11,
+      "comments": 1,
+      "recent": true,
+      "hashtags": [
+        "#ecrantactile",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#science",
+        "#shorts",
+        "#technologie"
+      ]
+    },
+    {
+      "id": "R5MO6Sdb--c",
+      "title": "Le signal Wow! : 72 secondes venues de l'espace, puis plus jamais rien",
+      "published": "2026-12-15",
+      "views": 120,
+      "likes": 2,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#espace",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#mystere",
+        "#science",
+        "#shorts",
+        "#signalwow"
+      ]
+    },
+    {
       "id": "jcRCpOSIC0E",
       "title": "Et si la Lune disparaissait cette nuit ? Ce qui arrive vraiment à la Terre",
       "published": "2026-12-14",
-      "views": 85,
-      "likes": 2,
+      "views": 364,
+      "likes": 7,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -442,8 +543,8 @@
       "id": "Jn1YNmtJYYU",
       "title": "Cette star d'Hollywood a inventé l'idée cachée dans ton Wi-Fi",
       "published": "2026-12-14",
-      "views": 11,
-      "likes": 0,
+      "views": 93,
+      "likes": 2,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -455,43 +556,7 @@
         "#technologie",
         "#wifi"
       ]
-    },
-    {
-      "id": "Ssif2k6o72M",
-      "title": "Ton café ne te réveille pas vraiment : ce qu'il fait à ton cerveau",
-      "published": "2026-12-13",
-      "views": 296,
-      "likes": 15,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#cafe",
-        "#cafeine",
-        "#cerveau",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#science",
-        "#shorts"
-      ]
-    },
-    {
-      "id": "0GfEK8Jpi2s",
-      "title": "1518 : toute une ville danse jusqu'à l'épuisement, sans pouvoir s'arrêter",
-      "published": "2026-12-13",
-      "views": 1015,
-      "likes": 15,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#mystere",
-        "#shorts",
-        "#strasbourg"
-      ]
     }
   ],
-  "total_views": 13019
+  "total_views": 14915
 }
