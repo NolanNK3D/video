@@ -84,6 +84,8 @@ def validate_ville(stdout: str, sujet: str = "") -> dict:
     if errs:
         return {"ok": False, "errors": errs, "script": d}
     d["type"] = "ville"
+    if compteur and not sujet[:1].isdigit():  # titre libre choisi exprès (format du top 30) : on le garde tel quel
+        d["title"] = sujet.rstrip(" .")
     return {"ok": True, "script": d, "title": d["title"], "words": words}
 
 

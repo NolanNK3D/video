@@ -71,8 +71,8 @@ Les vidéos « Dans cette ville » qui font des centaines de milliers de vues su
 - Le texte ne décrit QUE ce que l'image peut montrer. scale 1 = taille normale (environ 1 m 70), 3 = géant de 5 mètres
   maximum, 0.4 = minuscule. N'écris jamais « il touche le ciel », « plus grand que les immeubles », « des kilomètres » :
   reste dans ce que l'on voit. Une étiquette « 1 M 80 » va avec scale 1, pas avec un géant.
-- Les chiffres dits à voix haute et ceux des étiquettes sont IDENTIQUES et évoluent logiquement (un compteur qui monte
-  ne redescend pas sans raison expliquée).
+- Les chiffres dits à voix haute et ceux des étiquettes sont IDENTIQUES et évoluent logiquement : un compteur ou un
+  chronomètre suit une seule direction (10, 9, 8…) ; s'il se recharge, la phrase le DIT (« et mon compteur est revenu à dix »).
 - La règle de la ville ne change pas en cours de route, et la fin la respecte.
 
 ## SORTIE

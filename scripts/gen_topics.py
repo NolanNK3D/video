@@ -96,11 +96,13 @@ Les FORMULES qui cartonnent (utilise-les, mais avec des idées 100 % nouvelles) 
 
 Règles :
 - INTERDIT ABSOLU : école, notes, profs, classe, bulletin, devoirs, examens (le public en a marre).
+- AU MAXIMUM 1 sujet sur la taille (grandir / rétrécir / géant) par lot.
 - AUCUN RAPPORT entre deux sujets : chaque sujet dans un univers totalement différent (argent, pouvoir, sommeil, corps,
   âge, vérité, émotions, musique, temps, fêtes…). Jamais deux sujets du même thème, et alterne les formules
   (jamais deux « sauf moi » à la suite). Vérifie aussi qu'aucun sujet ne ressemble aux 5 derniers de la liste ci-dessous.
 - Sois ORIGINAL : des concepts qu'on n'a jamais vus, qui font dire « quoi ?! » en une seconde.
-- Pas de copie : n'utilise pas les idées déjà vues ailleurs (interdit de dire non, Père Noël méchant, premier réveillé roi,
+- Pas de copie : les exemples ci-dessus montrent des MÉCANIQUES, ne reprends jamais leur idée précise (ni « respirer payant »,
+  ni « voir les mensonges », ni « emprunter le talent ») ; n'utilise pas non plus les idées déjà vues ailleurs (interdit de dire non, Père Noël méchant, premier réveillé roi,
   toucher le sol coûte 10 €, dieu qui choisit à 10 ans, tous les bébés nés le même jour, 100 mots par jour…).
 - La vidéo ne montre QUE des personnages humains en blocs dans 6 décors (rue, parc, salle de classe, maison, magasin, stade),
   avec des étiquettes au-dessus des têtes (prix, âge, score, statut). L'effet doit se voir SUR LES GENS : taille (de
@@ -117,6 +119,57 @@ Règles :
 - Varie fortement les formules. N'en reprends AUCUNE de cette liste :
 {existing}
 """
+
+
+# Titres des concurrents (top 30) : un sujet trop proche est rejeté (pas de copie).
+COMPETITORS = [
+    "tout le monde peut voir tes mensonges", "combien de personnes vous aiment", "voir la veritable ombre de chacun",
+    "ton nombre indique ta force", "emprunter le talent des autres", "traverser n'importe quoi",
+    "tout ce qu'il touchait se transformait en or", "respirer est payant", "interdit de courir", "les statues bougent",
+    "ton prenom choisit ta petite amie", "restais collee a ton crush", "prenoms partagent une lettre",
+    "ne sors jamais la nuit", "ne lui dis jamais ton prenom", "le monde des fruits", "une seule tour",
+    "chacun a sa propre planete", "1 000 000 de pas", "tout le monde vit dans une seule tour", "une ficelle dans le dos", "faites un calin echangez vos ages",
+    "a chaque mensonge vous retrecissez", "interdit de dire non", "pere noel est mechant", "premier reveille devient roi",
+    "toucher le sol coute", "un dieu te choisit", "tous les bebes sont nes le meme jour", "100 mots par jour",
+    "invisibilites", "clones", "fois en or", "fois en slime", "voler 10 secondes", "fois sur les murs", "fois en lave",
+]
+STOP = set("dans cette ville ce monde le la les un une des de du d l a au aux et ou en ton ta tes ta son sa ses tu te t "
+           "il elle on qui que quand chaque tout tous toute plus moi je j me m mon ma est sont pour par sur ne pas jamais "
+           "the in this town world you your is a of to and".split())
+
+
+def words(s: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9]+", norm(s)) if w not in STOP and len(w) > 2}
+
+
+# Concepts des concurrents, détectés même reformulés (deux motifs doivent apparaître).
+CONCEPTS = [
+    (r"respir", r"pay|co[uû]t|euro|dollar|prix|cher"), (r"(voi|vois|voit|affich|lire|lit)", r"mens|menti|mensonge"),
+    (r"emprunt|vole|copie", r"talent|rire|don|pouvoir des autres"), (r"travers", r"mur|tout|n.importe"),
+    (r"touch", r"\bor\b|dor[eé]"), (r"(voi|vois|voit|affich)", r"ombre"), (r"pr[eé]nom", r"amou|copine|petite amie|crush|sortir|mari|epous|couple"),
+    (r"statue", r"boug"), (r"interdit|jamais", r"courir"), (r"sol", r"co[uû]t|pay|euro"), (r"m[eê]me jour", r"b[eé]b[eé]|n[eé]s"),
+    (r"(nombre|chiffre)", r"force"), (r"p[eè]re no[eë]l", r"m[eé]chant"), (r"interdit", r"\bnon\b"), (r"(100|cent) mots", r"jour"),
+    (r"invisib", r"\b10\b|dix"), (r"clone", r".*"), (r"c[aâ]lin", r"[aâ]ge"),
+]
+
+
+def concept_copy(s: str) -> str | None:
+    n = norm(s)
+    for a, b in CONCEPTS:
+        if re.search(a, n) and re.search(b, n):
+            return f"concept {a} + {b}"
+    return None
+
+
+def too_close(s: str, others) -> str | None:
+    """Renvoie le titre trop proche (au moins 2 mots importants en commun et la moitié des mots du sujet)."""
+    a = words(s)
+    for o in others:
+        b = words(o)
+        common = a & b
+        if len(common) >= 2 and len(common) >= len(a) / 2:
+            return o
+    return None
 
 
 def main() -> None:
@@ -162,11 +215,21 @@ def main() -> None:
         fail(f"génération des sujets impossible (code {p.returncode}) : {e} {p.stderr[-300:]}")
 
     seen = {norm(r["sujet"]) for r in rows}
-    added = 0
+    added = size_count = 0
+    rico = CHANNEL in ("ville", "town")
     for t in topics:
         s, ty = " ".join(t.get("sujet", "").split()), t.get("type")
         if CHANNEL not in ("ville", "town") and re.search(r"\bexcept[ée]\b|\bsauf\b|\bhors\b", s, re.I):
             log(f"sujet rejeté (fait référence à la liste d'exclusion) : {s}")
+            continue
+        if rico and re.search(r"taille|grandi|plus grand|retreci|geant|minuscule|tiny|giant|shrink|grow", norm(s)):
+            size_count += 1
+            if size_count > 1:
+                log(f"sujet rejeté (déjà un sujet sur la taille dans ce lot) : {s}")
+                continue
+        twin = rico and (concept_copy(s) or too_close(s, COMPETITORS) or too_close(s, [r["sujet"] for r in rows[-40:]]))
+        if twin:
+            log(f"sujet rejeté (trop proche de « {twin} ») : {s}")
             continue
         if s and ty in TYPES and norm(s) not in seen:
             rows.append({"sujet": s, "type": ty, "statut": "à faire"})

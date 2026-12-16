@@ -248,15 +248,31 @@ export const Ville: React.FC<VideoProps> = (props) => {
         </ThreeCanvas>
       ) : null}
 
-      {/* étiquettes au-dessus des têtes */}
-      {placed.map((p, i) => {
-        if (!p.actor.label) return null;
-        const pose = fxPose(poseFor(p.actor.action, segT, segDur, i * 1.7), p.actor.fx, segT);
-        const pt = project(cam, new THREE.Vector3(p.x + pose.dx * p.scale, (CHAR_HEIGHT + 0.5 + pose.y) * p.scale, pose.dz * p.scale));
-        if (!pt.visible || pt.y < 380 || pt.x < 60 || pt.x > W - 60) return null;
-        const pop = spring({frame: tl.segFrame - 6 - i * 4, fps: tl.fps, config: {damping: 9, mass: 0.5, stiffness: 170}});
-        return <Label key={i} text={p.actor.label} color={p.actor.labelColor} x={pt.x} y={Math.min(pt.y, 1080)} pop={pop} />;
-      })}
+      {/* étiquettes au-dessus des têtes (décalées en hauteur si elles se chevauchent) */}
+      {(() => {
+        const labs = placed
+          .map((p, i) => {
+            if (!p.actor.label) return null;
+            const pose = fxPose(poseFor(p.actor.action, segT, segDur, i * 1.7), p.actor.fx, segT);
+            const pt = project(cam, new THREE.Vector3(p.x + pose.dx * p.scale, (CHAR_HEIGHT + 0.5 + pose.y) * p.scale, pose.dz * p.scale));
+            if (!pt.visible || pt.y < 380 || pt.x < 60 || pt.x > W - 60) return null;
+            const w = p.actor.label.length * 48 + 90; // largeur approximative (Anton 92 px)
+            return {i, text: p.actor.label, color: p.actor.labelColor, x: pt.x, y: Math.min(pt.y, 1080), w};
+          })
+          .filter((l): l is NonNullable<typeof l> => l !== null)
+          .sort((a, b) => a.x - b.x);
+        const placedL: {x: number; y: number; w: number}[] = [];
+        for (const l of labs) {
+          // remonte l'étiquette tant qu'elle touche une étiquette déjà posée
+          for (let k = 0; k < 4 && placedL.some((o) => Math.abs(o.x - l.x) < (o.w + l.w) / 2 && Math.abs(o.y - l.y) < 120); k++) l.y -= 125;
+          l.x = Math.max(l.w / 2 + 20, Math.min(W - l.w / 2 - 20, l.x));
+          placedL.push(l);
+        }
+        return labs.map((l) => {
+          const pop = spring({frame: tl.segFrame - 6 - l.i * 4, fps: tl.fps, config: {damping: 9, mass: 0.5, stiffness: 170}});
+          return <Label key={l.i} text={l.text} color={l.color} x={l.x} y={l.y} pop={pop} />;
+        });
+      })()}
 
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 85% 70% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.38) 100%)'}} />
       {isHook ? <TitleBanner text={props.script.title} /> : null}
