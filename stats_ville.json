@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "retention": true,
-  "count": 6,
+  "count": 7,
   "top": [
     "Dans cette ville, ta taille dépend de ta note"
   ],
   "flop": [
-    "Dans cette ville, tout le monde a un super-pouvoir, sauf moi 🦸🙋"
+    "10 fois géant 🦖🔟"
   ],
   "best_hashtags": [
     "#ecole",
@@ -23,7 +23,7 @@
       "id": "w7t7QPl27yA",
       "title": "Dans cette ville, ta taille dépend de ta note",
       "published": "2026-12-07",
-      "views": 24677,
+      "views": 24680,
       "likes": 359,
       "comments": 0,
       "recent": false,
@@ -42,7 +42,7 @@
       "id": "b4fvGNlg3io",
       "title": "Dans cette ville, la pire note de la classe gagne un million 📝💰",
       "published": "2026-12-11",
-      "views": 10740,
+      "views": 10760,
       "likes": 116,
       "comments": 0,
       "recent": false,
@@ -57,9 +57,9 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 85.5,
+      "retention_pct": 84.6,
       "avg_seconds": 37,
-      "subs_gained": 14
+      "subs_gained": 16
     },
     {
       "id": "ZMd-rsiTR5A",
@@ -80,7 +80,7 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 84.8,
+      "retention_pct": 84.6,
       "avg_seconds": 38,
       "subs_gained": 15
     },
@@ -103,7 +103,7 @@
         "#selfie",
         "#storytime"
       ],
-      "retention_pct": 61.3,
+      "retention_pct": 61.1,
       "avg_seconds": 31,
       "subs_gained": 28
     },
@@ -111,8 +111,8 @@
       "id": "ZEHTGefTl3I",
       "title": "Dans cette ville, tout le monde est millionnaire… sauf moi 💸🪙",
       "published": "2026-12-12",
-      "views": 5450,
-      "likes": 57,
+      "views": 5525,
+      "likes": 58,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -126,15 +126,15 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 72.1,
-      "avg_seconds": 34,
-      "subs_gained": 8
+      "retention_pct": 74.7,
+      "avg_seconds": 35,
+      "subs_gained": 9
     },
     {
       "id": "S5sLnVSD-Ps",
       "title": "Dans cette ville, tout le monde a un super-pouvoir, sauf moi 🦸🙋",
       "published": "2026-12-08",
-      "views": 3376,
+      "views": 3380,
       "likes": 45,
       "comments": 2,
       "recent": false,
@@ -149,18 +149,60 @@
         "#storytime",
         "#superpouvoir"
       ],
-      "retention_pct": 53.8,
+      "retention_pct": 53.7,
       "avg_seconds": 41,
       "subs_gained": 10
+    },
+    {
+      "id": "nSRUHqWQA-w",
+      "title": "10 fois géant 🦖🔟",
+      "published": "2026-12-13",
+      "views": 1583,
+      "likes": 28,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#fyp",
+        "#geant",
+        "#histoire",
+        "#pourtoi",
+        "#pouvoir",
+        "#roblox",
+        "#storytime"
+      ],
+      "retention_pct": 59.7,
+      "avg_seconds": 28,
+      "subs_gained": 5
     }
   ],
   "recent": [
     {
+      "id": "WHdryM26uC4",
+      "title": "Dans cette ville, à Noël, tu reçois ce que tu as donné toute l'année 🎁🔋",
+      "published": "2026-12-15",
+      "views": 1726,
+      "likes": 25,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#noel",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ]
+    },
+    {
       "id": "XOKrsYaZZ80",
       "title": "Dans cette ville, le roi est tiré au sort chaque matin 👑🎲",
       "published": "2026-12-14",
-      "views": 1848,
-      "likes": 25,
+      "views": 2360,
+      "likes": 34,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -174,27 +216,7 @@
         "#storytime",
         "#tirageausort"
       ]
-    },
-    {
-      "id": "nSRUHqWQA-w",
-      "title": "10 fois géant 🦖🔟",
-      "published": "2026-12-13",
-      "views": 1544,
-      "likes": 28,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#animation",
-        "#danscetteville",
-        "#fyp",
-        "#geant",
-        "#histoire",
-        "#pourtoi",
-        "#pouvoir",
-        "#roblox",
-        "#storytime"
-      ]
     }
   ],
-  "total_views": 61031
+  "total_views": 63410
 }
