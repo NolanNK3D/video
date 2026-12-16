@@ -77,7 +77,7 @@ def validate_ville(stdout: str, sujet: str = "") -> dict:
             errs.append(f"scène {i} : aucun personnage")
         for a in st.get("actors", []):
             a["scale"] = max(0.3, min(3.0, float(a.get("scale") or 1)))
-    compteur = sujet[:1].isdigit()
+    compteur = bool(sujet) and not sujet.lower().startswith(("dans cette ville", "in this town"))  # titre libre
     start = "in this town" if LANG == "en" else "dans cette ville"
     if not compteur and not d.get("title", "").lower().startswith(start):
         errs.append(f"le titre doit commencer par « {start.capitalize()}, »")

@@ -68,6 +68,22 @@ Analyse des 30 meilleures vidéos du genre (500 000 à 1,3 million de vues) : le
 universelle, comprise en une seconde par un enfant de 10 ans comme par un adulte, qui touche une émotion de base
 (argent, pouvoir, amour, honte, interdit, injustice, mystère). Titre COURT : 35 à 60 caractères.
 
+TOP 30 DES CHAÎNES DU GENRE (déc. 2026, vues moyennes de leurs dernières vidéos : 300 000 à 10 millions) — ce qui
+fait les plus gros scores (10 à 44 millions de vues) :
+A. L'INFO CACHÉE RENDUE VISIBLE au-dessus des têtes : « Tout le monde peut voir tes mensonges », « …combien de personnes
+   t'aiment », « Ton nombre indique ta force », « Il voyait un mot au-dessus de la tête de chacun ». Parfait pour nos étiquettes.
+B. L'ENFANT AU POUVOIR UNIQUE : « Le garçon qui pouvait emprunter le talent des autres », « L'enfant qui pouvait traverser
+   n'importe quoi », « Tout ce qu'il touchait devenait de l'or » (titre sans « Dans cette ville »).
+C. L'AMOUR / LE CRUSH (énorme chez les 12-18 ans) : « Ton prénom choisit ta petite amie », « Et si tu restais collé à ton
+   crush ? », « Si vos prénoms partagent une lettre, vous ne pourrez jamais sortir ensemble ».
+D. LA RÈGLE DANGEREUSE ET MYSTÉRIEUSE (sans violence) : « Ne sors JAMAIS la nuit », « Ne lui dis jamais ton prénom »,
+   « Les statues bougent… », « Respirer est payant ».
+E. LE MONDE ENTIER TRANSFORMÉ, titre ultra court avec « … » : « Le monde des fruits… », « Tout le monde vit dans une seule
+   tour », « Chacun a sa propre planète ».
+F. L'ÉMOTION QUI FAIT PLEURER, avec une fin qui sauve : « Il a sauvé toute son école parce qu'il était en retard ».
+Les titres SANS « Dans cette ville » sont autorisés et souvent plus forts (formats B, E, F). Les mèmes du moment
+(« chut », « Patrick », danses virales) marchent aussi en FR, mais seulement s'ils sont encore d'actualité.
+
 Les FORMULES qui cartonnent (utilise-les, mais avec des idées 100 % nouvelles) :
 1. L'INTERDIT : « Dans cette ville, il est interdit de … » (dire non, s'asseoir, pleurer, chuchoter…) → l'enjeu est immédiat.
 2. LE PRIX : « Dans cette ville, [geste banal] coûte [somme] € » → chaque action devient un drame.
@@ -93,7 +109,7 @@ Règles :
 - Tout public, pas de violence, pas de marques, pas de noms de jeux vidéo, pas de religion ni de politique, pas de
   thème d'origine ou d'orientation.
 - Évite les règles compliquées à deux étages (« chaque like sur ta photo te fait grandir d'un centimètre » = trop long).
-- FORMAT 2 « COMPTEUR » (au moins 1 sujet sur 3, en alternance) : un pouvoir utilisable N fois, titre ultra court SANS
+- FORMAT 2 « COMPTEUR » (1 sujet sur 5 au maximum : il marche moins bien chez nous) : un pouvoir utilisable N fois, titre ultra court SANS
   « Dans cette ville » : « 10 fois géant », « 3 vœux… pas un de plus », « 10 fois en glace ». Pouvoirs dessinables
   seulement : géant, minuscule, en or, en glace, en slime, invisible, voler, super-vitesse, danser, faire rire…
   Pas de copie de « 10 invisibilités », « 10 clones », « 10 fois en or », « 10 fois en slime », « Voler 10 secondes ».

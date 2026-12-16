@@ -76,7 +76,7 @@ Les vidéos « Dans cette ville » qui font des centaines de milliers de vues su
 - La règle de la ville ne change pas en cours de route, et la fin la respecte.
 
 ## SORTIE
-- title : la règle, commence par « Dans cette ville, », 45 à 75 caractères, SANS emoji.
+- title : reprends le sujet (s'il commence par « Dans cette ville, » ou « Dans ce monde, », garde-le tel quel), 25 à 75 caractères, SANS emoji.
 - thumb_text : 2 à 5 mots CHOC en majuscules pour la miniature (la chute ou le chiffre fou), ex. « SAUF MOI ?! », « J'AI 99 ANS ».
 - title_emojis : exactement 2 emojis qui résument la règle et intriguent (ex. « 📱🦵 », « 😎📉 »).
 - description : EXACTEMENT ce format (sans hashtags, ils sont ajoutés automatiquement) :
