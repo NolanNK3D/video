@@ -53,7 +53,6 @@ Les vidéos « Dans cette ville » qui font des centaines de milliers de vues su
 - Ton ADO / JEUNE ADULTE (humour, vie moderne, téléphone, argent, popularité), jamais enfantin : pas de comptines,
   pas de jouets, pas de vocabulaire de tout-petits. La chaîne est « tout public », pas « conçue pour les enfants ».
 - Tout public : pas de violence, pas de marques, pas de noms de jeux vidéo, pas de personnes réelles.
-- INTERDIT : école, notes, profs, bulletin, devoirs, examens (même en arrière-plan de l'histoire).
 
 ## MISE EN SCÈNE (stage de chaque scène)
 - Change de lieu au moins 3 fois sur la vidéo (street, park, classroom, house, shop, stadium) quand l'histoire le permet. time "night" pour les scènes de nuit, "sunset" pour un moment émouvant.

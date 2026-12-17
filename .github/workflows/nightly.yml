@@ -34,8 +34,8 @@ jobs:
             count: "2"
           - channel: "town"    # Rico Cubik EN sur la même chaîne, à partir du 01/01/2027 : 1 histoire à 16h30 New York
             count: "1"
-          - channel: "ville"   # Rico Cubik : 1 histoire d'1 min à 16h30
-            count: "1"
+          - channel: "ville"   # Rico Cubik : 2 histoires par jour, 16h30 et 19h
+            count: "2"
     env:
       VF_CHANNEL: ${{ matrix.channel }}
       VF_VIDEOS_PER_NIGHT: ${{ github.event.inputs.count || matrix.count }}

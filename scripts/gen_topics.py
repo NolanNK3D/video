@@ -95,7 +95,11 @@ Les FORMULES qui cartonnent (utilise-les, mais avec des idées 100 % nouvelles) 
 8. LA SAISON : en décembre, Noël, le Père Noël, les cadeaux, le réveillon ; en été les vacances ; etc. (2 ou 3 sujets).
 
 Règles :
-- INTERDIT ABSOLU : école, notes, profs, classe, bulletin, devoirs, examens (le public en a marre).
+- ÉCOLE (notes, profs, bulletin, récré, cantine) : notre MEILLEUR thème (24 700 et 10 700 vues, 85 % regardés) → environ
+  1 sujet sur 3, jamais deux à la suite.
+- PRIORITÉ à la VIE RÉELLE D'UN ADO avec un enjeu personnel immédiat (notes, crush, parents, argent de poche, téléphone,
+  Noël et cadeaux en décembre, anniversaire, meilleur ami). Les règles abstraites (rois, vœux, pouvoirs magiques) marchent
+  2 à 4 fois moins chez nous.
 - AU MAXIMUM 1 sujet sur la taille (grandir / rétrécir / géant) par lot.
 - AUCUN RAPPORT entre deux sujets : chaque sujet dans un univers totalement différent (argent, pouvoir, sommeil, corps,
   âge, vérité, émotions, musique, temps, fêtes…). Jamais deux sujets du même thème, et alterne les formules
@@ -111,10 +115,7 @@ Règles :
 - Tout public, pas de violence, pas de marques, pas de noms de jeux vidéo, pas de religion ni de politique, pas de
   thème d'origine ou d'orientation.
 - Évite les règles compliquées à deux étages (« chaque like sur ta photo te fait grandir d'un centimètre » = trop long).
-- FORMAT 2 « COMPTEUR » (1 sujet sur 5 au maximum : il marche moins bien chez nous) : un pouvoir utilisable N fois, titre ultra court SANS
-  « Dans cette ville » : « 10 fois géant », « 3 vœux… pas un de plus », « 10 fois en glace ». Pouvoirs dessinables
-  seulement : géant, minuscule, en or, en glace, en slime, invisible, voler, super-vitesse, danser, faire rire…
-  Pas de copie de « 10 invisibilités », « 10 clones », « 10 fois en or », « 10 fois en slime », « Voler 10 secondes ».
+- PAS de format « compteur » (« 10 fois… ») : il a échoué chez nous (1 600 vues).
 - type = "ville" pour tous.
 - Varie fortement les formules. N'en reprends AUCUNE de cette liste :
 {existing}
