@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "retention": true,
-  "count": 21,
+  "count": 23,
   "top": [
     "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
     "Il a vendu la tour Eiffel deux fois : l'arnaque incroyable de Victor Lustig",
@@ -19,11 +19,11 @@
   "best_hashtags": [
     "#animaux",
     "#mystere",
+    "#cerveau",
+    "#science",
     "#histoirevraie",
     "#lesavaistu",
     "#minutemystere",
-    "#cerveau",
-    "#science",
     "#shorts"
   ],
   "videos": [
@@ -86,7 +86,7 @@
         "#shorts",
         "#technologie"
       ],
-      "retention_pct": 43.2,
+      "retention_pct": 43.3,
       "avg_seconds": 23,
       "subs_gained": 4
     },
@@ -132,31 +132,10 @@
       "subs_gained": 2
     },
     {
-      "id": "obMRwmA63FA",
-      "title": "Il a inventé un peuple entier et Londres l'a cru : l'imposteur Psalmanazar",
-      "published": "2026-12-12",
-      "views": 847,
-      "likes": 18,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#histoire",
-        "#histoirevraie",
-        "#imposteur",
-        "#lesavaistu",
-        "#minutemystere",
-        "#psalmanazar",
-        "#shorts"
-      ],
-      "retention_pct": 62.6,
-      "avg_seconds": 36,
-      "subs_gained": 0
-    },
-    {
       "id": "NagpyFGQCcI",
       "title": "Évasion d'Alcatraz 1962 : les 3 détenus qu'on n'a jamais retrouvés",
       "published": "2026-12-10",
-      "views": 770,
+      "views": 771,
       "likes": 20,
       "comments": 0,
       "recent": false,
@@ -170,9 +149,30 @@
         "#mystere",
         "#shorts"
       ],
-      "retention_pct": 68.7,
+      "retention_pct": 69.0,
       "avg_seconds": 41,
       "subs_gained": 3
+    },
+    {
+      "id": "obMRwmA63FA",
+      "title": "Il a inventé un peuple entier et Londres l'a cru : l'imposteur Psalmanazar",
+      "published": "2026-12-12",
+      "views": 845,
+      "likes": 18,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#histoire",
+        "#histoirevraie",
+        "#imposteur",
+        "#lesavaistu",
+        "#minutemystere",
+        "#psalmanazar",
+        "#shorts"
+      ],
+      "retention_pct": 62.5,
+      "avg_seconds": 36,
+      "subs_gained": 0
     },
     {
       "id": "vXGyo8yiw8I",
@@ -192,7 +192,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 32.9,
+      "retention_pct": 32.8,
       "avg_seconds": 17,
       "subs_gained": 1
     },
@@ -222,7 +222,7 @@
       "id": "0GfEK8Jpi2s",
       "title": "1518 : toute une ville danse jusqu'à l'épuisement, sans pouvoir s'arrêter",
       "published": "2026-12-13",
-      "views": 1016,
+      "views": 1018,
       "likes": 15,
       "comments": 0,
       "recent": false,
@@ -242,7 +242,7 @@
       "id": "gXZLVp5ySC0",
       "title": "Comment les chauves-souris voient dans le noir avec leurs oreilles",
       "published": "2026-12-08",
-      "views": 1036,
+      "views": 1037,
       "likes": 19,
       "comments": 0,
       "recent": false,
@@ -280,6 +280,28 @@
       "subs_gained": 0
     },
     {
+      "id": "jcRCpOSIC0E",
+      "title": "Et si la Lune disparaissait cette nuit ? Ce qui arrive vraiment à la Terre",
+      "published": "2026-12-14",
+      "views": 577,
+      "likes": 11,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#astronomie",
+        "#espace",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#lune",
+        "#minutemystere",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 43.8,
+      "avg_seconds": 24,
+      "subs_gained": 0
+    },
+    {
       "id": "4ClHlsAlQpw",
       "title": "Pourquoi le ciel est bleu ? La vraie explication en 45 secondes",
       "published": "2026-12-07",
@@ -294,15 +316,15 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 40.9,
-      "avg_seconds": 18,
+      "retention_pct": 40.8,
+      "avg_seconds": 17,
       "subs_gained": 3
     },
     {
       "id": "Ssif2k6o72M",
       "title": "Ton café ne te réveille pas vraiment : ce qu'il fait à ton cerveau",
       "published": "2026-12-13",
-      "views": 326,
+      "views": 327,
       "likes": 16,
       "comments": 0,
       "recent": false,
@@ -316,15 +338,15 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 45.7,
-      "avg_seconds": 20,
+      "retention_pct": 44.0,
+      "avg_seconds": 19,
       "subs_gained": 4
     },
     {
       "id": "pt3M2VHscYc",
       "title": "Mars Climate Orbiter : 125 millions de dollars perdus à cause d'une erreur d'unités",
       "published": "2026-12-11",
-      "views": 217,
+      "views": 218,
       "likes": 8,
       "comments": 0,
       "recent": false,
@@ -340,6 +362,27 @@
       "retention_pct": 48.9,
       "avg_seconds": 31,
       "subs_gained": 1
+    },
+    {
+      "id": "Jn1YNmtJYYU",
+      "title": "Cette star d'Hollywood a inventé l'idée cachée dans ton Wi-Fi",
+      "published": "2026-12-14",
+      "views": 149,
+      "likes": 2,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#hedylamarr",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#shorts",
+        "#technologie",
+        "#wifi"
+      ],
+      "retention_pct": 46.6,
+      "avg_seconds": 27,
+      "subs_gained": 0
     },
     {
       "id": "tjTypPSsYak",
@@ -424,7 +467,7 @@
       "id": "yzxYJj_rTEU",
       "title": "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
       "published": "2026-12-09",
-      "views": 14,
+      "views": 15,
       "likes": 1,
       "comments": 0,
       "recent": false,
@@ -446,7 +489,7 @@
       "id": "6nTyRUvsK78",
       "title": "Apollo 13 : le filtre bricolé qui a sauvé 3 astronautes",
       "published": "2026-12-08",
-      "views": 2,
+      "views": 3,
       "likes": 1,
       "comments": 0,
       "recent": false,
@@ -464,10 +507,47 @@
   ],
   "recent": [
     {
+      "id": "Xs4C1LYLTys",
+      "title": "Plier une feuille 103 fois : elle serait aussi épaisse que l'Univers observable",
+      "published": "2026-12-16",
+      "views": 669,
+      "likes": 17,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#histoirevraie",
+        "#lesavaistu",
+        "#maths",
+        "#minutemystere",
+        "#mystere",
+        "#science",
+        "#shorts",
+        "#univers"
+      ]
+    },
+    {
+      "id": "ns3siDVMp2c",
+      "title": "Il oublie de se laver les mains et invente la saccharine",
+      "published": "2026-12-16",
+      "views": 980,
+      "likes": 23,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#chimie",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#saccharine",
+        "#science",
+        "#shorts"
+      ]
+    },
+    {
       "id": "beNIb9WGM-o",
       "title": "In this town, everyone is a millionaire… except me 💰😭",
       "published": "2026-12-15",
-      "views": 1095,
+      "views": 1143,
       "likes": 14,
       "comments": 0,
       "recent": true,
@@ -487,8 +567,8 @@
       "id": "x6WNC3Fg8rU",
       "title": "Ton écran ne sent pas ton doigt : il sent ton électricité",
       "published": "2026-12-15",
-      "views": 282,
-      "likes": 11,
+      "views": 817,
+      "likes": 21,
       "comments": 1,
       "recent": true,
       "hashtags": [
@@ -505,8 +585,8 @@
       "id": "R5MO6Sdb--c",
       "title": "Le signal Wow! : 72 secondes venues de l'espace, puis plus jamais rien",
       "published": "2026-12-15",
-      "views": 120,
-      "likes": 2,
+      "views": 259,
+      "likes": 7,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -519,44 +599,7 @@
         "#shorts",
         "#signalwow"
       ]
-    },
-    {
-      "id": "jcRCpOSIC0E",
-      "title": "Et si la Lune disparaissait cette nuit ? Ce qui arrive vraiment à la Terre",
-      "published": "2026-12-14",
-      "views": 364,
-      "likes": 7,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#astronomie",
-        "#espace",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#lune",
-        "#minutemystere",
-        "#science",
-        "#shorts"
-      ]
-    },
-    {
-      "id": "Jn1YNmtJYYU",
-      "title": "Cette star d'Hollywood a inventé l'idée cachée dans ton Wi-Fi",
-      "published": "2026-12-14",
-      "views": 93,
-      "likes": 2,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#hedylamarr",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#shorts",
-        "#technologie",
-        "#wifi"
-      ]
     }
   ],
-  "total_views": 14915
+  "total_views": 17561
 }
