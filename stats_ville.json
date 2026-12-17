@@ -1,11 +1,13 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "retention": true,
-  "count": 7,
+  "count": 8,
   "top": [
-    "Dans cette ville, ta taille dépend de ta note"
+    "Dans cette ville, ta taille dépend de ta note",
+    "Dans cette ville, la pire note de la classe gagne un million 📝💰"
   ],
   "flop": [
+    "Dans cette ville, le roi est tiré au sort chaque matin 👑🎲",
     "10 fois géant 🦖🔟"
   ],
   "best_hashtags": [
@@ -23,7 +25,7 @@
       "id": "w7t7QPl27yA",
       "title": "Dans cette ville, ta taille dépend de ta note",
       "published": "2026-12-07",
-      "views": 24680,
+      "views": 24682,
       "likes": 359,
       "comments": 0,
       "recent": false,
@@ -42,7 +44,7 @@
       "id": "b4fvGNlg3io",
       "title": "Dans cette ville, la pire note de la classe gagne un million 📝💰",
       "published": "2026-12-11",
-      "views": 10760,
+      "views": 10763,
       "likes": 116,
       "comments": 0,
       "recent": false,
@@ -65,8 +67,8 @@
       "id": "ZMd-rsiTR5A",
       "title": "Dans cette ville, le Père Noël ne livre que le plus sage 🎅😇",
       "published": "2026-12-10",
-      "views": 7818,
-      "likes": 123,
+      "views": 7821,
+      "likes": 122,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -111,7 +113,7 @@
       "id": "ZEHTGefTl3I",
       "title": "Dans cette ville, tout le monde est millionnaire… sauf moi 💸🪙",
       "published": "2026-12-12",
-      "views": 5525,
+      "views": 5554,
       "likes": 58,
       "comments": 0,
       "recent": false,
@@ -126,7 +128,7 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 74.7,
+      "retention_pct": 74.6,
       "avg_seconds": 35,
       "subs_gained": 9
     },
@@ -134,7 +136,7 @@
       "id": "S5sLnVSD-Ps",
       "title": "Dans cette ville, tout le monde a un super-pouvoir, sauf moi 🦸🙋",
       "published": "2026-12-08",
-      "views": 3380,
+      "views": 3383,
       "likes": 45,
       "comments": 2,
       "recent": false,
@@ -154,11 +156,34 @@
       "subs_gained": 10
     },
     {
+      "id": "XOKrsYaZZ80",
+      "title": "Dans cette ville, le roi est tiré au sort chaque matin 👑🎲",
+      "published": "2026-12-14",
+      "views": 2628,
+      "likes": 39,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#pourtoi",
+        "#roblox",
+        "#roi",
+        "#storytime",
+        "#tirageausort"
+      ],
+      "retention_pct": 68.5,
+      "avg_seconds": 32,
+      "subs_gained": 3
+    },
+    {
       "id": "nSRUHqWQA-w",
       "title": "10 fois géant 🦖🔟",
       "published": "2026-12-13",
-      "views": 1583,
-      "likes": 28,
+      "views": 1650,
+      "likes": 30,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -172,18 +197,37 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 59.7,
-      "avg_seconds": 28,
-      "subs_gained": 5
+      "retention_pct": 58.3,
+      "avg_seconds": 27,
+      "subs_gained": 6
     }
   ],
   "recent": [
     {
+      "id": "KGXLxiTzD6Y",
+      "title": "3 vœux… pas un de plus 🧞✨",
+      "published": "2026-12-16",
+      "views": 1555,
+      "likes": 29,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#pourtoi",
+        "#roblox",
+        "#storytime",
+        "#voeux"
+      ]
+    },
+    {
       "id": "WHdryM26uC4",
       "title": "Dans cette ville, à Noël, tu reçois ce que tu as donné toute l'année 🎁🔋",
       "published": "2026-12-15",
-      "views": 1726,
-      "likes": 25,
+      "views": 2806,
+      "likes": 29,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -196,27 +240,7 @@
         "#roblox",
         "#storytime"
       ]
-    },
-    {
-      "id": "XOKrsYaZZ80",
-      "title": "Dans cette ville, le roi est tiré au sort chaque matin 👑🎲",
-      "published": "2026-12-14",
-      "views": 2360,
-      "likes": 34,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#animation",
-        "#danscetteville",
-        "#fyp",
-        "#histoire",
-        "#pourtoi",
-        "#roblox",
-        "#roi",
-        "#storytime",
-        "#tirageausort"
-      ]
     }
   ],
-  "total_views": 63410
+  "total_views": 66420
 }
