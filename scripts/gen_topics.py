@@ -56,6 +56,8 @@ Règles :
   • le FAIT CONTRE-INTUITIF du quotidien ou de saison (« le soleil se couche plus tôt le 12 décembre que le 21 ») ;
   • le LIEN SURPRENANT entre toi et l'Histoire (« ton verre d'eau a été bu par un dinosaure »).
 - Titre = la phrase choc elle-même, 35 à 70 caractères, compréhensible sans contexte, sans « Comment fonctionne… ».
+- UN SEUL sujet par titre, cohérent du début à la fin (jamais deux idées collées, ex. interdit : « Le fromage de Noël :
+  pourquoi la neige crisse »). Relis chaque titre : il doit avoir du sens pour quelqu'un qui ne connaît pas le sujet.
 - Pas de sujets politiques, médicaux (conseils de santé), financiers (conseils d'investissement) ni choquants.
 - N'en reprends AUCUN de cette liste (déjà traités ou prévus) :
 {existing}
