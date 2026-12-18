@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "retention": true,
-  "count": 8,
+  "count": 9,
   "top": [
     "Dans cette ville, ta taille dépend de ta note",
     "Dans cette ville, la pire note de la classe gagne un million 📝💰"
   ],
   "flop": [
-    "Dans cette ville, le roi est tiré au sort chaque matin 👑🎲",
+    "Dans cette ville, à Noël, tu reçois ce que tu as donné toute l'année 🎁🔋",
     "10 fois géant 🦖🔟"
   ],
   "best_hashtags": [
     "#ecole",
     "#animation",
     "#danscetteville",
+    "#noel",
     "#fyp",
     "#histoire",
     "#pourtoi",
-    "#roblox",
-    "#storytime"
+    "#roblox"
   ],
   "videos": [
     {
@@ -44,7 +44,7 @@
       "id": "b4fvGNlg3io",
       "title": "Dans cette ville, la pire note de la classe gagne un million 📝💰",
       "published": "2026-12-11",
-      "views": 10763,
+      "views": 10769,
       "likes": 116,
       "comments": 0,
       "recent": false,
@@ -59,7 +59,7 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 84.6,
+      "retention_pct": 84.5,
       "avg_seconds": 37,
       "subs_gained": 16
     },
@@ -128,7 +128,7 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 74.6,
+      "retention_pct": 74.7,
       "avg_seconds": 35,
       "subs_gained": 9
     },
@@ -136,7 +136,7 @@
       "id": "S5sLnVSD-Ps",
       "title": "Dans cette ville, tout le monde a un super-pouvoir, sauf moi 🦸🙋",
       "published": "2026-12-08",
-      "views": 3383,
+      "views": 3386,
       "likes": 45,
       "comments": 2,
       "recent": false,
@@ -159,8 +159,8 @@
       "id": "XOKrsYaZZ80",
       "title": "Dans cette ville, le roi est tiré au sort chaque matin 👑🎲",
       "published": "2026-12-14",
-      "views": 2628,
-      "likes": 39,
+      "views": 2632,
+      "likes": 38,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -174,15 +174,37 @@
         "#storytime",
         "#tirageausort"
       ],
-      "retention_pct": 68.5,
+      "retention_pct": 68.3,
       "avg_seconds": 32,
+      "subs_gained": 3
+    },
+    {
+      "id": "WHdryM26uC4",
+      "title": "Dans cette ville, à Noël, tu reçois ce que tu as donné toute l'année 🎁🔋",
+      "published": "2026-12-15",
+      "views": 2886,
+      "likes": 29,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#noel",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ],
+      "retention_pct": 61.5,
+      "avg_seconds": 27,
       "subs_gained": 3
     },
     {
       "id": "nSRUHqWQA-w",
       "title": "10 fois géant 🦖🔟",
       "published": "2026-12-13",
-      "views": 1650,
+      "views": 1670,
       "likes": 30,
       "comments": 0,
       "recent": false,
@@ -197,17 +219,36 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 58.3,
+      "retention_pct": 58.2,
       "avg_seconds": 27,
       "subs_gained": 6
     }
   ],
   "recent": [
     {
+      "id": "XzFnzkLdJDI",
+      "title": "Dans cette ville, ton crush apparaît au-dessus de ta tête 😍💭",
+      "published": "2026-12-17",
+      "views": 1104,
+      "likes": 18,
+      "comments": 1,
+      "recent": true,
+      "hashtags": [
+        "#animation",
+        "#crush",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ]
+    },
+    {
       "id": "KGXLxiTzD6Y",
       "title": "3 vœux… pas un de plus 🧞✨",
       "published": "2026-12-16",
-      "views": 1555,
+      "views": 1559,
       "likes": 29,
       "comments": 0,
       "recent": true,
@@ -221,26 +262,7 @@
         "#storytime",
         "#voeux"
       ]
-    },
-    {
-      "id": "WHdryM26uC4",
-      "title": "Dans cette ville, à Noël, tu reçois ce que tu as donné toute l'année 🎁🔋",
-      "published": "2026-12-15",
-      "views": 2806,
-      "likes": 29,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#animation",
-        "#danscetteville",
-        "#fyp",
-        "#histoire",
-        "#noel",
-        "#pourtoi",
-        "#roblox",
-        "#storytime"
-      ]
     }
   ],
-  "total_views": 66420
+  "total_views": 67641
 }
