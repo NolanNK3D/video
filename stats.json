@@ -1,15 +1,17 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "retention": true,
-  "count": 23,
+  "count": 26,
   "top": [
     "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
     "Il a vendu la tour Eiffel deux fois : l'arnaque incroyable de Victor Lustig",
+    "In this town, everyone is a millionaire… except me 💰😭",
     "Carte sans contact : comment elle paie SANS batterie ?",
     "Pourquoi les oignons te font pleurer (c'est une arme chimique !)",
     "Pourquoi la musique te donne des frissons : ton cerveau te drogue !"
   ],
   "flop": [
+    "Il a combattu 29 ans après la fin de la guerre : l'histoire folle de Hiroo Onoda",
     "Comment le GPS de ton téléphone te trouve sans jamais parler aux satellites",
     "Violette Jessop : la femme qui a survécu au Titanic et à ses deux jumeaux",
     "Pourquoi les avions laissent des traînées blanches dans le ciel ? La vraie raison",
@@ -18,8 +20,8 @@
   ],
   "best_hashtags": [
     "#animaux",
-    "#mystere",
     "#cerveau",
+    "#mystere",
     "#science",
     "#histoirevraie",
     "#lesavaistu",
@@ -69,10 +71,33 @@
       "subs_gained": 2
     },
     {
+      "id": "beNIb9WGM-o",
+      "title": "In this town, everyone is a millionaire… except me 💰😭",
+      "published": "2026-12-15",
+      "views": 1146,
+      "likes": 15,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#fyp",
+        "#inthistown",
+        "#millionaire",
+        "#money",
+        "#ricocubik",
+        "#roblox",
+        "#story",
+        "#storytime"
+      ],
+      "retention_pct": 49.7,
+      "avg_seconds": 23,
+      "subs_gained": 4
+    },
+    {
       "id": "VVruVstAdZg",
       "title": "Carte sans contact : comment elle paie SANS batterie ?",
       "published": "2026-12-10",
-      "views": 1012,
+      "views": 1013,
       "likes": 30,
       "comments": 0,
       "recent": false,
@@ -135,7 +160,7 @@
       "id": "NagpyFGQCcI",
       "title": "Évasion d'Alcatraz 1962 : les 3 détenus qu'on n'a jamais retrouvés",
       "published": "2026-12-10",
-      "views": 771,
+      "views": 772,
       "likes": 20,
       "comments": 0,
       "recent": false,
@@ -170,7 +195,7 @@
         "#psalmanazar",
         "#shorts"
       ],
-      "retention_pct": 62.5,
+      "retention_pct": 62.4,
       "avg_seconds": 36,
       "subs_gained": 0
     },
@@ -239,6 +264,27 @@
       "subs_gained": 1
     },
     {
+      "id": "x6WNC3Fg8rU",
+      "title": "Ton écran ne sent pas ton doigt : il sent ton électricité",
+      "published": "2026-12-15",
+      "views": 919,
+      "likes": 25,
+      "comments": 1,
+      "recent": false,
+      "hashtags": [
+        "#ecrantactile",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#science",
+        "#shorts",
+        "#technologie"
+      ],
+      "retention_pct": 34.3,
+      "avg_seconds": 17,
+      "subs_gained": 3
+    },
+    {
       "id": "gXZLVp5ySC0",
       "title": "Comment les chauves-souris voient dans le noir avec leurs oreilles",
       "published": "2026-12-08",
@@ -255,6 +301,28 @@
       ],
       "retention_pct": 31.5,
       "avg_seconds": 14,
+      "subs_gained": 2
+    },
+    {
+      "id": "jcRCpOSIC0E",
+      "title": "Et si la Lune disparaissait cette nuit ? Ce qui arrive vraiment à la Terre",
+      "published": "2026-12-14",
+      "views": 577,
+      "likes": 12,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#astronomie",
+        "#espace",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#lune",
+        "#minutemystere",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 45.4,
+      "avg_seconds": 24,
       "subs_gained": 2
     },
     {
@@ -280,28 +348,6 @@
       "subs_gained": 0
     },
     {
-      "id": "jcRCpOSIC0E",
-      "title": "Et si la Lune disparaissait cette nuit ? Ce qui arrive vraiment à la Terre",
-      "published": "2026-12-14",
-      "views": 577,
-      "likes": 11,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#astronomie",
-        "#espace",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#lune",
-        "#minutemystere",
-        "#science",
-        "#shorts"
-      ],
-      "retention_pct": 43.8,
-      "avg_seconds": 24,
-      "subs_gained": 0
-    },
-    {
       "id": "4ClHlsAlQpw",
       "title": "Pourquoi le ciel est bleu ? La vraie explication en 45 secondes",
       "published": "2026-12-07",
@@ -316,8 +362,8 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 40.8,
-      "avg_seconds": 17,
+      "retention_pct": 41.0,
+      "avg_seconds": 18,
       "subs_gained": 3
     },
     {
@@ -338,9 +384,31 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 44.0,
-      "avg_seconds": 19,
+      "retention_pct": 42.7,
+      "avg_seconds": 18,
       "subs_gained": 4
+    },
+    {
+      "id": "R5MO6Sdb--c",
+      "title": "Le signal Wow! : 72 secondes venues de l'espace, puis plus jamais rien",
+      "published": "2026-12-15",
+      "views": 305,
+      "likes": 7,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#espace",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#mystere",
+        "#science",
+        "#shorts",
+        "#signalwow"
+      ],
+      "retention_pct": 56.6,
+      "avg_seconds": 32,
+      "subs_gained": 0
     },
     {
       "id": "pt3M2VHscYc",
@@ -380,9 +448,9 @@
         "#technologie",
         "#wifi"
       ],
-      "retention_pct": 46.6,
-      "avg_seconds": 27,
-      "subs_gained": 0
+      "retention_pct": 47.9,
+      "avg_seconds": 28,
+      "subs_gained": 1
     },
     {
       "id": "tjTypPSsYak",
@@ -467,7 +535,7 @@
       "id": "yzxYJj_rTEU",
       "title": "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
       "published": "2026-12-09",
-      "views": 15,
+      "views": 16,
       "likes": 1,
       "comments": 0,
       "recent": false,
@@ -507,11 +575,47 @@
   ],
   "recent": [
     {
+      "id": "kS5XU7aV4Q4",
+      "title": "Il a vendu un pays entier qui n'existait pas : l'arnaque du Poyais",
+      "published": "2026-12-17",
+      "views": 885,
+      "likes": 23,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#arnaque",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#mystere",
+        "#poyais",
+        "#shorts"
+      ]
+    },
+    {
+      "id": "Uain39U1jJE",
+      "title": "Pourquoi les bananes sont radioactives (et pourquoi tu peux les manger)",
+      "published": "2026-12-17",
+      "views": 854,
+      "likes": 18,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#banane",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#radioactivite",
+        "#science",
+        "#shorts"
+      ]
+    },
+    {
       "id": "Xs4C1LYLTys",
       "title": "Plier une feuille 103 fois : elle serait aussi épaisse que l'Univers observable",
       "published": "2026-12-16",
-      "views": 669,
-      "likes": 17,
+      "views": 887,
+      "likes": 27,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -529,8 +633,8 @@
       "id": "ns3siDVMp2c",
       "title": "Il oublie de se laver les mains et invente la saccharine",
       "published": "2026-12-16",
-      "views": 980,
-      "likes": 23,
+      "views": 978,
+      "likes": 28,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -542,64 +646,7 @@
         "#science",
         "#shorts"
       ]
-    },
-    {
-      "id": "beNIb9WGM-o",
-      "title": "In this town, everyone is a millionaire… except me 💰😭",
-      "published": "2026-12-15",
-      "views": 1143,
-      "likes": 14,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#animation",
-        "#fyp",
-        "#inthistown",
-        "#millionaire",
-        "#money",
-        "#ricocubik",
-        "#roblox",
-        "#story",
-        "#storytime"
-      ]
-    },
-    {
-      "id": "x6WNC3Fg8rU",
-      "title": "Ton écran ne sent pas ton doigt : il sent ton électricité",
-      "published": "2026-12-15",
-      "views": 817,
-      "likes": 21,
-      "comments": 1,
-      "recent": true,
-      "hashtags": [
-        "#ecrantactile",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#science",
-        "#shorts",
-        "#technologie"
-      ]
-    },
-    {
-      "id": "R5MO6Sdb--c",
-      "title": "Le signal Wow! : 72 secondes venues de l'espace, puis plus jamais rien",
-      "published": "2026-12-15",
-      "views": 259,
-      "likes": 7,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#espace",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#mystere",
-        "#science",
-        "#shorts",
-        "#signalwow"
-      ]
     }
   ],
-  "total_views": 17561
+  "total_views": 19670
 }
