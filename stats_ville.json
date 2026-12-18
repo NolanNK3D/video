@@ -1,14 +1,14 @@
 {
   "updated": "2026-12-18",
   "retention": true,
-  "count": 9,
+  "count": 10,
   "top": [
     "Dans cette ville, ta taille dépend de ta note",
     "Dans cette ville, la pire note de la classe gagne un million 📝💰"
   ],
   "flop": [
-    "Dans cette ville, à Noël, tu reçois ce que tu as donné toute l'année 🎁🔋",
-    "10 fois géant 🦖🔟"
+    "10 fois géant 🦖🔟",
+    "3 vœux… pas un de plus 🧞✨"
   ],
   "best_hashtags": [
     "#ecole",
@@ -159,7 +159,7 @@
       "id": "XOKrsYaZZ80",
       "title": "Dans cette ville, le roi est tiré au sort chaque matin 👑🎲",
       "published": "2026-12-14",
-      "views": 2632,
+      "views": 2657,
       "likes": 38,
       "comments": 0,
       "recent": false,
@@ -182,7 +182,7 @@
       "id": "WHdryM26uC4",
       "title": "Dans cette ville, à Noël, tu reçois ce que tu as donné toute l'année 🎁🔋",
       "published": "2026-12-15",
-      "views": 2886,
+      "views": 2931,
       "likes": 29,
       "comments": 0,
       "recent": false,
@@ -222,36 +222,15 @@
       "retention_pct": 58.2,
       "avg_seconds": 27,
       "subs_gained": 6
-    }
-  ],
-  "recent": [
-    {
-      "id": "XzFnzkLdJDI",
-      "title": "Dans cette ville, ton crush apparaît au-dessus de ta tête 😍💭",
-      "published": "2026-12-17",
-      "views": 1104,
-      "likes": 18,
-      "comments": 1,
-      "recent": true,
-      "hashtags": [
-        "#animation",
-        "#crush",
-        "#danscetteville",
-        "#fyp",
-        "#histoire",
-        "#pourtoi",
-        "#roblox",
-        "#storytime"
-      ]
     },
     {
       "id": "KGXLxiTzD6Y",
       "title": "3 vœux… pas un de plus 🧞✨",
       "published": "2026-12-16",
-      "views": 1559,
-      "likes": 29,
+      "views": 1596,
+      "likes": 30,
       "comments": 0,
-      "recent": true,
+      "recent": false,
       "hashtags": [
         "#animation",
         "#danscetteville",
@@ -264,5 +243,45 @@
       ]
     }
   ],
-  "total_views": 67641
+  "recent": [
+    {
+      "id": "-wI72nH7Wk8",
+      "title": "Dans cette ville, à Noël, tu reçois le cadeau que tu mérites 🎁🪨",
+      "published": "2026-12-18",
+      "views": 838,
+      "likes": 20,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#noel",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ]
+    },
+    {
+      "id": "XzFnzkLdJDI",
+      "title": "Dans cette ville, ton crush apparaît au-dessus de ta tête 😍💭",
+      "published": "2026-12-17",
+      "views": 1506,
+      "likes": 22,
+      "comments": 1,
+      "recent": true,
+      "hashtags": [
+        "#animation",
+        "#crush",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ]
+    }
+  ],
+  "total_views": 68988
 }
