@@ -1,14 +1,14 @@
 {
   "updated": "2026-12-18",
   "retention": true,
-  "count": 26,
+  "count": 27,
   "top": [
     "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
     "Il a vendu la tour Eiffel deux fois : l'arnaque incroyable de Victor Lustig",
+    "Il oublie de se laver les mains et invente la saccharine",
     "In this town, everyone is a millionaire… except me 💰😭",
     "Carte sans contact : comment elle paie SANS batterie ?",
-    "Pourquoi les oignons te font pleurer (c'est une arme chimique !)",
-    "Pourquoi la musique te donne des frissons : ton cerveau te drogue !"
+    "Pourquoi les oignons te font pleurer (c'est une arme chimique !)"
   ],
   "flop": [
     "Il a combattu 29 ans après la fin de la guerre : l'histoire folle de Hiroo Onoda",
@@ -20,12 +20,12 @@
   ],
   "best_hashtags": [
     "#animaux",
-    "#cerveau",
-    "#mystere",
     "#science",
+    "#cerveau",
     "#histoirevraie",
     "#lesavaistu",
     "#minutemystere",
+    "#mystere",
     "#shorts"
   ],
   "videos": [
@@ -69,6 +69,24 @@
       "retention_pct": 47.6,
       "avg_seconds": 23,
       "subs_gained": 2
+    },
+    {
+      "id": "ns3siDVMp2c",
+      "title": "Il oublie de se laver les mains et invente la saccharine",
+      "published": "2026-12-16",
+      "views": 1048,
+      "likes": 27,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#chimie",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#saccharine",
+        "#science",
+        "#shorts"
+      ]
     },
     {
       "id": "beNIb9WGM-o",
@@ -119,7 +137,7 @@
       "id": "UYqcq2XPXsk",
       "title": "Pourquoi les oignons te font pleurer (c'est une arme chimique !)",
       "published": "2026-12-11",
-      "views": 1018,
+      "views": 1019,
       "likes": 24,
       "comments": 0,
       "recent": false,
@@ -160,7 +178,7 @@
       "id": "NagpyFGQCcI",
       "title": "Évasion d'Alcatraz 1962 : les 3 détenus qu'on n'a jamais retrouvés",
       "published": "2026-12-10",
-      "views": 772,
+      "views": 773,
       "likes": 20,
       "comments": 0,
       "recent": false,
@@ -267,7 +285,7 @@
       "id": "x6WNC3Fg8rU",
       "title": "Ton écran ne sent pas ton doigt : il sent ton électricité",
       "published": "2026-12-15",
-      "views": 919,
+      "views": 920,
       "likes": 25,
       "comments": 1,
       "recent": false,
@@ -392,7 +410,7 @@
       "id": "R5MO6Sdb--c",
       "title": "Le signal Wow! : 72 secondes venues de l'espace, puis plus jamais rien",
       "published": "2026-12-15",
-      "views": 305,
+      "views": 304,
       "likes": 7,
       "comments": 0,
       "recent": false,
@@ -575,10 +593,28 @@
   ],
   "recent": [
     {
+      "id": "DFIywJMCmi8",
+      "title": "Pourquoi cet avion en papier a volé 69 mètres sans moteur",
+      "published": "2026-12-18",
+      "views": 61,
+      "likes": 0,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#avionenpapier",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#physique",
+        "#science",
+        "#shorts"
+      ]
+    },
+    {
       "id": "kS5XU7aV4Q4",
       "title": "Il a vendu un pays entier qui n'existait pas : l'arnaque du Poyais",
       "published": "2026-12-17",
-      "views": 885,
+      "views": 882,
       "likes": 23,
       "comments": 0,
       "recent": true,
@@ -596,7 +632,7 @@
       "id": "Uain39U1jJE",
       "title": "Pourquoi les bananes sont radioactives (et pourquoi tu peux les manger)",
       "published": "2026-12-17",
-      "views": 854,
+      "views": 867,
       "likes": 18,
       "comments": 0,
       "recent": true,
@@ -614,8 +650,8 @@
       "id": "Xs4C1LYLTys",
       "title": "Plier une feuille 103 fois : elle serait aussi épaisse que l'Univers observable",
       "published": "2026-12-16",
-      "views": 887,
-      "likes": 27,
+      "views": 991,
+      "likes": 26,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -628,25 +664,7 @@
         "#shorts",
         "#univers"
       ]
-    },
-    {
-      "id": "ns3siDVMp2c",
-      "title": "Il oublie de se laver les mains et invente la saccharine",
-      "published": "2026-12-16",
-      "views": 978,
-      "likes": 28,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#chimie",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#saccharine",
-        "#science",
-        "#shorts"
-      ]
     }
   ],
-  "total_views": 19670
+  "total_views": 19917
 }
