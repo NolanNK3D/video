@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "retention": true,
   "count": 10,
   "top": [
@@ -7,8 +7,8 @@
     "Dans cette ville, la pire note de la classe gagne un million 📝💰"
   ],
   "flop": [
-    "10 fois géant 🦖🔟",
-    "3 vœux… pas un de plus 🧞✨"
+    "3 vœux… pas un de plus 🧞✨",
+    "10 fois géant 🦖🔟"
   ],
   "best_hashtags": [
     "#ecole",
@@ -25,7 +25,7 @@
       "id": "w7t7QPl27yA",
       "title": "Dans cette ville, ta taille dépend de ta note",
       "published": "2026-12-07",
-      "views": 24682,
+      "views": 24683,
       "likes": 359,
       "comments": 0,
       "recent": false,
@@ -44,7 +44,7 @@
       "id": "b4fvGNlg3io",
       "title": "Dans cette ville, la pire note de la classe gagne un million 📝💰",
       "published": "2026-12-11",
-      "views": 10769,
+      "views": 10773,
       "likes": 116,
       "comments": 0,
       "recent": false,
@@ -67,7 +67,7 @@
       "id": "ZMd-rsiTR5A",
       "title": "Dans cette ville, le Père Noël ne livre que le plus sage 🎅😇",
       "published": "2026-12-10",
-      "views": 7821,
+      "views": 7824,
       "likes": 122,
       "comments": 0,
       "recent": false,
@@ -90,7 +90,7 @@
       "id": "pRHoqiIvN6c",
       "title": "Dans cette ville, chaque like sur ta photo te fait grandir d'un centimètre 📸📏",
       "published": "2026-12-09",
-      "views": 5578,
+      "views": 5581,
       "likes": 140,
       "comments": 1,
       "recent": false,
@@ -113,7 +113,7 @@
       "id": "ZEHTGefTl3I",
       "title": "Dans cette ville, tout le monde est millionnaire… sauf moi 💸🪙",
       "published": "2026-12-12",
-      "views": 5554,
+      "views": 5556,
       "likes": 58,
       "comments": 0,
       "recent": false,
@@ -128,7 +128,7 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 74.7,
+      "retention_pct": 74.6,
       "avg_seconds": 35,
       "subs_gained": 9
     },
@@ -136,7 +136,7 @@
       "id": "S5sLnVSD-Ps",
       "title": "Dans cette ville, tout le monde a un super-pouvoir, sauf moi 🦸🙋",
       "published": "2026-12-08",
-      "views": 3386,
+      "views": 3389,
       "likes": 45,
       "comments": 2,
       "recent": false,
@@ -156,10 +156,32 @@
       "subs_gained": 10
     },
     {
+      "id": "WHdryM26uC4",
+      "title": "Dans cette ville, à Noël, tu reçois ce que tu as donné toute l'année 🎁🔋",
+      "published": "2026-12-15",
+      "views": 3091,
+      "likes": 29,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#noel",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ],
+      "retention_pct": 61.3,
+      "avg_seconds": 26,
+      "subs_gained": 4
+    },
+    {
       "id": "XOKrsYaZZ80",
       "title": "Dans cette ville, le roi est tiré au sort chaque matin 👑🎲",
       "published": "2026-12-14",
-      "views": 2657,
+      "views": 2666,
       "likes": 38,
       "comments": 0,
       "recent": false,
@@ -174,16 +196,16 @@
         "#storytime",
         "#tirageausort"
       ],
-      "retention_pct": 68.3,
-      "avg_seconds": 32,
-      "subs_gained": 3
+      "retention_pct": 70.4,
+      "avg_seconds": 33,
+      "subs_gained": 4
     },
     {
-      "id": "WHdryM26uC4",
-      "title": "Dans cette ville, à Noël, tu reçois ce que tu as donné toute l'année 🎁🔋",
-      "published": "2026-12-15",
-      "views": 2931,
-      "likes": 29,
+      "id": "KGXLxiTzD6Y",
+      "title": "3 vœux… pas un de plus 🧞✨",
+      "published": "2026-12-16",
+      "views": 1856,
+      "likes": 31,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -191,20 +213,20 @@
         "#danscetteville",
         "#fyp",
         "#histoire",
-        "#noel",
         "#pourtoi",
         "#roblox",
-        "#storytime"
+        "#storytime",
+        "#voeux"
       ],
-      "retention_pct": 61.5,
-      "avg_seconds": 27,
-      "subs_gained": 3
+      "retention_pct": 61.0,
+      "avg_seconds": 26,
+      "subs_gained": 2
     },
     {
       "id": "nSRUHqWQA-w",
       "title": "10 fois géant 🦖🔟",
       "published": "2026-12-13",
-      "views": 1670,
+      "views": 1675,
       "likes": 30,
       "comments": 0,
       "recent": false,
@@ -219,37 +241,38 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 58.2,
+      "retention_pct": 57.7,
       "avg_seconds": 27,
       "subs_gained": 6
-    },
-    {
-      "id": "KGXLxiTzD6Y",
-      "title": "3 vœux… pas un de plus 🧞✨",
-      "published": "2026-12-16",
-      "views": 1596,
-      "likes": 30,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#animation",
-        "#danscetteville",
-        "#fyp",
-        "#histoire",
-        "#pourtoi",
-        "#roblox",
-        "#storytime",
-        "#voeux"
-      ]
     }
   ],
   "recent": [
     {
+      "id": "Ew69QREI1Ko",
+      "title": "Dans cette ville, ta note au contrôle devient ton argent de poche 📝💶",
+      "published": "2026-12-18",
+      "views": 1608,
+      "likes": 21,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animation",
+        "#argentdepoche",
+        "#danscetteville",
+        "#ecole",
+        "#fyp",
+        "#histoire",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ]
+    },
+    {
       "id": "-wI72nH7Wk8",
       "title": "Dans cette ville, à Noël, tu reçois le cadeau que tu mérites 🎁🪨",
       "published": "2026-12-18",
-      "views": 838,
-      "likes": 20,
+      "views": 1957,
+      "likes": 23,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -267,7 +290,7 @@
       "id": "XzFnzkLdJDI",
       "title": "Dans cette ville, ton crush apparaît au-dessus de ta tête 😍💭",
       "published": "2026-12-17",
-      "views": 1506,
+      "views": 1967,
       "likes": 22,
       "comments": 1,
       "recent": true,
@@ -283,5 +306,5 @@
       ]
     }
   ],
-  "total_views": 68988
+  "total_views": 72626
 }
