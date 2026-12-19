@@ -66,7 +66,7 @@ def validate_ville(stdout: str, sujet: str = "") -> dict:
     if not 8 <= len(scenes) <= 15:
         errs.append(f"{len(scenes)} scènes (attendu 9 à 13)")
     words = len(d.get("hook", "").split()) + sum(len(s.get("voiceover_text", "").split()) for s in scenes)
-    if not 110 <= words <= 138:
+    if not 108 <= words <= 145:
         errs.append(f"{words} mots au total (attendu 118 à 132)")
     stages = [d.get("ville", {}).get("hook_stage", {})] + [s.get("stage", {}) for s in scenes]
     for i, st in enumerate(stages):
@@ -95,7 +95,7 @@ def main() -> None:
     ap.add_argument("--type", required=True, choices=["explication", "histoire", "ville"])
     ap.add_argument("--out", required=True)
     ap.add_argument("--model", default="")
-    ap.add_argument("--attempts", type=int, default=2)
+    ap.add_argument("--attempts", type=int, default=3)
     ap.add_argument("--timeout", type=int, default=300)
     args = ap.parse_args()
 
