@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -18,7 +19,7 @@ import sys
 import time
 from pathlib import Path
 
-from common import LANG, ROOT, SCRIPTS, emit, fail, load_stats, log, read_json, write_json
+from common import LANG, ROOT, SCRIPTS, emit, fail, load_stats, log, read_json, slugify, write_json
 
 
 def claude_bin() -> str:
@@ -89,6 +90,32 @@ def validate_ville(stdout: str, sujet: str = "") -> dict:
     return {"ok": True, "script": d, "title": d["title"], "words": words}
 
 
+SERIES = ROOT / "series"  # partie 1 des séries, gardée dans le dépôt pour écrire la partie 2 (même le lendemain)
+PART_RE = re.compile(r"\s*\((?:partie|part)\s*([12])\)\s*$", re.I)
+
+SERIES_1 = """
+## SÉRIE — PARTIE 1 (sur 2)
+Cette vidéo est la PARTIE 1 d'une histoire en deux parties : c'est elle qui fait ABONNER les gens pour voir la suite.
+- title = le sujet tel quel, avec « (Partie 1) » à la fin.
+- Raconte la mise en place et la montée de l'enjeu (même rythme, même longueur), puis ARRÊTE-TOI au moment le plus fort,
+  juste avant la solution : un vrai cliffhanger (« Et c'est là que j'ai vu… », « Sauf que la porte s'est ouverte… »).
+- Pas de « Ah non hein ! » ni de fin heureuse dans cette partie : ils arrivent dans la partie 2.
+- Dernière scène : la phrase cliffhanger, puis « La suite dans la partie 2 ! » (dans la même voix off).
+- description : terminée par « La partie 2 arrive sur la chaîne 👀 » au lieu de la question.
+"""
+
+SERIES_2 = """
+## SÉRIE — PARTIE 2 (fin)
+Cette vidéo est la PARTIE 2 et la FIN de l'histoire dont voici la partie 1 (JSON) :
+{part1}
+- title = le sujet tel quel, avec « (Partie 2) » à la fin. hook = « Partie 2 : » + une phrase choc qui rappelle l'enjeu.
+- Scène 1 : rappel ultra rapide de la partie 1 (une phrase), puis on reprend EXACTEMENT au cliffhanger.
+- REPRENDS À L'IDENTIQUE ville.cast de la partie 1 (mêmes id, noms, couleurs, genres, coiffures) et les mêmes lieux.
+- Puis : « Ah non hein ! », l'idée maline de Rico, le retournement final et la fin heureuse (règles habituelles).
+- La partie 2 doit être comprise même sans avoir vu la partie 1.
+"""
+
+
 CRITIC_VILLE = """Tu es le meilleur script doctor de YouTube Shorts du monde (chaînes d'animation à 10 millions de vues).
 Voici un script pour la chaîne Rico Cubik. Rends-le EXCEPTIONNEL, sans changer le sujet ni le format JSON.
 Passe chaque point en revue et corrige tout ce qui n'est pas au niveau :
@@ -122,9 +149,9 @@ SCRIPT ACTUEL :
 """
 
 
-def polish(script: dict, schema: dict, ville: bool, sujet: str, model: str, out: Path, timeout: int) -> dict:
+def polish(script: dict, schema: dict, ville: bool, sujet: str, model: str, out: Path, timeout: int, note: str = "") -> dict:
     """Passe de relecture par un « script doctor » ; garde l'original si la version améliorée est invalide."""
-    prompt = (CRITIC_VILLE if ville else CRITIC_MM) + json.dumps(script, ensure_ascii=False, indent=1)
+    prompt = (CRITIC_VILLE if ville else CRITIC_MM) + json.dumps(script, ensure_ascii=False, indent=1) + note
     if ville and LANG == "en":
         prompt = "The script is for the ENGLISH channel: keep everything in natural American English.\n\n" + prompt
     t0 = time.time()
@@ -177,6 +204,19 @@ def main() -> None:
     if ville and LANG == "en":
         base = (SCRIPTS / "prompt_ville_en.md").read_text(encoding="utf-8-sig") + base
     base = base.replace("{{SUJET}}", args.sujet).replace("{{TYPE}}", args.type)
+    part_m = PART_RE.search(args.sujet) if ville else None
+    part = int(part_m.group(1)) if part_m else 0
+    series_file = SERIES / (slugify(PART_RE.sub("", args.sujet)) + ".json") if part else None
+    if part == 1:
+        base += SERIES_1
+    elif part == 2:
+        if series_file.exists():
+            base += SERIES_2.replace("{part1}", series_file.read_text(encoding="utf-8")[:8000])
+        else:  # partie 1 introuvable : histoire complète autonome
+            log("  partie 1 introuvable : la partie 2 devient une histoire complète")
+            args.sujet = PART_RE.sub("", args.sujet)
+            base = base.replace(" (Partie 2)", "").replace(" (partie 2)", "")
+            part = 0
     best = load_stats().get("best_hashtags")
     if best:
         base += ("\n\nHashtags qui marchent le mieux sur la chaîne (d'après ses statistiques) : " + " ".join(best)
@@ -206,10 +246,17 @@ def main() -> None:
             res = validate_ville(stdout, args.sujet)
             if res.get("ok"):
                 if cfg.get("polish", True):
+                    note = {1: "\n\nIMPORTANT : c'est la PARTIE 1 d'une série. GARDE le cliffhanger final et « La suite dans "
+                               "la partie 2 ! », PAS de résolution ni de « Ah non hein ! » (point 5 et 6 ne s'appliquent pas).",
+                            2: "\n\nIMPORTANT : c'est la PARTIE 2 d'une série : garde le rappel du début, le casting "
+                               "identique et le « (Partie 2) » du titre."}.get(part, "")
                     res["script"] = polish(res["script"], schema, True, args.sujet, cfg.get("critic_model") or model,
-                                           out, args.timeout)
+                                           out, args.timeout, note)
                     res["title"] = res["script"].get("title", res["title"])
                 write_json(script_path, res["script"])
+                if part == 1:
+                    SERIES.mkdir(exist_ok=True)
+                    write_json(series_file, res["script"])
                 log(f"  script valide : {res['words']} mots")
                 emit({"ok": True, "script": str(script_path), "title": res["title"], "words": res["words"],
                       "attempts": attempt, "model": model})
