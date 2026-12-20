@@ -62,7 +62,7 @@ def transitions(voice: Path) -> list[float]:
     return [s["scene_start"] for s in read_json(seg).get("segments", [])[1:] if s.get("scene_start", 0) > 0.5]
 
 
-def make_sfx_track(times: list[float], d: float, vol: float, out: Path) -> None:
+def make_sfx_track(times: list[float], d: float, vol: float, out: Path, events=None) -> None:
     """Piste de whoosh (bruit filtré, montée rapide puis coupure) calée juste avant chaque changement de scène.
     Générée en numpy : plus fiable qu'un graphe ffmpeg asplit/adelay/amix."""
     import numpy as np
@@ -82,7 +82,67 @@ def make_sfx_track(times: list[float], d: float, vol: float, out: Path) -> None:
         start = max(0, int((t - 0.3) * sr))
         seg = noise * env * vol
         track[start:start + n] += seg[: len(track) - start]
+    for kind, t in events or []:
+        snd = accent(kind, sr, np)
+        start = max(0, int(t * sr))
+        track[start:start + len(snd)] += (snd * vol * ACCENT_GAIN.get(kind, 1.0))[: len(track) - start]
     sf.write(out, np.stack([track, track], axis=1)[: int(d * sr)], sr, subtype="PCM_16")
+
+
+ACCENT_GAIN = {"boom": 2.2, "pop": 1.3, "fail": 1.4, "ding": 1.1}
+
+
+def accent(kind: str, sr: int, np):
+    """Bruitages synthétisés (originaux, sans droits) : boum, pop, son raté, ding."""
+    def t_(sec):
+        return np.arange(int(sec * sr), dtype=np.float32) / sr
+    if kind == "boom":  # impact grave pour l'accroche
+        t = t_(0.7)
+        f = 85 * np.exp(-t * 3) + 40
+        return (np.sin(2 * np.pi * np.cumsum(f) / sr) * np.exp(-t * 5)).astype(np.float32)
+    if kind == "pop":  # bulle courte quand une étiquette apparaît
+        t = t_(0.09)
+        f = 900 * np.exp(-t * 25) + 400
+        return (np.sin(2 * np.pi * np.cumsum(f) / sr) * np.exp(-t * 40)).astype(np.float32)
+    if kind == "fail":  # « wah-wah » descendant (moment raté)
+        out = []
+        for i, base in enumerate((392, 370, 349, 311)):
+            t = t_(0.28 if i < 3 else 0.6)
+            vib = 1 + 0.02 * np.sin(2 * np.pi * 6 * t)
+            tone = np.sin(2 * np.pi * np.cumsum(base * vib) / sr) + 0.4 * np.sin(4 * np.pi * np.cumsum(base * vib) / sr)
+            out.append(tone * np.minimum(1, t * 30) * np.exp(-t * (2 if i < 3 else 2.5)))
+        return (np.concatenate(out) * 0.5).astype(np.float32)
+    if kind == "ding":  # cloche claire pour la chute
+        t = t_(1.0)
+        return ((np.sin(2 * np.pi * 1320 * t) + 0.5 * np.sin(2 * np.pi * 2640 * t)) * np.exp(-t * 4) * 0.6).astype(np.float32)
+    return np.zeros(1, np.float32)
+
+
+def accents(voice: Path) -> list[tuple[str, float]]:
+    """Moments forts du format Rico, d'après segments.json et script.json (à côté de voice.wav)."""
+    seg_p, scr_p = voice.parent / "segments.json", voice.parent / "script.json"
+    if not seg_p.exists() or not scr_p.exists():
+        return []
+    segs = read_json(seg_p).get("segments", [])
+    script = read_json(scr_p)
+    if not script.get("ville"):
+        return [("ding", segs[-1]["start"])] if segs else []
+    ev = [("boom", 0.02)]
+    prev = {}
+    for s in segs:
+        if s.get("kind") != "scene":
+            continue
+        sc = script["scenes"][s["scene"]] if s["scene"] < len(script.get("scenes", [])) else {}
+        labels = {a.get("id"): a.get("label") for a in sc.get("stage", {}).get("actors", [])}
+        if any(v and prev.get(k) != v for k, v in labels.items()):
+            ev.append(("pop", s["scene_start"] + 0.22))
+        prev.update(labels)
+        txt = (sc.get("voiceover_text") or "").lower()
+        if "ah non hein" in txt or "oh come on" in txt:
+            ev.append(("fail", s["start"] + 0.9))
+    if segs:
+        ev.append(("ding", segs[-1]["start"]))
+    return ev
 
 
 def main() -> None:
@@ -129,7 +189,9 @@ def main() -> None:
     beds = ["[v]"] + (["[md]"] if music else [])
     if times:
         sfx_wav = out.with_suffix(".sfx.wav")
-        make_sfx_track(times, d, c.get("sfx_volume", 0.25), sfx_wav)
+        events = accents(voice) if c.get("accents", True) else []
+        make_sfx_track(times, d, c.get("sfx_volume", 0.25), sfx_wav, events)
+        log(f"Bruitages : {', '.join(k for k, _ in events) or 'aucun'}")
         inputs += ["-i", str(sfx_wav)]
         graph += f"[{sfx_idx}:a]aresample=48000,apad,atrim=0:{d:.3f}[sfx];"
         beds.append("[sfx]")
