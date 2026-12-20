@@ -28,7 +28,9 @@
     ]
   },
   "script": {
-    "model": "sonnet"
+    "model": "sonnet",
+    "critic_model": "opus",
+    "polish": true
   },
   "youtube": {
     "privacy": "scheduled",

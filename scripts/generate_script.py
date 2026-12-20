@@ -67,7 +67,7 @@ def validate_ville(stdout: str, sujet: str = "") -> dict:
         errs.append(f"{len(scenes)} scènes (attendu 9 à 13)")
     words = len(d.get("hook", "").split()) + sum(len(s.get("voiceover_text", "").split()) for s in scenes)
     if not 108 <= words <= 145:
-        errs.append(f"{words} mots au total (attendu 118 à 132)")
+        errs.append(f"{words} mots au total (attendu 118 à 135)")
     stages = [d.get("ville", {}).get("hook_stage", {})] + [s.get("stage", {}) for s in scenes]
     for i, st in enumerate(stages):
         bad = [a.get("id") for a in st.get("actors", []) if a.get("id") not in cast]
@@ -87,6 +87,74 @@ def validate_ville(stdout: str, sujet: str = "") -> dict:
     if compteur and not sujet[:1].isdigit():  # titre libre choisi exprès (format du top 30) : on le garde tel quel
         d["title"] = sujet.rstrip(" .")
     return {"ok": True, "script": d, "title": d["title"], "words": words}
+
+
+CRITIC_VILLE = """Tu es le meilleur script doctor de YouTube Shorts du monde (chaînes d'animation à 10 millions de vues).
+Voici un script pour la chaîne Rico Cubik. Rends-le EXCEPTIONNEL, sans changer le sujet ni le format JSON.
+Passe chaque point en revue et corrige tout ce qui n'est pas au niveau :
+1. HOOK : la règle doit choquer ou intriguer en moins de 3 secondes, mots simples, image spectaculaire (hook_stage).
+2. Scène 1 : le twist personnel de Rico arrive TOUT DE SUITE (« Sauf que moi… », « Et moi… ») et crée une question.
+3. Chaque phrase donne une raison de rester : enjeu qui monte, relance (« Jusqu'au jour où… », « Sauf que… »).
+   Supprime toute phrase molle, descriptive ou répétée ; remplace-la par une action concrète, visuelle, drôle.
+4. Vie réelle d'ado : l'enjeu doit parler à un ado de 10-16 ans (honte, amis, parents, crush, argent de poche, école).
+5. « Ah non hein ! » au pire moment, puis une idée maline de Rico.
+6. Fin : retournement surprenant MAIS logique avec la règle, fin heureuse, et la dernière phrase (courte, percutante)
+   doit donner envie de revoir la vidéo depuis le début ou de commenter (effet boucle).
+7. Cohérence totale : genres, prénoms, chiffres dits = étiquettes, tailles réalistes, la règle ne change pas.
+8. Mise en scène : plans variés (wide, close, low), étiquettes qui racontent l'histoire, actions et expressions justes.
+9. LONGUEUR STRICTE : 118 à 135 mots au total (hook + toutes les voix off), 9 à 13 scènes. COMPTE les mots avant de
+   répondre : au-delà de 135, la vidéo est refusée. Garde tel quel ce qui est déjà excellent.
+Renvoie le script final complet.
+
+SCRIPT ACTUEL :
+"""
+
+CRITIC_MM = """Tu es le meilleur script doctor de YouTube Shorts de vulgarisation (chaînes à 1 million d'abonnés).
+Voici un script. Rends-le EXCEPTIONNEL, sans changer le sujet, les faits vérifiés ni le format JSON :
+1. Hook en moins de 3 secondes : le fait le plus fou ou la question la plus intrigante, en premier.
+2. Chaque phrase relance la curiosité ; supprime les phrases molles, les généralités et les répétitions.
+3. Un seul fil clair, des images concrètes, un retournement ou un « wow » final, dernière phrase courte qui donne
+   envie de revoir ou de commenter.
+4. Faits exacts uniquement (si un chiffre est douteux, formule-le prudemment). Même longueur qu'avant (± 10 %).
+Renvoie le script final complet.
+
+SCRIPT ACTUEL :
+"""
+
+
+def polish(script: dict, schema: dict, ville: bool, sujet: str, model: str, out: Path, timeout: int) -> dict:
+    """Passe de relecture par un « script doctor » ; garde l'original si la version améliorée est invalide."""
+    prompt = (CRITIC_VILLE if ville else CRITIC_MM) + json.dumps(script, ensure_ascii=False, indent=1)
+    if ville and LANG == "en":
+        prompt = "The script is for the ENGLISH channel: keep everything in natural American English.\n\n" + prompt
+    t0 = time.time()
+    code, stdout, stderr = ask_claude(prompt, schema, model, SCRIPTS / "prompt_system.md", out, timeout)
+    (out / "claude_polish.json").write_text(stdout, encoding="utf-8")
+    if code != 0 or not stdout.strip():
+        log(f"  relecture ignorée (code {code})")
+        return script
+    if ville:
+        res = validate_ville(stdout, sujet)
+        if not res.get("ok"):  # une seconde chance avec les erreurs (souvent : trop long)
+            log(f"  relecture refusée ({res.get('errors')}) : nouvel essai")
+            retry = (prompt + "\n\nTa version améliorée a été REFUSÉE pour : " + "; ".join(res.get("errors") or [])
+                     + "\nVersion refusée :\n" + stdout[:6000] + "\nCorrige-la (raccourcis si trop long) et renvoie-la.")
+            code, stdout, stderr = ask_claude(retry, schema, model, SCRIPTS / "prompt_system.md", out, timeout)
+            res = validate_ville(stdout, sujet) if code == 0 and stdout.strip() else {"ok": False, "errors": ["échec"]}
+        if res.get("ok"):
+            log(f"  relecture OK en {time.time() - t0:.0f} s : {res['words']} mots")
+            return res["script"]
+        log(f"  relecture refusée par le validateur : {res.get('errors')}")
+        return script
+    from validate_script import extract
+    try:
+        new = extract(stdout)
+        if isinstance(new, dict) and new.get("scenes"):
+            log(f"  relecture OK en {time.time() - t0:.0f} s")
+            return new
+    except Exception as e:  # noqa: BLE001
+        log(f"  relecture illisible : {e}")
+    return script
 
 
 def main() -> None:
@@ -137,6 +205,10 @@ def main() -> None:
         if ville:
             res = validate_ville(stdout, args.sujet)
             if res.get("ok"):
+                if cfg.get("polish", True):
+                    res["script"] = polish(res["script"], schema, True, args.sujet, cfg.get("critic_model") or model,
+                                           out, args.timeout)
+                    res["title"] = res["script"].get("title", res["title"])
                 write_json(script_path, res["script"])
                 log(f"  script valide : {res['words']} mots")
                 emit({"ok": True, "script": str(script_path), "title": res["title"], "words": res["words"],
@@ -154,6 +226,24 @@ def main() -> None:
             res = json.loads(v.stdout.strip().splitlines()[-1])
         except Exception:
             res = {"ok": False, "errors": [f"validateur illisible : {v.stdout[-300:]}"]}
+        if res.get("ok") and cfg.get("polish", True):
+            better = polish(read_json(script_path), schema, False, args.sujet, cfg.get("critic_model") or model, out,
+                            args.timeout)
+            if better is not None:
+                tmp = out / "claude_polish_ok.json"
+                tmp.write_text(json.dumps(better, ensure_ascii=False), encoding="utf-8")
+                v2 = subprocess.run([sys.executable, str(SCRIPTS / "validate_script.py"), "--in", str(tmp), "--type",
+                                     args.type, "--out", str(out / "script_polished.json")], capture_output=True,
+                                    text=True, encoding="utf-8")
+                try:
+                    r2 = json.loads(v2.stdout.strip().splitlines()[-1])
+                except Exception:
+                    r2 = {"ok": False}
+                if r2.get("ok"):
+                    (out / "script_polished.json").replace(script_path)
+                    res = r2
+                else:
+                    log(f"  relecture refusée par le validateur : {r2.get('errors')}")
         if res.get("ok"):
             log(f"  script valide : {res['words']} mots, environ {res['est_seconds']} s")
             emit({"ok": True, "script": str(script_path), "title": res["title"], "words": res["words"],

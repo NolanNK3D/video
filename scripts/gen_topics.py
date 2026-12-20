@@ -28,8 +28,9 @@ SCHEMA = {
                 "properties": {
                     "sujet": {"type": "string", "description": "Sujet précis et intrigant, 4 à 14 mots"},
                     "type": {"type": "string", "enum": ["ville"] if CHANNEL in ("ville", "town") else ["explication", "histoire"]},
+                    "score": {"type": "integer", "description": "Potentiel viral de 1 à 10, noté SÉVÈREMENT"},
                 },
-                "required": ["sujet", "type"],
+                "required": ["sujet", "type", "score"],
                 "additionalProperties": False,
             },
         }
@@ -190,13 +191,16 @@ def main() -> None:
 
     existing = "\n".join(f"- {r['sujet']}" for r in rows[-300:]) or "- (aucun)"
     prompt = (PROMPT_VILLE if CHANNEL in ("ville", "town") else PROMPT).format(
-        count=args.count, existing=existing,
+        count=args.count * 3, existing=existing,
         month=["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",
                "novembre", "décembre"][__import__("datetime").date.today().month - 1])
     if CHANNEL == "town":
         prompt = ("CHAÎNE ANGLAISE : écris tous les sujets en anglais américain naturel. « Dans cette ville, » devient "
                   "« In this town, » ; format compteur en anglais (« 10 times giant »). Thèmes qui parlent aux ados "
                   "américains (money, phones, friends, holidays like Christmas…).\n\n") + prompt
+    prompt += ("\nNOTE chaque sujet (champ score, 1 à 10) comme un producteur exigeant : 10 = il ferait des millions de vues "
+               "(compris en 1 seconde, émotion forte, enjeu personnel, image spectaculaire, envie de commenter) ; "
+               "5 = banal ; sois sévère, la majorité doit être sous 7.\n")
     st = load_stats()
     if st.get("top"):
         prompt += ("\nStatistiques de la chaîne. Vidéos qui ont LE MIEUX marché :\n" + "\n".join(f"- {t}" for t in st["top"])
@@ -208,17 +212,21 @@ def main() -> None:
                         "--model", args.model, "--system-prompt-file", str(SCRIPTS / "prompt_system.md"),
                         "--tools", "", "--strict-mcp-config", "--setting-sources", "project",
                         "--no-session-persistence"],
-                       input=prompt, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+                       input=prompt, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
     try:
         data = json.loads(p.stdout)
         if data.get("is_error"):
             raise ValueError(data.get("result"))
         topics = data["structured_output"]["topics"]
+        # tournoi : on a demandé 3 fois plus d'idées, on ne garde que les mieux notées
+        topics = sorted(topics, key=lambda x: -int(x.get("score") or 0))
+        log("Tournoi : " + " | ".join(f"{x.get('score')}/10 {x.get('sujet', '')[:40]}" for x in topics[:6]) + " …")
+        topics = topics[: args.count * 2]  # marge pour les rejets (copie, doublon, taille)
     except Exception as e:
         fail(f"génération des sujets impossible (code {p.returncode}) : {e} {p.stderr[-300:]}")
 
     seen = {norm(r["sujet"]) for r in rows}
-    added = size_count = 0
+    added = size_count = school_count = 0
     rico = CHANNEL in ("ville", "town")
     for t in topics:
         s, ty = " ".join(t.get("sujet", "").split()), t.get("type")
@@ -230,6 +238,11 @@ def main() -> None:
             if size_count > 1:
                 log(f"sujet rejeté (déjà un sujet sur la taille dans ce lot) : {s}")
                 continue
+        if rico and re.search(r"ecole|classe|prof|note|controle|bulletin|devoir|cantine|recre|eleve|school|teacher|grade", norm(s)):
+            school_count += 1
+            if school_count > max(1, args.count // 3):
+                log(f"sujet rejeté (assez de sujets école dans ce lot) : {s}")
+                continue
         twin = rico and (concept_copy(s) or too_close(s, COMPETITORS) or too_close(s, [r["sujet"] for r in rows[-40:]]))
         if twin:
             log(f"sujet rejeté (trop proche de « {twin} ») : {s}")
@@ -239,6 +252,8 @@ def main() -> None:
             seen.add(norm(s))
             added += 1
             log(f"  + [{ty}] {s}")
+            if added >= args.count:
+                break
     save(rows)
     emit({"ok": True, "added": added, "todo": todo + added})
 
