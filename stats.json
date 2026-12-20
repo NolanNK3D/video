@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "retention": true,
-  "count": 28,
+  "count": 30,
   "top": [
     "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
     "Il a vendu la tour Eiffel deux fois : l'arnaque incroyable de Victor Lustig",
     "Plier une feuille 103 fois : elle serait aussi épaisse que l'Univers observable",
     "In this town, everyone is a millionaire… except me 💰😭",
-    "Carte sans contact : comment elle paie SANS batterie ?",
-    "Pourquoi les oignons te font pleurer (c'est une arme chimique !)",
-    "Pourquoi la musique te donne des frissons : ton cerveau te drogue !"
+    "Pourquoi les bananes sont radioactives (et pourquoi tu peux les manger)",
+    "Il a vendu un pays entier qui n'existait pas : l'arnaque du Poyais",
+    "Carte sans contact : comment elle paie SANS batterie ?"
   ],
   "flop": [
     "Cette star d'Hollywood a inventé l'idée cachée dans ton Wi-Fi",
@@ -21,14 +21,14 @@
     "Apollo 13 : le filtre bricolé qui a sauvé 3 astronautes"
   ],
   "best_hashtags": [
+    "#arnaque",
     "#animaux",
     "#mystere",
-    "#science",
     "#histoirevraie",
     "#lesavaistu",
     "#minutemystere",
-    "#cerveau",
-    "#shorts"
+    "#science",
+    "#cerveau"
   ],
   "videos": [
     {
@@ -76,7 +76,7 @@
       "id": "Xs4C1LYLTys",
       "title": "Plier une feuille 103 fois : elle serait aussi épaisse que l'Univers observable",
       "published": "2026-12-16",
-      "views": 993,
+      "views": 1004,
       "likes": 26,
       "comments": 0,
       "recent": false,
@@ -90,15 +90,15 @@
         "#shorts",
         "#univers"
       ],
-      "retention_pct": 56.8,
+      "retention_pct": 55.6,
       "avg_seconds": 30,
-      "subs_gained": 1
+      "subs_gained": 2
     },
     {
       "id": "beNIb9WGM-o",
       "title": "In this town, everyone is a millionaire… except me 💰😭",
       "published": "2026-12-15",
-      "views": 1151,
+      "views": 1159,
       "likes": 15,
       "comments": 0,
       "recent": false,
@@ -113,15 +113,57 @@
         "#story",
         "#storytime"
       ],
-      "retention_pct": 50.0,
+      "retention_pct": 49.9,
       "avg_seconds": 23,
+      "subs_gained": 4
+    },
+    {
+      "id": "Uain39U1jJE",
+      "title": "Pourquoi les bananes sont radioactives (et pourquoi tu peux les manger)",
+      "published": "2026-12-17",
+      "views": 1045,
+      "likes": 22,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#banane",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#radioactivite",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 48.0,
+      "avg_seconds": 21,
+      "subs_gained": 0
+    },
+    {
+      "id": "kS5XU7aV4Q4",
+      "title": "Il a vendu un pays entier qui n'existait pas : l'arnaque du Poyais",
+      "published": "2026-12-17",
+      "views": 1044,
+      "likes": 29,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#arnaque",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#mystere",
+        "#poyais",
+        "#shorts"
+      ],
+      "retention_pct": 42.6,
+      "avg_seconds": 26,
       "subs_gained": 4
     },
     {
       "id": "VVruVstAdZg",
       "title": "Carte sans contact : comment elle paie SANS batterie ?",
       "published": "2026-12-10",
-      "views": 1013,
+      "views": 1015,
       "likes": 30,
       "comments": 0,
       "recent": false,
@@ -135,7 +177,7 @@
         "#shorts",
         "#technologie"
       ],
-      "retention_pct": 43.3,
+      "retention_pct": 43.2,
       "avg_seconds": 23,
       "subs_gained": 4
     },
@@ -157,7 +199,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 44.2,
+      "retention_pct": 44.3,
       "avg_seconds": 21,
       "subs_gained": 1
     },
@@ -165,7 +207,7 @@
       "id": "0FXRbXpT-Uk",
       "title": "Pourquoi la musique te donne des frissons : ton cerveau te drogue !",
       "published": "2026-12-09",
-      "views": 1095,
+      "views": 1096,
       "likes": 26,
       "comments": 0,
       "recent": false,
@@ -184,7 +226,7 @@
       "id": "NagpyFGQCcI",
       "title": "Évasion d'Alcatraz 1962 : les 3 détenus qu'on n'a jamais retrouvés",
       "published": "2026-12-10",
-      "views": 773,
+      "views": 774,
       "likes": 20,
       "comments": 0,
       "recent": false,
@@ -203,10 +245,31 @@
       "subs_gained": 3
     },
     {
+      "id": "ns3siDVMp2c",
+      "title": "Il oublie de se laver les mains et invente la saccharine",
+      "published": "2026-12-16",
+      "views": 1051,
+      "likes": 27,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#chimie",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#saccharine",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 37.5,
+      "avg_seconds": 22,
+      "subs_gained": 1
+    },
+    {
       "id": "obMRwmA63FA",
       "title": "Il a inventé un peuple entier et Londres l'a cru : l'imposteur Psalmanazar",
       "published": "2026-12-12",
-      "views": 845,
+      "views": 846,
       "likes": 18,
       "comments": 0,
       "recent": false,
@@ -222,27 +285,6 @@
       "retention_pct": 62.4,
       "avg_seconds": 36,
       "subs_gained": 0
-    },
-    {
-      "id": "ns3siDVMp2c",
-      "title": "Il oublie de se laver les mains et invente la saccharine",
-      "published": "2026-12-16",
-      "views": 1048,
-      "likes": 27,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#chimie",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#saccharine",
-        "#science",
-        "#shorts"
-      ],
-      "retention_pct": 37.1,
-      "avg_seconds": 21,
-      "subs_gained": 1
     },
     {
       "id": "vXGyo8yiw8I",
@@ -292,7 +334,7 @@
       "id": "x6WNC3Fg8rU",
       "title": "Ton écran ne sent pas ton doigt : il sent ton électricité",
       "published": "2026-12-15",
-      "views": 919,
+      "views": 929,
       "likes": 25,
       "comments": 1,
       "recent": false,
@@ -333,7 +375,7 @@
       "id": "gXZLVp5ySC0",
       "title": "Comment les chauves-souris voient dans le noir avec leurs oreilles",
       "published": "2026-12-08",
-      "views": 1037,
+      "views": 1038,
       "likes": 19,
       "comments": 0,
       "recent": false,
@@ -366,7 +408,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 43.1,
+      "retention_pct": 43.0,
       "avg_seconds": 23,
       "subs_gained": 2
     },
@@ -410,9 +452,9 @@
         "#shorts",
         "#signalwow"
       ],
-      "retention_pct": 84.5,
+      "retention_pct": 84.4,
       "avg_seconds": 48,
-      "subs_gained": 0
+      "subs_gained": 1
     },
     {
       "id": "4ClHlsAlQpw",
@@ -438,7 +480,7 @@
       "title": "Ton café ne te réveille pas vraiment : ce qu'il fait à ton cerveau",
       "published": "2026-12-13",
       "views": 328,
-      "likes": 16,
+      "likes": 15,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -620,10 +662,47 @@
   ],
   "recent": [
     {
+      "id": "F8soT1Qb99E",
+      "title": "Pourquoi tu ne peux pas te chatouiller toi-même : la ruse de ton cerveau",
+      "published": "2026-12-19",
+      "views": 118,
+      "likes": 2,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#cerveau",
+        "#chatouilles",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#neurosciences",
+        "#science",
+        "#shorts"
+      ]
+    },
+    {
+      "id": "MIioE2vEGRw",
+      "title": "Il a vendu un faux Vermeer aux nazis… et ça lui a sauvé la vie",
+      "published": "2026-12-19",
+      "views": 147,
+      "likes": 3,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#mystere",
+        "#secondeguerremondiale",
+        "#shorts",
+        "#vermeer"
+      ]
+    },
+    {
       "id": "RcMCn9IWcb8",
       "title": "Pourquoi la neige crisse sous tes pas ? Le secret des cristaux",
       "published": "2026-12-18",
-      "views": 701,
+      "views": 703,
       "likes": 7,
       "comments": 0,
       "recent": true,
@@ -642,8 +721,8 @@
       "id": "DFIywJMCmi8",
       "title": "Pourquoi cet avion en papier a volé 69 mètres sans moteur",
       "published": "2026-12-18",
-      "views": 154,
-      "likes": 0,
+      "views": 662,
+      "likes": 2,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -655,43 +734,7 @@
         "#science",
         "#shorts"
       ]
-    },
-    {
-      "id": "kS5XU7aV4Q4",
-      "title": "Il a vendu un pays entier qui n'existait pas : l'arnaque du Poyais",
-      "published": "2026-12-17",
-      "views": 892,
-      "likes": 29,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#arnaque",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#mystere",
-        "#poyais",
-        "#shorts"
-      ]
-    },
-    {
-      "id": "Uain39U1jJE",
-      "title": "Pourquoi les bananes sont radioactives (et pourquoi tu peux les manger)",
-      "published": "2026-12-17",
-      "views": 873,
-      "likes": 20,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#banane",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#radioactivite",
-        "#science",
-        "#shorts"
-      ]
     }
   ],
-  "total_views": 20734
+  "total_views": 21871
 }
