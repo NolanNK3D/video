@@ -1,0 +1,311 @@
+{
+  "title": "Ne sors jamais quand la cloche sonne trois fois… (Partie 1)",
+  "title_emojis": "🔔👻",
+  "thumb_text": "2 COUPS… J'EFFACE ?!",
+  "hook": "Dans cette ville, si t'es dehors au troisième coup de cloche, tu disparais.",
+  "type": "ville",
+  "ville": {
+    "cast": [
+      {
+        "id": "rico",
+        "name": "Rico",
+        "gender": "garçon",
+        "shirt": "#2fbf71",
+        "pants": "#2d3a8c",
+        "skin": "#ffd9b3",
+        "hair": "#ff8a1e",
+        "hairStyle": "spiky",
+        "accessory": "headphones"
+      },
+      {
+        "id": "maire",
+        "name": "la maire",
+        "gender": "fille",
+        "shirt": "#8e44ad",
+        "pants": "#333333",
+        "skin": "#c98b5a",
+        "hair": "#222222",
+        "hairStyle": "bun",
+        "accessory": "glasses"
+      },
+      {
+        "id": "ines",
+        "name": "Inès",
+        "gender": "fille",
+        "shirt": "#ff3b5c",
+        "pants": "#f1c40f",
+        "skin": "#8d5a3b",
+        "hair": "#4a2c1a",
+        "hairStyle": "long",
+        "accessory": "none"
+      }
+    ],
+    "hook_stage": {
+      "place": "street",
+      "time": "night",
+      "shot": "wide",
+      "focus": "maire",
+      "actors": [
+        {
+          "id": "maire",
+          "action": "shocked",
+          "expr": "scared",
+          "scale": 1.0,
+          "label": "3E COUP",
+          "labelColor": "#ff3b5c",
+          "fx": "ghost"
+        },
+        {
+          "id": "ines",
+          "action": "fall",
+          "expr": "scared",
+          "scale": 1.0,
+          "label": "3E COUP",
+          "labelColor": "#ff3b5c",
+          "fx": "ghost"
+        },
+        {
+          "id": "rico",
+          "action": "shocked",
+          "expr": "shocked",
+          "scale": 1.0,
+          "label": "",
+          "labelColor": "#4d96ff",
+          "fx": "none"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "voiceover_text": "Et moi, j'étais en pleine rue, en cachette de mes parents, quand le premier coup a sonné.",
+      "on_screen_text": "",
+      "visual_hint": "Rico seul dans la rue de nuit, figé, la cloche résonne au loin.",
+      "stage": {
+        "place": "street",
+        "time": "night",
+        "shot": "close",
+        "focus": "rico",
+        "actors": [
+          {
+            "id": "rico",
+            "action": "shocked",
+            "expr": "scared",
+            "scale": 1.0,
+            "label": "1ER COUP",
+            "labelColor": "#ff9f43",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Hier, la maire a juste sorti sa poubelle. Trois coups, et pouf, plus de maire.",
+      "on_screen_text": "",
+      "visual_hint": "La maire pose sa poubelle dans la rue et s'efface d'un coup.",
+      "stage": {
+        "place": "street",
+        "time": "night",
+        "shot": "medium",
+        "focus": "maire",
+        "actors": [
+          {
+            "id": "maire",
+            "action": "shocked",
+            "expr": "shocked",
+            "scale": 1.0,
+            "label": "POUF",
+            "labelColor": "#ff3b5c",
+            "fx": "ghost"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Inès, la fille la plus populaire du collège, a disparu en plein live devant mille viewers.",
+      "on_screen_text": "",
+      "visual_hint": "Inès fait coucou à son téléphone puis devient transparente en direct.",
+      "stage": {
+        "place": "street",
+        "time": "night",
+        "shot": "medium",
+        "focus": "ines",
+        "actors": [
+          {
+            "id": "ines",
+            "action": "wave",
+            "expr": "scared",
+            "scale": 1.0,
+            "label": "1000 VUES",
+            "labelColor": "#ff3b5c",
+            "fx": "ghost"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Deuxième coup. Mes mains sont devenues transparentes.",
+      "on_screen_text": "",
+      "visual_hint": "Rico regarde ses mains qui s'effacent, terrifié.",
+      "stage": {
+        "place": "street",
+        "time": "night",
+        "shot": "close",
+        "focus": "rico",
+        "actors": [
+          {
+            "id": "rico",
+            "action": "shocked",
+            "expr": "scared",
+            "scale": 1.0,
+            "label": "2E COUP",
+            "labelColor": "#ff3b5c",
+            "fx": "ghost"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Ma maison ? Trop loin. Seule porte ouverte : le collège, juste en face.",
+      "on_screen_text": "",
+      "visual_hint": "Rico pointe le collège éclairé de l'autre côté de la rue.",
+      "stage": {
+        "place": "street",
+        "time": "night",
+        "shot": "wide",
+        "focus": "rico",
+        "actors": [
+          {
+            "id": "rico",
+            "action": "run",
+            "expr": "scared",
+            "scale": 1.0,
+            "label": "2E COUP",
+            "labelColor": "#ff3b5c",
+            "fx": "ghost"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Dans ma classe, quelqu'un était assis à ma place, dans le noir.",
+      "on_screen_text": "",
+      "visual_hint": "Silhouette assise de dos à la table de Rico, classe sombre.",
+      "stage": {
+        "place": "classroom",
+        "time": "night",
+        "shot": "wide",
+        "focus": "ines",
+        "actors": [
+          {
+            "id": "rico",
+            "action": "walk",
+            "expr": "scared",
+            "scale": 1.0,
+            "label": "",
+            "labelColor": "#4d96ff",
+            "fx": "ghost"
+          },
+          {
+            "id": "ines",
+            "action": "sit",
+            "expr": "neutral",
+            "scale": 1.0,
+            "label": "???",
+            "labelColor": "#4d96ff",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Troisième coup. J'ai claqué la porte pile à temps… enfin, je crois.",
+      "on_screen_text": "",
+      "visual_hint": "Rico claque la porte, le corps encore à moitié transparent.",
+      "stage": {
+        "place": "classroom",
+        "time": "night",
+        "shot": "low",
+        "focus": "rico",
+        "actors": [
+          {
+            "id": "rico",
+            "action": "shocked",
+            "expr": "shocked",
+            "scale": 1.0,
+            "label": "3E COUP",
+            "labelColor": "#ff3b5c",
+            "fx": "ghost"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "La silhouette s'est retournée… c'était Inès, celle qui avait disparu en direct.",
+      "on_screen_text": "",
+      "visual_hint": "Inès se retourne lentement, parfaitement visible, Rico bouche bée.",
+      "stage": {
+        "place": "classroom",
+        "time": "night",
+        "shot": "close",
+        "focus": "ines",
+        "actors": [
+          {
+            "id": "ines",
+            "action": "idle",
+            "expr": "smug",
+            "scale": 1.0,
+            "label": "INÈS ?!",
+            "labelColor": "#ff9f43",
+            "fx": "none"
+          },
+          {
+            "id": "rico",
+            "action": "shocked",
+            "expr": "shocked",
+            "scale": 1.0,
+            "label": "",
+            "labelColor": "#4d96ff",
+            "fx": "ghost"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Elle a souri : « Toi aussi, ils t'ont eu ? » La suite dans la partie 2 !",
+      "on_screen_text": "",
+      "visual_hint": "Inès pointe Rico en souriant, Rico terrifié, toujours transparent.",
+      "stage": {
+        "place": "classroom",
+        "time": "night",
+        "shot": "medium",
+        "focus": "ines",
+        "actors": [
+          {
+            "id": "ines",
+            "action": "point",
+            "expr": "smug",
+            "scale": 1.0,
+            "label": "",
+            "labelColor": "#4d96ff",
+            "fx": "none"
+          },
+          {
+            "id": "rico",
+            "action": "shocked",
+            "expr": "scared",
+            "scale": 1.0,
+            "label": "PIÉGÉ ?",
+            "labelColor": "#ff3b5c",
+            "fx": "ghost"
+          }
+        ]
+      }
+    }
+  ],
+  "description": "Je suis sorti en cachette de mes parents… et au deuxième coup de cloche, mes mains ont commencé à disparaître. Dans ma classe, Inès, celle qu'on croyait disparue, m'attendait déjà 👀\n\nEt toi, tu serais rentré où avant le troisième coup ?",
+  "hashtags": [
+    "#danscetteville",
+    "#cloche"
+  ]
+}

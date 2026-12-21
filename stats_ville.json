@@ -1,12 +1,14 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "retention": true,
-  "count": 11,
+  "count": 13,
   "top": [
     "Dans cette ville, ta taille dépend de ta note",
-    "Dans cette ville, la pire note de la classe gagne un million 📝💰"
+    "Dans cette ville, la pire note de la classe gagne un million 📝💰",
+    "Dans cette ville, le Père Noël ne livre que le plus sage 🎅😇"
   ],
   "flop": [
+    "Dans cette ville, ton crush apparaît au-dessus de ta tête 😍💭",
     "3 vœux… pas un de plus 🧞✨",
     "10 fois géant 🦖🔟"
   ],
@@ -133,6 +135,51 @@
       "subs_gained": 9
     },
     {
+      "id": "Ew69QREI1Ko",
+      "title": "Dans cette ville, ta note au contrôle devient ton argent de poche 📝💶",
+      "published": "2026-12-18",
+      "views": 4640,
+      "likes": 51,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#argentdepoche",
+        "#danscetteville",
+        "#ecole",
+        "#fyp",
+        "#histoire",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ],
+      "retention_pct": 61.4,
+      "avg_seconds": 25,
+      "subs_gained": 3
+    },
+    {
+      "id": "-wI72nH7Wk8",
+      "title": "Dans cette ville, à Noël, tu reçois le cadeau que tu mérites 🎁🪨",
+      "published": "2026-12-18",
+      "views": 4725,
+      "likes": 31,
+      "comments": 1,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#noel",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ],
+      "retention_pct": 58.3,
+      "avg_seconds": 28,
+      "subs_gained": 7
+    },
+    {
       "id": "S5sLnVSD-Ps",
       "title": "Dans cette ville, tout le monde a un super-pouvoir, sauf moi 🦸🙋",
       "published": "2026-12-08",
@@ -159,7 +206,7 @@
       "id": "WHdryM26uC4",
       "title": "Dans cette ville, à Noël, tu reçois ce que tu as donné toute l'année 🎁🔋",
       "published": "2026-12-15",
-      "views": 3128,
+      "views": 3123,
       "likes": 29,
       "comments": 0,
       "recent": false,
@@ -173,7 +220,7 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 61.2,
+      "retention_pct": 60.8,
       "avg_seconds": 26,
       "subs_gained": 4
     },
@@ -198,14 +245,14 @@
       ],
       "retention_pct": 70.3,
       "avg_seconds": 33,
-      "subs_gained": 4
+      "subs_gained": 5
     },
     {
       "id": "XzFnzkLdJDI",
       "title": "Dans cette ville, ton crush apparaît au-dessus de ta tête 😍💭",
       "published": "2026-12-17",
-      "views": 2564,
-      "likes": 24,
+      "views": 2881,
+      "likes": 27,
       "comments": 1,
       "recent": false,
       "hashtags": [
@@ -218,15 +265,15 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 63.4,
-      "avg_seconds": 30,
-      "subs_gained": 2
+      "retention_pct": 66.0,
+      "avg_seconds": 31,
+      "subs_gained": 3
     },
     {
       "id": "KGXLxiTzD6Y",
       "title": "3 vœux… pas un de plus 🧞✨",
       "published": "2026-12-16",
-      "views": 2032,
+      "views": 2083,
       "likes": 32,
       "comments": 0,
       "recent": false,
@@ -240,7 +287,7 @@
         "#storytime",
         "#voeux"
       ],
-      "retention_pct": 61.0,
+      "retention_pct": 62.1,
       "avg_seconds": 26,
       "subs_gained": 2
     },
@@ -248,7 +295,7 @@
       "id": "nSRUHqWQA-w",
       "title": "10 fois géant 🦖🔟",
       "published": "2026-12-13",
-      "views": 1683,
+      "views": 1684,
       "likes": 31,
       "comments": 0,
       "recent": false,
@@ -263,18 +310,56 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 57.5,
-      "avg_seconds": 27,
+      "retention_pct": 57.4,
+      "avg_seconds": 26,
       "subs_gained": 6
     }
   ],
   "recent": [
     {
+      "id": "wMs1aD7vrxA",
+      "title": "Dans cette ville, le prof qui met la pire note doit danser devant l'école 📝🕺",
+      "published": "2026-12-20",
+      "views": 2319,
+      "likes": 34,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#ecole",
+        "#fyp",
+        "#histoire",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ]
+    },
+    {
+      "id": "OoxRZrn8Kjk",
+      "title": "Dans cette ville, le jour de ton anniversaire, tes parents doivent t'obéir 🎂👑",
+      "published": "2026-12-20",
+      "views": 9810,
+      "likes": 260,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animation",
+        "#anniversaire",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ]
+    },
+    {
       "id": "5hO1lMmtsCs",
       "title": "Le garçon qui pouvait mettre le monde sur pause ⏸️😤",
       "published": "2026-12-19",
-      "views": 2749,
-      "likes": 69,
+      "views": 3720,
+      "likes": 76,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -287,46 +372,7 @@
         "#roblox",
         "#storytime"
       ]
-    },
-    {
-      "id": "Ew69QREI1Ko",
-      "title": "Dans cette ville, ta note au contrôle devient ton argent de poche 📝💶",
-      "published": "2026-12-18",
-      "views": 3706,
-      "likes": 41,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#animation",
-        "#argentdepoche",
-        "#danscetteville",
-        "#ecole",
-        "#fyp",
-        "#histoire",
-        "#pourtoi",
-        "#roblox",
-        "#storytime"
-      ]
-    },
-    {
-      "id": "-wI72nH7Wk8",
-      "title": "Dans cette ville, à Noël, tu reçois le cadeau que tu mérites 🎁🪨",
-      "published": "2026-12-18",
-      "views": 3832,
-      "likes": 26,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#animation",
-        "#danscetteville",
-        "#fyp",
-        "#histoire",
-        "#noel",
-        "#pourtoi",
-        "#roblox",
-        "#storytime"
-      ]
     }
   ],
-  "total_views": 80207
+  "total_views": 95498
 }
