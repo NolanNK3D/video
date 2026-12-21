@@ -142,7 +142,8 @@ Voici un script. Rends-le EXCEPTIONNEL, sans changer le sujet, les faits vérifi
 2. Chaque phrase relance la curiosité ; supprime les phrases molles, les généralités et les répétitions.
 3. Un seul fil clair, des images concrètes, un retournement ou un « wow » final, dernière phrase courte qui donne
    envie de revoir ou de commenter.
-4. Faits exacts uniquement (si un chiffre est douteux, formule-le prudemment). Même longueur qu'avant (± 10 %).
+4. Faits exacts uniquement (si un chiffre est douteux, formule-le prudemment). LONGUEUR STRICTE : 120 à 160 mots au
+   total (hook + voix off) ; COMPTE les mots avant de répondre, au-delà la vidéo est refusée.
 Renvoie le script final complet.
 
 SCRIPT ACTUEL :
