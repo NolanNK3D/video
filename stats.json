@@ -1,17 +1,19 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "retention": true,
-  "count": 30,
+  "count": 32,
   "top": [
     "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
     "Il a vendu la tour Eiffel deux fois : l'arnaque incroyable de Victor Lustig",
     "Plier une feuille 103 fois : elle serait aussi épaisse que l'Univers observable",
     "In this town, everyone is a millionaire… except me 💰😭",
-    "Pourquoi les bananes sont radioactives (et pourquoi tu peux les manger)",
     "Il a vendu un pays entier qui n'existait pas : l'arnaque du Poyais",
-    "Carte sans contact : comment elle paie SANS batterie ?"
+    "Pourquoi les bananes sont radioactives (et pourquoi tu peux les manger)",
+    "Carte sans contact : comment elle paie SANS batterie ?",
+    "Pourquoi les oignons te font pleurer (c'est une arme chimique !)"
   ],
   "flop": [
+    "Mars Climate Orbiter : 125 millions de dollars perdus à cause d'une erreur d'unités",
     "Cette star d'Hollywood a inventé l'idée cachée dans ton Wi-Fi",
     "Il a combattu 29 ans après la fin de la guerre : l'histoire folle de Hiroo Onoda",
     "Comment le GPS de ton téléphone te trouve sans jamais parler aux satellites",
@@ -36,7 +38,7 @@
       "title": "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
       "published": "2026-12-09",
       "views": 1199,
-      "likes": 18,
+      "likes": 17,
       "comments": 1,
       "recent": false,
       "hashtags": [
@@ -76,7 +78,7 @@
       "id": "Xs4C1LYLTys",
       "title": "Plier une feuille 103 fois : elle serait aussi épaisse que l'Univers observable",
       "published": "2026-12-16",
-      "views": 1004,
+      "views": 1005,
       "likes": 26,
       "comments": 0,
       "recent": false,
@@ -90,7 +92,7 @@
         "#shorts",
         "#univers"
       ],
-      "retention_pct": 55.6,
+      "retention_pct": 55.8,
       "avg_seconds": 30,
       "subs_gained": 2
     },
@@ -98,7 +100,7 @@
       "id": "beNIb9WGM-o",
       "title": "In this town, everyone is a millionaire… except me 💰😭",
       "published": "2026-12-15",
-      "views": 1159,
+      "views": 1160,
       "likes": 15,
       "comments": 0,
       "recent": false,
@@ -113,36 +115,15 @@
         "#story",
         "#storytime"
       ],
-      "retention_pct": 49.9,
+      "retention_pct": 49.8,
       "avg_seconds": 23,
       "subs_gained": 4
-    },
-    {
-      "id": "Uain39U1jJE",
-      "title": "Pourquoi les bananes sont radioactives (et pourquoi tu peux les manger)",
-      "published": "2026-12-17",
-      "views": 1045,
-      "likes": 22,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#banane",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#radioactivite",
-        "#science",
-        "#shorts"
-      ],
-      "retention_pct": 48.0,
-      "avg_seconds": 21,
-      "subs_gained": 0
     },
     {
       "id": "kS5XU7aV4Q4",
       "title": "Il a vendu un pays entier qui n'existait pas : l'arnaque du Poyais",
       "published": "2026-12-17",
-      "views": 1044,
+      "views": 1043,
       "likes": 29,
       "comments": 0,
       "recent": false,
@@ -155,9 +136,30 @@
         "#poyais",
         "#shorts"
       ],
-      "retention_pct": 42.6,
-      "avg_seconds": 26,
-      "subs_gained": 4
+      "retention_pct": 47.6,
+      "avg_seconds": 29,
+      "subs_gained": 5
+    },
+    {
+      "id": "Uain39U1jJE",
+      "title": "Pourquoi les bananes sont radioactives (et pourquoi tu peux les manger)",
+      "published": "2026-12-17",
+      "views": 1053,
+      "likes": 22,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#banane",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#radioactivite",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 48.4,
+      "avg_seconds": 21,
+      "subs_gained": 1
     },
     {
       "id": "VVruVstAdZg",
@@ -261,7 +263,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 37.5,
+      "retention_pct": 37.4,
       "avg_seconds": 22,
       "subs_gained": 1
     },
@@ -391,6 +393,28 @@
       "subs_gained": 2
     },
     {
+      "id": "RcMCn9IWcb8",
+      "title": "Pourquoi la neige crisse sous tes pas ? Le secret des cristaux",
+      "published": "2026-12-18",
+      "views": 942,
+      "likes": 9,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#histoirevraie",
+        "#hiver",
+        "#lesavaistu",
+        "#minutemystere",
+        "#mystere",
+        "#neige",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 33.0,
+      "avg_seconds": 13,
+      "subs_gained": 0
+    },
+    {
       "id": "jcRCpOSIC0E",
       "title": "Et si la Lune disparaissait cette nuit ? Ce qui arrive vraiment à la Terre",
       "published": "2026-12-14",
@@ -432,6 +456,27 @@
       ],
       "retention_pct": 104.4,
       "avg_seconds": 57,
+      "subs_gained": 0
+    },
+    {
+      "id": "DFIywJMCmi8",
+      "title": "Pourquoi cet avion en papier a volé 69 mètres sans moteur",
+      "published": "2026-12-18",
+      "views": 723,
+      "likes": 2,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#avionenpapier",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#physique",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 32.2,
+      "avg_seconds": 16,
       "subs_gained": 0
     },
     {
@@ -662,11 +707,48 @@
   ],
   "recent": [
     {
+      "id": "iBZ0QuSFN-U",
+      "title": "Et si la gravité était deux fois plus forte ? Ton corps n'y survivrait pas",
+      "published": "2026-12-20",
+      "views": 916,
+      "likes": 13,
+      "comments": 2,
+      "recent": true,
+      "hashtags": [
+        "#espace",
+        "#gravite",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#physique",
+        "#science",
+        "#shorts"
+      ]
+    },
+    {
+      "id": "SfOdmcsKZwg",
+      "title": "Stubby : le chien errant devenu sergent et héros de la Première Guerre mondiale",
+      "published": "2026-12-20",
+      "views": 4,
+      "likes": 0,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animaux",
+        "#guerre",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#shorts",
+        "#stubby"
+      ]
+    },
+    {
       "id": "F8soT1Qb99E",
       "title": "Pourquoi tu ne peux pas te chatouiller toi-même : la ruse de ton cerveau",
       "published": "2026-12-19",
-      "views": 118,
-      "likes": 2,
+      "views": 220,
+      "likes": 6,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -684,8 +766,8 @@
       "id": "MIioE2vEGRw",
       "title": "Il a vendu un faux Vermeer aux nazis… et ça lui a sauvé la vie",
       "published": "2026-12-19",
-      "views": 147,
-      "likes": 3,
+      "views": 214,
+      "likes": 6,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -697,44 +779,7 @@
         "#shorts",
         "#vermeer"
       ]
-    },
-    {
-      "id": "RcMCn9IWcb8",
-      "title": "Pourquoi la neige crisse sous tes pas ? Le secret des cristaux",
-      "published": "2026-12-18",
-      "views": 703,
-      "likes": 7,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#histoirevraie",
-        "#hiver",
-        "#lesavaistu",
-        "#minutemystere",
-        "#mystere",
-        "#neige",
-        "#science",
-        "#shorts"
-      ]
-    },
-    {
-      "id": "DFIywJMCmi8",
-      "title": "Pourquoi cet avion en papier a volé 69 mètres sans moteur",
-      "published": "2026-12-18",
-      "views": 662,
-      "likes": 2,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#avionenpapier",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#physique",
-        "#science",
-        "#shorts"
-      ]
     }
   ],
-  "total_views": 21871
+  "total_views": 23269
 }
