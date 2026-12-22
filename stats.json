@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "retention": true,
-  "count": 32,
+  "count": 34,
   "top": [
     "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
     "Il a vendu la tour Eiffel deux fois : l'arnaque incroyable de Victor Lustig",
@@ -13,24 +13,24 @@
     "Pourquoi les oignons te font pleurer (c'est une arme chimique !)"
   ],
   "flop": [
-    "Mars Climate Orbiter : 125 millions de dollars perdus à cause d'une erreur d'unités",
+    "Il a vendu un faux Vermeer aux nazis… et ça lui a sauvé la vie",
     "Cette star d'Hollywood a inventé l'idée cachée dans ton Wi-Fi",
     "Il a combattu 29 ans après la fin de la guerre : l'histoire folle de Hiroo Onoda",
     "Comment le GPS de ton téléphone te trouve sans jamais parler aux satellites",
     "Violette Jessop : la femme qui a survécu au Titanic et à ses deux jumeaux",
-    "Pourquoi les avions laissent des traînées blanches dans le ciel ? La vraie raison",
     "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
+    "Pourquoi les avions laissent des traînées blanches dans le ciel ? La vraie raison",
     "Apollo 13 : le filtre bricolé qui a sauvé 3 astronautes"
   ],
   "best_hashtags": [
     "#arnaque",
     "#animaux",
     "#mystere",
+    "#science",
     "#histoirevraie",
     "#lesavaistu",
     "#minutemystere",
-    "#science",
-    "#cerveau"
+    "#shorts"
   ],
   "videos": [
     {
@@ -78,7 +78,7 @@
       "id": "Xs4C1LYLTys",
       "title": "Plier une feuille 103 fois : elle serait aussi épaisse que l'Univers observable",
       "published": "2026-12-16",
-      "views": 1005,
+      "views": 1008,
       "likes": 26,
       "comments": 0,
       "recent": false,
@@ -92,16 +92,16 @@
         "#shorts",
         "#univers"
       ],
-      "retention_pct": 55.8,
-      "avg_seconds": 30,
+      "retention_pct": 55.4,
+      "avg_seconds": 29,
       "subs_gained": 2
     },
     {
       "id": "beNIb9WGM-o",
       "title": "In this town, everyone is a millionaire… except me 💰😭",
       "published": "2026-12-15",
-      "views": 1160,
-      "likes": 15,
+      "views": 1161,
+      "likes": 16,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -115,7 +115,7 @@
         "#story",
         "#storytime"
       ],
-      "retention_pct": 49.8,
+      "retention_pct": 49.5,
       "avg_seconds": 23,
       "subs_gained": 4
     },
@@ -123,7 +123,7 @@
       "id": "kS5XU7aV4Q4",
       "title": "Il a vendu un pays entier qui n'existait pas : l'arnaque du Poyais",
       "published": "2026-12-17",
-      "views": 1043,
+      "views": 1048,
       "likes": 29,
       "comments": 0,
       "recent": false,
@@ -136,7 +136,7 @@
         "#poyais",
         "#shorts"
       ],
-      "retention_pct": 47.6,
+      "retention_pct": 47.4,
       "avg_seconds": 29,
       "subs_gained": 5
     },
@@ -144,7 +144,7 @@
       "id": "Uain39U1jJE",
       "title": "Pourquoi les bananes sont radioactives (et pourquoi tu peux les manger)",
       "published": "2026-12-17",
-      "views": 1053,
+      "views": 1051,
       "likes": 22,
       "comments": 0,
       "recent": false,
@@ -157,9 +157,9 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 48.4,
+      "retention_pct": 47.5,
       "avg_seconds": 21,
-      "subs_gained": 1
+      "subs_gained": 2
     },
     {
       "id": "VVruVstAdZg",
@@ -242,7 +242,7 @@
         "#mystere",
         "#shorts"
       ],
-      "retention_pct": 69.0,
+      "retention_pct": 68.8,
       "avg_seconds": 41,
       "subs_gained": 3
     },
@@ -284,7 +284,7 @@
         "#psalmanazar",
         "#shorts"
       ],
-      "retention_pct": 62.4,
+      "retention_pct": 62.3,
       "avg_seconds": 36,
       "subs_gained": 0
     },
@@ -314,7 +314,7 @@
       "id": "Jvf4RTGatTU",
       "title": "Ton micro-ondes ne chauffe pas ton repas : il fait danser l'eau !",
       "published": "2026-12-08",
-      "views": 1196,
+      "views": 1197,
       "likes": 25,
       "comments": 0,
       "recent": false,
@@ -357,7 +357,7 @@
       "id": "0GfEK8Jpi2s",
       "title": "1518 : toute une ville danse jusqu'à l'épuisement, sans pouvoir s'arrêter",
       "published": "2026-12-13",
-      "views": 1018,
+      "views": 1020,
       "likes": 15,
       "comments": 0,
       "recent": false,
@@ -396,7 +396,7 @@
       "id": "RcMCn9IWcb8",
       "title": "Pourquoi la neige crisse sous tes pas ? Le secret des cristaux",
       "published": "2026-12-18",
-      "views": 942,
+      "views": 945,
       "likes": 9,
       "comments": 0,
       "recent": false,
@@ -418,7 +418,7 @@
       "id": "jcRCpOSIC0E",
       "title": "Et si la Lune disparaissait cette nuit ? Ce qui arrive vraiment à la Terre",
       "published": "2026-12-14",
-      "views": 577,
+      "views": 580,
       "likes": 12,
       "comments": 0,
       "recent": false,
@@ -475,8 +475,8 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 32.2,
-      "avg_seconds": 16,
+      "retention_pct": 29.2,
+      "avg_seconds": 15,
       "subs_gained": 0
     },
     {
@@ -543,6 +543,28 @@
       "subs_gained": 4
     },
     {
+      "id": "F8soT1Qb99E",
+      "title": "Pourquoi tu ne peux pas te chatouiller toi-même : la ruse de ton cerveau",
+      "published": "2026-12-19",
+      "views": 255,
+      "likes": 8,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#cerveau",
+        "#chatouilles",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#neurosciences",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 58.1,
+      "avg_seconds": 29,
+      "subs_gained": 0
+    },
+    {
       "id": "pt3M2VHscYc",
       "title": "Mars Climate Orbiter : 125 millions de dollars perdus à cause d'une erreur d'unités",
       "published": "2026-12-11",
@@ -562,6 +584,27 @@
       "retention_pct": 48.9,
       "avg_seconds": 31,
       "subs_gained": 1
+    },
+    {
+      "id": "MIioE2vEGRw",
+      "title": "Il a vendu un faux Vermeer aux nazis… et ça lui a sauvé la vie",
+      "published": "2026-12-19",
+      "views": 215,
+      "likes": 6,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#mystere",
+        "#secondeguerremondiale",
+        "#shorts",
+        "#vermeer"
+      ],
+      "retention_pct": 37.9,
+      "avg_seconds": 20,
+      "subs_gained": 0
     },
     {
       "id": "Jn1YNmtJYYU",
@@ -645,6 +688,28 @@
       "subs_gained": 0
     },
     {
+      "id": "yzxYJj_rTEU",
+      "title": "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
+      "published": "2026-12-09",
+      "views": 17,
+      "likes": 1,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#catastrophe",
+        "#histoire",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#shorts",
+        "#tchernobyl",
+        "#urss"
+      ],
+      "retention_pct": 55.5,
+      "avg_seconds": 33,
+      "subs_gained": 0
+    },
+    {
       "id": "oNvulEEgsWA",
       "title": "Pourquoi les avions laissent des traînées blanches dans le ciel ? La vraie raison",
       "published": "2026-12-07",
@@ -662,28 +727,6 @@
       "retention_pct": 29.5,
       "avg_seconds": 14,
       "subs_gained": 1
-    },
-    {
-      "id": "yzxYJj_rTEU",
-      "title": "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
-      "published": "2026-12-09",
-      "views": 16,
-      "likes": 1,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#catastrophe",
-        "#histoire",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#shorts",
-        "#tchernobyl",
-        "#urss"
-      ],
-      "retention_pct": 55.5,
-      "avg_seconds": 33,
-      "subs_gained": 0
     },
     {
       "id": "6nTyRUvsK78",
@@ -707,11 +750,48 @@
   ],
   "recent": [
     {
+      "id": "zuDbcDx14GI",
+      "title": "Pourquoi ton nez se bouche d'un côté à la fois",
+      "published": "2026-12-21",
+      "views": 79,
+      "likes": 5,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#corpshumain",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#nez",
+        "#science",
+        "#shorts"
+      ]
+    },
+    {
+      "id": "p7QYRxOQQ8g",
+      "title": "Le faux géant de Cardiff : la statue qui a dupé toute l'Amérique en 1869",
+      "published": "2026-12-21",
+      "views": 154,
+      "likes": 2,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#arnaque",
+        "#canular",
+        "#cardiffgiant",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#mystere",
+        "#shorts"
+      ]
+    },
+    {
       "id": "iBZ0QuSFN-U",
       "title": "Et si la gravité était deux fois plus forte ? Ton corps n'y survivrait pas",
       "published": "2026-12-20",
-      "views": 916,
-      "likes": 13,
+      "views": 942,
+      "likes": 16,
       "comments": 2,
       "recent": true,
       "hashtags": [
@@ -729,7 +809,7 @@
       "id": "SfOdmcsKZwg",
       "title": "Stubby : le chien errant devenu sergent et héros de la Première Guerre mondiale",
       "published": "2026-12-20",
-      "views": 4,
+      "views": 5,
       "likes": 0,
       "comments": 0,
       "recent": true,
@@ -742,44 +822,7 @@
         "#shorts",
         "#stubby"
       ]
-    },
-    {
-      "id": "F8soT1Qb99E",
-      "title": "Pourquoi tu ne peux pas te chatouiller toi-même : la ruse de ton cerveau",
-      "published": "2026-12-19",
-      "views": 220,
-      "likes": 6,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#cerveau",
-        "#chatouilles",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#neurosciences",
-        "#science",
-        "#shorts"
-      ]
-    },
-    {
-      "id": "MIioE2vEGRw",
-      "title": "Il a vendu un faux Vermeer aux nazis… et ça lui a sauvé la vie",
-      "published": "2026-12-19",
-      "views": 214,
-      "likes": 6,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#mystere",
-        "#secondeguerremondiale",
-        "#shorts",
-        "#vermeer"
-      ]
     }
   ],
-  "total_views": 23269
+  "total_views": 23582
 }
