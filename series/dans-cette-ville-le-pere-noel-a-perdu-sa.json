@@ -1,0 +1,402 @@
+{
+  "title": "Dans cette ville, le Père Noël a perdu sa liste magique (Partie 1)",
+  "title_emojis": "🎅📜",
+  "thumb_text": "MOI, PAS SAGE ?!",
+  "hook": "Dans cette ville, le Père Noël a perdu sa liste magique.",
+  "type": "ville",
+  "ville": {
+    "cast": [
+      {
+        "id": "rico",
+        "name": "Rico",
+        "gender": "garçon",
+        "shirt": "#2fbf71",
+        "pants": "#2d3a8c",
+        "skin": "#ffd9b3",
+        "hair": "#ff8a1e",
+        "hairStyle": "spiky",
+        "accessory": "headphones"
+      },
+      {
+        "id": "noel",
+        "name": "le Père Noël",
+        "gender": "garçon",
+        "shirt": "#d62828",
+        "pants": "#a4161a",
+        "skin": "#f2c8a0",
+        "hair": "#ffffff",
+        "hairStyle": "cap",
+        "accessory": "mustache"
+      },
+      {
+        "id": "nadia",
+        "name": "la voisine",
+        "gender": "fille",
+        "shirt": "#9b5de5",
+        "pants": "#333333",
+        "skin": "#c98b5a",
+        "hair": "#2b1b12",
+        "hairStyle": "bun",
+        "accessory": "glasses"
+      },
+      {
+        "id": "maire",
+        "name": "le maire",
+        "gender": "garçon",
+        "shirt": "#4d96ff",
+        "pants": "#1f2833",
+        "skin": "#8d5a3b",
+        "hair": "#111111",
+        "hairStyle": "short",
+        "accessory": "crown"
+      }
+    ],
+    "hook_stage": {
+      "place": "street",
+      "time": "night",
+      "shot": "wide",
+      "focus": "noel",
+      "actors": [
+        {
+          "id": "noel",
+          "action": "shocked",
+          "expr": "scared",
+          "scale": 1.6,
+          "label": "MA LISTE ?!",
+          "labelColor": "#ff3b5c",
+          "fx": "none"
+        },
+        {
+          "id": "rico",
+          "action": "point",
+          "expr": "shocked",
+          "scale": 1.0,
+          "label": "",
+          "labelColor": "#4d96ff",
+          "fx": "none"
+        },
+        {
+          "id": "nadia",
+          "action": "shocked",
+          "expr": "shocked",
+          "scale": 1.0,
+          "label": "",
+          "labelColor": "#4d96ff",
+          "fx": "none"
+        },
+        {
+          "id": "maire",
+          "action": "run",
+          "expr": "scared",
+          "scale": 1.0,
+          "label": "",
+          "labelColor": "#4d96ff",
+          "fx": "none"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "voiceover_text": "Et moi, je l'ai trouvée… avec mon nom chez les pas sages.",
+      "on_screen_text": "",
+      "visual_hint": "Rico lit la liste, sous le choc.",
+      "stage": {
+        "place": "park",
+        "time": "night",
+        "shot": "close",
+        "focus": "rico",
+        "actors": [
+          {
+            "id": "rico",
+            "action": "shocked",
+            "expr": "shocked",
+            "scale": 1.0,
+            "label": "PAS SAGE",
+            "labelColor": "#ff3b5c",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Le pire ? Tout ce qui est écrit dessus arrive à minuit.",
+      "on_screen_text": "",
+      "visual_hint": "Rico, tout seul dans le parc sombre, comprend le danger.",
+      "stage": {
+        "place": "park",
+        "time": "night",
+        "shot": "wide",
+        "focus": "rico",
+        "actors": [
+          {
+            "id": "rico",
+            "action": "think",
+            "expr": "scared",
+            "scale": 1.0,
+            "label": "À MINUIT",
+            "labelColor": "#ff9f43",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Ma voisine va recevoir un million d'euros.",
+      "on_screen_text": "",
+      "visual_hint": "La voisine danse dans son salon avec une étiquette d'un million.",
+      "stage": {
+        "place": "house",
+        "time": "night",
+        "shot": "medium",
+        "focus": "nadia",
+        "actors": [
+          {
+            "id": "nadia",
+            "action": "dance",
+            "expr": "happy",
+            "scale": 1.0,
+            "label": "1 M €",
+            "labelColor": "#2fbf71",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Le maire, une chaussette. Une seule. Déjà portée.",
+      "on_screen_text": "",
+      "visual_hint": "Le maire pleure en gros plan, dégoûté par sa chaussette.",
+      "stage": {
+        "place": "shop",
+        "time": "night",
+        "shot": "close",
+        "focus": "maire",
+        "actors": [
+          {
+            "id": "maire",
+            "action": "cry",
+            "expr": "sad",
+            "scale": 1.0,
+            "label": "1 CHAUSSETTE",
+            "labelColor": "#ff9f43",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Et moi ? Zéro cadeau, et mes messages privés envoyés à toute la classe.",
+      "on_screen_text": "",
+      "visual_hint": "Rico imagine la honte totale, seul au milieu de sa classe.",
+      "stage": {
+        "place": "classroom",
+        "time": "night",
+        "shot": "close",
+        "focus": "rico",
+        "actors": [
+          {
+            "id": "rico",
+            "action": "cry",
+            "expr": "scared",
+            "scale": 1.0,
+            "label": "0 CADEAU",
+            "labelColor": "#ff3b5c",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Alors j'ai sorti un stylo pour devenir super sage.",
+      "on_screen_text": "",
+      "visual_hint": "Rico, l'air malin, s'apprête à corriger la liste en cachette.",
+      "stage": {
+        "place": "street",
+        "time": "night",
+        "shot": "medium",
+        "focus": "rico",
+        "actors": [
+          {
+            "id": "rico",
+            "action": "sit",
+            "expr": "smug",
+            "scale": 1.0,
+            "label": "SUPER SAGE",
+            "labelColor": "#2fbf71",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Sauf que ma voisine a hurlé : il a la liste !",
+      "on_screen_text": "",
+      "visual_hint": "La voisine montre Rico du doigt, le maire accourt furieux.",
+      "stage": {
+        "place": "street",
+        "time": "night",
+        "shot": "wide",
+        "focus": "nadia",
+        "actors": [
+          {
+            "id": "nadia",
+            "action": "point",
+            "expr": "shocked",
+            "scale": 1.0,
+            "label": "1 M €",
+            "labelColor": "#2fbf71",
+            "fx": "none"
+          },
+          {
+            "id": "rico",
+            "action": "shocked",
+            "expr": "scared",
+            "scale": 1.0,
+            "label": "LA LISTE",
+            "labelColor": "#ff9f43",
+            "fx": "none"
+          },
+          {
+            "id": "maire",
+            "action": "run",
+            "expr": "angry",
+            "scale": 1.0,
+            "label": "1 CHAUSSETTE",
+            "labelColor": "#ff9f43",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Le maire m'a tendu dix mille euros pour effacer sa chaussette.",
+      "on_screen_text": "",
+      "visual_hint": "Le maire propose de l'argent à Rico, qui adore l'idée.",
+      "stage": {
+        "place": "street",
+        "time": "night",
+        "shot": "medium",
+        "focus": "maire",
+        "actors": [
+          {
+            "id": "maire",
+            "action": "point",
+            "expr": "smug",
+            "scale": 1.0,
+            "label": "10 000 €",
+            "labelColor": "#2fbf71",
+            "fx": "none"
+          },
+          {
+            "id": "rico",
+            "action": "think",
+            "expr": "love",
+            "scale": 1.0,
+            "label": "LA LISTE",
+            "labelColor": "#ff9f43",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "J'allais dire oui, quand il m'a arraché la liste.",
+      "on_screen_text": "",
+      "visual_hint": "Le maire s'enfuit avec la liste, Rico tombe par terre.",
+      "stage": {
+        "place": "street",
+        "time": "night",
+        "shot": "wide",
+        "focus": "maire",
+        "actors": [
+          {
+            "id": "maire",
+            "action": "run",
+            "expr": "smug",
+            "scale": 1.0,
+            "label": "LA LISTE",
+            "labelColor": "#ff9f43",
+            "fx": "none"
+          },
+          {
+            "id": "rico",
+            "action": "fall",
+            "expr": "shocked",
+            "scale": 1.0,
+            "label": "",
+            "labelColor": "#4d96ff",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Et à côté de mon nom, il a écrit : voleur.",
+      "on_screen_text": "",
+      "visual_hint": "Le maire ricane, Rico découvre l'étiquette voleur au-dessus de sa tête.",
+      "stage": {
+        "place": "street",
+        "time": "night",
+        "shot": "low",
+        "focus": "maire",
+        "actors": [
+          {
+            "id": "maire",
+            "action": "laugh",
+            "expr": "smug",
+            "scale": 1.0,
+            "label": "LA LISTE",
+            "labelColor": "#ff9f43",
+            "fx": "none"
+          },
+          {
+            "id": "rico",
+            "action": "shocked",
+            "expr": "scared",
+            "scale": 1.0,
+            "label": "VOLEUR",
+            "labelColor": "#ff3b5c",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Minuit. On frappe : le Père Noël cherche le voleur. La suite dans la partie 2 !",
+      "on_screen_text": "",
+      "visual_hint": "Le Père Noël, immense et furieux, pointe Rico chez lui.",
+      "stage": {
+        "place": "house",
+        "time": "night",
+        "shot": "low",
+        "focus": "noel",
+        "actors": [
+          {
+            "id": "noel",
+            "action": "point",
+            "expr": "angry",
+            "scale": 1.6,
+            "label": "OÙ EST-IL ?",
+            "labelColor": "#ff3b5c",
+            "fx": "none"
+          },
+          {
+            "id": "rico",
+            "action": "shocked",
+            "expr": "scared",
+            "scale": 1.0,
+            "label": "VOLEUR",
+            "labelColor": "#ff3b5c",
+            "fx": "none"
+          }
+        ]
+      }
+    }
+  ],
+  "description": "J'ai trouvé la liste du Père Noël, et mon nom était chez les pas sages. Tout ce qui est écrit dessus arrive à minuit, alors j'ai sorti un stylo… sauf que quelqu'un a écrit avant moi 👀\n\nEt toi, tu écrirais quoi à côté de ton nom ?",
+  "hashtags": [
+    "#danscetteville",
+    "#perenoel"
+  ]
+}
