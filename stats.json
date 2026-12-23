@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "retention": true,
-  "count": 34,
+  "count": 36,
   "top": [
     "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
     "Il a vendu la tour Eiffel deux fois : l'arnaque incroyable de Victor Lustig",
@@ -10,7 +10,8 @@
     "Il a vendu un pays entier qui n'existait pas : l'arnaque du Poyais",
     "Pourquoi les bananes sont radioactives (et pourquoi tu peux les manger)",
     "Carte sans contact : comment elle paie SANS batterie ?",
-    "Pourquoi les oignons te font pleurer (c'est une arme chimique !)"
+    "Pourquoi les oignons te font pleurer (c'est une arme chimique !)",
+    "Pourquoi la musique te donne des frissons : ton cerveau te drogue !"
   ],
   "flop": [
     "Il a vendu un faux Vermeer aux nazis… et ça lui a sauvé la vie",
@@ -20,7 +21,8 @@
     "Violette Jessop : la femme qui a survécu au Titanic et à ses deux jumeaux",
     "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
     "Pourquoi les avions laissent des traînées blanches dans le ciel ? La vraie raison",
-    "Apollo 13 : le filtre bricolé qui a sauvé 3 astronautes"
+    "Apollo 13 : le filtre bricolé qui a sauvé 3 astronautes",
+    "Stubby : le chien errant devenu sergent et héros de la Première Guerre mondiale"
   ],
   "best_hashtags": [
     "#arnaque",
@@ -157,7 +159,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 47.5,
+      "retention_pct": 47.7,
       "avg_seconds": 21,
       "subs_gained": 2
     },
@@ -250,7 +252,7 @@
       "id": "ns3siDVMp2c",
       "title": "Il oublie de se laver les mains et invente la saccharine",
       "published": "2026-12-16",
-      "views": 1051,
+      "views": 1052,
       "likes": 27,
       "comments": 0,
       "recent": false,
@@ -393,10 +395,32 @@
       "subs_gained": 2
     },
     {
+      "id": "iBZ0QuSFN-U",
+      "title": "Et si la gravité était deux fois plus forte ? Ton corps n'y survivrait pas",
+      "published": "2026-12-20",
+      "views": 994,
+      "likes": 20,
+      "comments": 2,
+      "recent": false,
+      "hashtags": [
+        "#espace",
+        "#gravite",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#physique",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 28.9,
+      "avg_seconds": 15,
+      "subs_gained": 2
+    },
+    {
       "id": "RcMCn9IWcb8",
       "title": "Pourquoi la neige crisse sous tes pas ? Le secret des cristaux",
       "published": "2026-12-18",
-      "views": 945,
+      "views": 946,
       "likes": 9,
       "comments": 0,
       "recent": false,
@@ -410,8 +434,8 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 33.0,
-      "avg_seconds": 13,
+      "retention_pct": 35.7,
+      "avg_seconds": 15,
       "subs_gained": 0
     },
     {
@@ -475,7 +499,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 29.2,
+      "retention_pct": 29.6,
       "avg_seconds": 15,
       "subs_gained": 0
     },
@@ -546,7 +570,7 @@
       "id": "F8soT1Qb99E",
       "title": "Pourquoi tu ne peux pas te chatouiller toi-même : la ruse de ton cerveau",
       "published": "2026-12-19",
-      "views": 255,
+      "views": 257,
       "likes": 8,
       "comments": 0,
       "recent": false,
@@ -560,7 +584,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 58.1,
+      "retention_pct": 57.1,
       "avg_seconds": 29,
       "subs_gained": 0
     },
@@ -602,8 +626,8 @@
         "#shorts",
         "#vermeer"
       ],
-      "retention_pct": 37.9,
-      "avg_seconds": 20,
+      "retention_pct": 45.6,
+      "avg_seconds": 25,
       "subs_gained": 0
     },
     {
@@ -746,15 +770,72 @@
       "retention_pct": 49.4,
       "avg_seconds": 26,
       "subs_gained": 0
+    },
+    {
+      "id": "SfOdmcsKZwg",
+      "title": "Stubby : le chien errant devenu sergent et héros de la Première Guerre mondiale",
+      "published": "2026-12-20",
+      "views": 7,
+      "likes": 0,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animaux",
+        "#guerre",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#shorts",
+        "#stubby"
+      ],
+      "retention_pct": 8.8,
+      "avg_seconds": 4,
+      "subs_gained": 0
     }
   ],
   "recent": [
     {
+      "id": "Tb4RbmS0iEc",
+      "title": "Ton jeu de cartes mélangé n'a probablement JAMAIS existé 🤯",
+      "published": "2026-12-22",
+      "views": 149,
+      "likes": 0,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#cartes",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#maths",
+        "#minutemystere",
+        "#probabilites",
+        "#science",
+        "#shorts"
+      ]
+    },
+    {
+      "id": "_hSslb9zZJo",
+      "title": "Il saute sans parachute à 5 500 mètres… et se réveille vivant !",
+      "published": "2026-12-22",
+      "views": 752,
+      "likes": 15,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#aviation",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#secondeguerremondiale",
+        "#shorts"
+      ]
+    },
+    {
       "id": "zuDbcDx14GI",
       "title": "Pourquoi ton nez se bouche d'un côté à la fois",
       "published": "2026-12-21",
-      "views": 79,
-      "likes": 5,
+      "views": 300,
+      "likes": 13,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -771,7 +852,7 @@
       "id": "p7QYRxOQQ8g",
       "title": "Le faux géant de Cardiff : la statue qui a dupé toute l'Amérique en 1869",
       "published": "2026-12-21",
-      "views": 154,
+      "views": 162,
       "likes": 2,
       "comments": 0,
       "recent": true,
@@ -785,44 +866,7 @@
         "#mystere",
         "#shorts"
       ]
-    },
-    {
-      "id": "iBZ0QuSFN-U",
-      "title": "Et si la gravité était deux fois plus forte ? Ton corps n'y survivrait pas",
-      "published": "2026-12-20",
-      "views": 942,
-      "likes": 16,
-      "comments": 2,
-      "recent": true,
-      "hashtags": [
-        "#espace",
-        "#gravite",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#physique",
-        "#science",
-        "#shorts"
-      ]
-    },
-    {
-      "id": "SfOdmcsKZwg",
-      "title": "Stubby : le chien errant devenu sergent et héros de la Première Guerre mondiale",
-      "published": "2026-12-20",
-      "views": 5,
-      "likes": 0,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#animaux",
-        "#guerre",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#shorts",
-        "#stubby"
-      ]
     }
   ],
-  "total_views": 23582
+  "total_views": 24770
 }
