@@ -32,8 +32,8 @@ jobs:
         include:
           - channel: ""        # Minute Mystère (FR) jusqu'au 31/12/2026
             count: "2"
-          - channel: "town"    # Rico Cubik EN sur la même chaîne, à partir du 01/01/2027 : 1 histoire à 16h30 New York
-            count: "1"
+          - channel: "town"    # Rico Cubik EN sur la même chaîne, à partir du 01/01/2027 : 2 histoires (16h30 et 19h New York)
+            count: "2"
           - channel: "ville"   # Rico Cubik : 2 histoires par jour, 16h30 et 19h
             count: "2"
     env:

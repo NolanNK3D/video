@@ -43,9 +43,7 @@
       16.5,
       19
     ],
-    "publish_hours_town": [
-      16.5
-    ],
+    "publish_hours_town": [16.5, 19],
     "publish_tz_town": "America/New_York"
   },
   "mix": {
