@@ -13,7 +13,7 @@ const rounded = (w: number, h: number, d: number, r: number) => {
   return geoCache[k];
 };
 
-export const LookCtx = React.createContext<{opacity: number; metal: number}>({opacity: 1, metal: 0});
+export const LookCtx = React.createContext<{opacity: number; metal: number; glow?: boolean}>({opacity: 1, metal: 0});
 
 const Mat: React.FC<{color: string; emissive?: string}> = ({color, emissive}) => {
   const look = React.useContext(LookCtx);
@@ -202,6 +202,20 @@ const Face: React.FC<{expr: Expr; talk: number; blink: boolean; t: number}> = ({
   } else {
     mouth = <Arc r={expr === 'smug' ? 0.13 : 0.19} pos={[expr === 'smug' ? 0.06 : 0, -0.2, z]} />;
   }
+  const look = React.useContext(LookCtx);
+  if (look.glow)
+    // silhouette d'ombre : deux yeux rouges lumineux, pas de bouche
+    return (
+      <group>
+        {[-1, 1].map((side) => (
+          <mesh key={side} position={[side * 0.28, 0.08, z + 0.004]} scale={[1, blink ? 0.1 : 0.55, 1]}>
+            <circleGeometry args={[0.12, 20]} />
+            <meshBasicMaterial color="#ff1a1a" toneMapped={false} />
+          </mesh>
+        ))}
+        <pointLight position={[0, 0.1, z + 0.5]} intensity={3} distance={4} color="#ff2020" />
+      </group>
+    );
   return (
     <group>
       {[-1, 1].map((side) => (
@@ -394,6 +408,7 @@ const FX_COLORS: Partial<Record<Fx, [string, string, string, string]>> = {
   gold: ['#ffcc33', '#e0a400', '#ffd75e', '#c98f00'],
   ice: ['#bfe9ff', '#8fd3ff', '#e2f6ff', '#6cc4ff'],
   slime: ['#6be36b', '#3fbf3f', '#8cf28c', '#2fa02f'],
+  shadow: ['#060608', '#060608', '#0b0b0e', '#030304'], // silhouette noire : seuls les yeux restent visibles
 };
 
 /** Apparence modifiée par un effet (couleurs) ; le visage reste lisible. */
@@ -402,7 +417,7 @@ export const fxCast = (c: CastMember, fx?: Fx): CastMember => {
   return k ? {...c, shirt: k[0], pants: k[1], skin: k[2], hair: k[3]} : c;
 };
 
-export const fxLook = (fx?: Fx) => ({opacity: fx === 'ghost' ? 0.28 : fx === 'slime' ? 0.85 : 1, metal: fx === 'gold' ? 0.6 : 0});
+export const fxLook = (fx?: Fx) => ({opacity: fx === 'ghost' ? 0.28 : fx === 'slime' ? 0.85 : 1, metal: fx === 'gold' ? 0.6 : 0, glow: fx === 'shadow'});
 
 /** Décalage de pose pour un effet (vol). */
 export const fxPose = (pose: Pose, fx: Fx | undefined, t: number): Pose =>

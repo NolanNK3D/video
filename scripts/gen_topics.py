@@ -27,7 +27,7 @@ SCHEMA = {
                 "type": "object",
                 "properties": {
                     "sujet": {"type": "string", "description": "Sujet précis et intrigant, 4 à 14 mots"},
-                    "type": {"type": "string", "enum": ["ville"] if CHANNEL in ("ville", "town") else ["explication", "histoire"]},
+                    "type": {"type": "string", "enum": ["ville"] if CHANNEL in ("ville", "town", "nuit") else ["explication", "histoire"]},
                     "score": {"type": "integer", "description": "Potentiel viral de 1 à 10, noté SÉVÈREMENT"},
                 },
                 "required": ["sujet", "type", "score"],
@@ -126,6 +126,21 @@ Règles :
 
 
 # Titres des concurrents (top 30) : un sujet trop proche est rejeté (pas de copie).
+PROMPT_NUIT = """Propose {count} histoires d'horreur pour des YouTube Shorts français en 3D (chaîne « Minuit 3D »,
+public 13-25 ans, mois en cours : {month}). Chaque histoire sera une SÉRIE DE 3 ÉPISODES racontés en « tu », où les
+spectateurs votent la suite en commentaire (A ou B).
+Chaque sujet = le TITRE de la série, 4 à 10 mots, qui glace et intrigue en une seconde. Formats qui marchent :
+- une RÈGLE à ne pas enfreindre : « Ne réponds jamais si on frappe trois fois… », « Si ta mère t'appelle après minuit, raccroche » ;
+- un DÉTAIL IMPOSSIBLE : « Ton reflet a cligné des yeux avant toi », « Il y a une porte de trop dans ta maison » ;
+- une SITUATION du quotidien qui dérape : « Le dernier bus ne s'arrête jamais à ton arrêt », « Ton baby-sitting finit à 3h13 » ;
+- un MESSAGE / APPEL : « Tu reçois un SMS de ton propre numéro », « 1 appel manqué : toi ».
+Règles : lieux du quotidien (maison, couloir, école la nuit, forêt, rue, magasin, parc) ; peur psychologique, jamais
+gore ni violence ; pas de personnes réelles, pas de faits divers réels, pas de marques, pas de copie de creepypastas
+connues ; chaque sujet totalement différent des autres (lieu, menace, mécanique).
+type = "ville" pour tous. Évite ces sujets déjà faits :
+{existing}
+"""
+
 COMPETITORS = [
     "tout le monde peut voir tes mensonges", "combien de personnes vous aiment", "voir la veritable ombre de chacun",
     "ton nombre indique ta force", "emprunter le talent des autres", "traverser n'importe quoi",
@@ -176,6 +191,53 @@ def too_close(s: str, others) -> str | None:
     return None
 
 
+def series_topics(rows: list[dict], existing: str, n: int, model: str, todo: int) -> None:
+    """Minuit 3D : n séries de 3 épisodes, entrelacées 2 par 2 (épisode 1 de A et B le même jour, puis 2, puis 3)
+    pour laisser une journée de vote en commentaire entre deux épisodes."""
+    ep_re = re.compile(r"\s*\((?:é|e)pisode\s*\d\)\s*$", re.I)
+    done = {norm(ep_re.sub("", r["sujet"])) for r in rows}
+    prompt = PROMPT_NUIT.format(count=n * 3, existing="\n".join(sorted({"- " + ep_re.sub("", r["sujet"]) for r in rows[-300:]}))
+                                or "- (aucun)", month=["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
+                                "septembre", "octobre", "novembre", "décembre"][__import__("datetime").date.today().month - 1])
+    prompt += ("\nNOTE chaque sujet (champ score, 1 à 10) comme un producteur exigeant : 10 = des millions de vues "
+               "(compris en 1 seconde, frisson immédiat, envie de voir la suite) ; sois sévère.\n")
+    st = load_stats()
+    if st.get("top"):
+        prompt += ("\nSéries qui ont LE MIEUX marché sur la chaîne :\n" + "\n".join(f"- {t}" for t in st["top"])
+                   + "\nCelles qui ont le MOINS marché :\n" + "\n".join(f"- {t}" for t in st["flop"]) + "\n")
+    log(f"{todo} épisode(s) à faire : demande de {n} nouvelles séries à Claude")
+    p = subprocess.run([claude_bin(), "-p", "--output-format", "json", "--json-schema", json.dumps(SCHEMA),
+                        "--model", model, "--system-prompt-file", str(SCRIPTS / "prompt_system.md"),
+                        "--tools", "", "--strict-mcp-config", "--setting-sources", "project",
+                        "--no-session-persistence"],
+                       input=prompt, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
+    try:
+        data = json.loads(p.stdout)
+        if data.get("is_error"):
+            raise ValueError(data.get("result"))
+        topics = sorted(data["structured_output"]["topics"], key=lambda x: -int(x.get("score") or 0))
+        log("Tournoi : " + " | ".join(f"{x.get('score')}/10 {x.get('sujet', '')[:40]}" for x in topics[:6]) + " …")
+    except Exception as e:
+        fail(f"génération des sujets impossible (code {p.returncode}) : {e} {p.stderr[-300:]}")
+    picked: list[str] = []
+    for t in topics:
+        s = " ".join(t.get("sujet", "").split()).rstrip(" .")
+        if s and norm(s) not in done and not any(too_close(s, [x]) for x in picked):
+            picked.append(s)
+            done.add(norm(s))
+        if len(picked) >= n:
+            break
+    picked = picked[: len(picked) // 2 * 2] or picked
+    for i in range(0, len(picked), 2):
+        pair = picked[i:i + 2]
+        for ep in (1, 2, 3):
+            for s in pair:
+                rows.append({"sujet": f"{s} (Épisode {ep})", "type": "ville", "statut": "à faire"})
+        log("  + séries : " + " / ".join(pair))
+    save(rows)
+    emit({"ok": True, "added": len(picked) * 3, "todo": todo + len(picked) * 3})
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--min", type=int, default=6)
@@ -190,6 +252,8 @@ def main() -> None:
         return
 
     existing = "\n".join(f"- {r['sujet']}" for r in rows[-300:]) or "- (aucun)"
+    if CHANNEL == "nuit":
+        return series_topics(rows, existing, max(2, args.count // 3 // 2 * 2), args.model, todo)
     prompt = (PROMPT_VILLE if CHANNEL in ("ville", "town") else PROMPT).format(
         count=args.count * 3, existing=existing,
         month=["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",

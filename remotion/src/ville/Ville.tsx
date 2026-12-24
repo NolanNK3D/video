@@ -149,24 +149,62 @@ const Label: React.FC<{text: string; color?: string; x: number; y: number; pop: 
   </div>
 );
 
-const TitleBanner: React.FC<{text: string}> = ({text}) => (
+const TitleBanner: React.FC<{text: string; horror?: boolean}> = ({text, horror}) => (
   <div style={{position: 'absolute', top: 270, left: 60, right: 150, textAlign: 'center'}}>
     <span
       style={{
         fontFamily: FONT,
         fontSize: text.length > 40 ? 74 : 86,
         lineHeight: 1.1,
-        color: 'white',
+        color: horror ? '#f2eee6' : 'white',
         textTransform: 'uppercase',
-        WebkitTextStroke: `14px ${INK}`,
+        WebkitTextStroke: `14px ${horror ? '#000' : INK}`,
         paintOrder: 'stroke fill',
-        textShadow: `0 8px 0 ${INK}`,
+        textShadow: horror ? '0 0 26px rgba(255,20,20,0.75), 0 8px 0 #000' : `0 8px 0 ${INK}`,
       }}
     >
       {text}
     </span>
   </div>
 );
+
+/** Grain + lignes VHS + horodatage (format Minuit 3D). */
+const Vhs: React.FC<{frame: number}> = ({frame}) => {
+  const seed = frame % 7;
+  const glitch = frame % 97 < 3;
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <svg width={W} height={H} style={{position: 'absolute', opacity: 0.16, mixBlendMode: 'screen'}}>
+        <filter id={`g${seed}`}>
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={seed} />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <rect width={W} height={H} filter={`url(#g${seed})`} />
+      </svg>
+      <AbsoluteFill style={{background: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.22) 0px, rgba(0,0,0,0.22) 2px, rgba(0,0,0,0) 3px, rgba(0,0,0,0) 6px)'}} />
+      {glitch ? <div style={{position: 'absolute', left: 0, right: 0, top: (frame * 53) % H, height: 60, background: 'rgba(255,255,255,0.08)', transform: 'translateX(14px)'}} /> : null}
+      <div style={{position: 'absolute', left: 70, bottom: 330, fontFamily: 'monospace', fontSize: 40, color: 'rgba(255,255,255,0.7)', letterSpacing: 2}}>
+        {frame % 60 < 30 ? '● REC' : '  REC'}  03:{String(13 + Math.floor(frame / 1800)).padStart(2, '0')}:{String(Math.floor(frame / 30) % 60).padStart(2, '0')}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** Carte de vote à la fin d'un épisode : « A ou B ? Réponds en commentaire ». */
+const ChoiceCard: React.FC<{choices?: string[]; pop: number}> = ({choices, pop}) => {
+  if (!choices || choices.length < 2) return null;
+  return (
+    <div style={{position: 'absolute', top: 330, left: 70, right: 150, transform: `scale(${pop})`, transformOrigin: '50% 0%', display: 'flex', flexDirection: 'column', gap: 26, alignItems: 'center'}}>
+      <div style={{fontFamily: FONT, fontSize: 72, color: '#ff2b2b', textShadow: '0 0 20px rgba(255,0,0,0.7), 0 6px 0 #000', WebkitTextStroke: '10px #000', paintOrder: 'stroke fill'}}>TU CHOISIS 👇</div>
+      {choices.slice(0, 2).map((c, i) => (
+        <div key={i} style={{fontFamily: 'Montserrat, sans-serif', fontWeight: 900, fontSize: 50, color: 'white', background: 'rgba(10,10,14,0.88)', border: `5px solid ${i ? '#3b8bff' : '#ff2b2b'}`, borderRadius: 26, padding: '18px 30px', width: '100%', textAlign: 'center', lineHeight: 1.15}}>
+          <span style={{color: i ? '#3b8bff' : '#ff2b2b'}}>{i ? 'B' : 'A'}</span> · {c}
+        </div>
+      ))}
+      <div style={{fontFamily: 'Montserrat, sans-serif', fontWeight: 900, fontSize: 44, color: '#f4f1ea', textShadow: '0 4px 0 #000'}}>Écris A ou B en commentaire</div>
+    </div>
+  );
+};
 
 export const Ville: React.FC<VideoProps> = (props) => {
   useFonts(['400 80px Anton', '900 80px Montserrat']);
@@ -198,23 +236,40 @@ export const Ville: React.FC<VideoProps> = (props) => {
   const speaking = props.words.some((w) => tl.t >= w.start && tl.t <= w.end);
   const talk = speaking ? 0.4 + 0.6 * Math.abs(Math.sin(tl.t * 22)) : 0;
   const narrator = data?.cast[0]?.id;
-  const night = stage?.time === 'night';
-  const sky = SKY[stage?.time ?? 'day'] ?? SKY.day;
+  const horror = !!(props.script as unknown as {horreur?: boolean}).horreur;
+  const night = horror || stage?.time === 'night';
+  const sky = horror ? '#04050a' : SKY[stage?.time ?? 'day'] ?? SKY.day;
   const indoor = stage ? isIndoor(stage.place) : false;
+  // lampe torche qui vacille (bruit pseudo-aléatoire par image, coupures brèves)
+  const fl = Math.sin(tl.frame * 0.9) * Math.sin(tl.frame * 2.3 + 1) * Math.sin(tl.frame * 0.37);
+  const torch = (tl.frame % 173 < 4 || tl.frame % 311 < 2 ? 0.15 : 1) * (0.85 + 0.15 * fl);
+  const hand = horror ? 0.06 : 0; // caméra portée
 
   return (
     <AbsoluteFill style={{background: sky, overflow: 'hidden'}}>
       {stage ? (
         <ThreeCanvas width={W} height={H} shadows gl={{antialias: true}} camera={{fov: FOV, position: [0, 6, 20]}}>
           <color attach="background" args={[sky]} />
-          {indoor ? null : <fog attach="fog" args={[sky, 90, 260]} />}
-          <CameraRig cam={cam} shake={shake} />
-          <hemisphereLight args={[night ? '#5b6fb5' : '#ffffff', night ? '#1a1a2e' : '#7aa85a', night ? 0.9 : 1.6]} />
-          <ambientLight intensity={night ? 0.35 : 0.55} />
+          {horror ? <fog attach="fog" args={[sky, 16, 95]} /> : indoor ? null : <fog attach="fog" args={[sky, 90, 260]} />}
+          <CameraRig cam={cam} shake={shake + hand * Math.sin(tl.t * 1.7)} />
+          <hemisphereLight args={[horror ? '#2a3550' : night ? '#5b6fb5' : '#ffffff', horror ? '#000000' : night ? '#1a1a2e' : '#7aa85a', horror ? 0.55 : night ? 0.9 : 1.6]} />
+          <ambientLight intensity={horror ? 0.06 : night ? 0.35 : 0.55} />
+          {horror ? (
+            <spotLight
+              position={[cam.pos.x + 1.2, cam.pos.y - 0.6, cam.pos.z]}
+              target-position={[cam.target.x, cam.target.y, cam.target.z]}
+              angle={0.42}
+              penumbra={0.55}
+              decay={0.7}
+              distance={70}
+              intensity={14 * torch}
+              color="#fff1cf"
+            />
+          ) : null}
           <directionalLight
             position={[18, 36, 22]}
-            intensity={night ? 0.6 : stage.time === 'sunset' ? 2.2 : 2.8}
-            color={stage.time === 'sunset' ? '#ffc48a' : '#ffffff'}
+            intensity={horror ? 0.45 : night ? 0.6 : stage.time === 'sunset' ? 2.2 : 2.8}
+            color={horror ? '#7f95c8' : stage.time === 'sunset' ? '#ffc48a' : '#ffffff'}
             castShadow
             shadow-mapSize-width={1024}
             shadow-mapSize-height={1024}
@@ -225,7 +280,7 @@ export const Ville: React.FC<VideoProps> = (props) => {
             shadow-camera-far={120}
             shadow-bias={-0.0005}
           />
-          <PlaceView place={stage.place} seed={seed} night={night} />
+          <PlaceView place={stage.place} seed={seed} night={night} dark={horror} />
           {placed.map((p, i) => {
             const pose = fxPose(poseFor(p.actor.action, segT, segDur, i * 1.7), p.actor.fx, segT);
             const blink = (tl.frame + i * 23) % 97 < 3;
@@ -252,7 +307,7 @@ export const Ville: React.FC<VideoProps> = (props) => {
       {(() => {
         const labs = placed
           .map((p, i) => {
-            if (!p.actor.label) return null;
+            if (!p.actor.label || (horror && tl.seg.index === props.segments.length - 1)) return null; // pas d'étiquette sous la carte de vote
             const pose = fxPose(poseFor(p.actor.action, segT, segDur, i * 1.7), p.actor.fx, segT);
             const pt = project(cam, new THREE.Vector3(p.x + pose.dx * p.scale, (CHAR_HEIGHT + 0.5 + pose.y) * p.scale, pose.dz * p.scale));
             if (!pt.visible || pt.y < 380 || pt.x < 60 || pt.x > W - 60) return null;
@@ -274,8 +329,12 @@ export const Ville: React.FC<VideoProps> = (props) => {
         });
       })()}
 
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse 85% 70% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.38) 100%)'}} />
-      {isHook ? <TitleBanner text={props.script.title} /> : null}
+      <AbsoluteFill style={{background: horror
+        ? 'radial-gradient(ellipse 75% 60% at 50% 45%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.85) 100%)'
+        : 'radial-gradient(ellipse 85% 70% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.38) 100%)'}} />
+      {horror ? <Vhs frame={tl.frame} /> : null}
+      {isHook ? <TitleBanner text={props.script.title} horror={horror} /> : null}
+      {horror && !isHook && tl.seg.index === props.segments.length - 1 ? <ChoiceCard choices={(props.script as unknown as {choix?: string[]}).choix} pop={spring({frame: tl.segFrame - 4, fps: tl.fps, config: {damping: 12}})} /> : null}
       <div
         style={{
           position: 'absolute',
@@ -298,8 +357,8 @@ export const Ville: React.FC<VideoProps> = (props) => {
             fontFamily: 'Montserrat, sans-serif',
             fontWeight: 900,
             fontSize: 88,
-            color: '#ffd84a',
-            highlight: '#ffd84a',
+            color: horror ? '#f4f1ea' : '#ffd84a',
+            highlight: horror ? '#ff2b2b' : '#ffd84a',
             stroke: INK,
             uppercase: false,
             maxWords: 1,
@@ -307,7 +366,7 @@ export const Ville: React.FC<VideoProps> = (props) => {
           }}
         />
       </div>
-      <SceneFlash segFrame={tl.segFrame} color="#ffffff" isFirst={tl.seg.index === 0} />
+      <SceneFlash segFrame={tl.segFrame} color={horror ? '#000000' : '#ffffff'} isFirst={tl.seg.index === 0} />
       {props.audio ? <Audio src={staticFile(props.audio)} /> : null}
       {props.showSafeZones ? <SafeZones /> : null}
     </AbsoluteFill>

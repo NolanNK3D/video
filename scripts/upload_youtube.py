@@ -36,11 +36,14 @@ RETRIABLE_STATUS = {500, 502, 503, 504}
 CHANNEL_TAGS = {"": ["#shorts", "#minutemystere", "#lesavaistu", "#histoirevraie"],
                 "town": ["#inthistown", "#story", "#roblox", "#animation", "#storytime", "#fyp", "#ricocubik"],
                 "ville": ["#danscetteville", "#histoire", "#roblox", "#animation", "#storytime", "#pourtoi", "#fyp",
-                          "#ricocubik"]}
+                          "#ricocubik"],
+                "nuit": ["#histoirequifaitpeur", "#horreur", "#creepy", "#animation", "#storytime", "#pourtoi", "#fyp",
+                         "#minuit3d"]}
 # musiques de assets/music/ville : Kevin MacLeod, licence CC BY 4.0 (crédit obligatoire)
 MUSIC_CREDIT = {"town": "Music: Kevin MacLeod (incompetech.com), licensed under CC BY 4.0",
                 "ville": "Musique : Kevin MacLeod (incompetech.com), licence CC BY 4.0",
-                "": "Musique : Kevin MacLeod (incompetech.com), licence CC BY 4.0"}
+                "": "Musique : Kevin MacLeod (incompetech.com), licence CC BY 4.0",
+                "nuit": "Musique : Kevin MacLeod (incompetech.com), licence CC BY 4.0"}
 
 
 def publish_at() -> str | None:

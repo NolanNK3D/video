@@ -19,7 +19,7 @@ import sys
 import time
 from pathlib import Path
 
-from common import LANG, ROOT, SCRIPTS, emit, fail, load_stats, log, read_json, slugify, write_json
+from common import CHANNEL, LANG, ROOT, SCRIPTS, emit, fail, load_stats, log, read_json, slugify, write_json
 
 
 def claude_bin() -> str:
@@ -43,6 +43,10 @@ def ask_claude(prompt: str, schema: dict, model: str, system_file: Path, cwd: Pa
     return p.returncode, p.stdout, p.stderr
 
 
+def scenes_all(d: dict) -> list:
+    return [d.get("ville", {}).get("hook_stage", {})] + [s.get("stage", {}) for s in d.get("scenes", [])]
+
+
 def validate_ville(stdout: str, sujet: str = "") -> dict:
     """Contrôles du format « Dans cette ville » (le schéma JSON fait déjà l'essentiel)."""
     from validate_script import extract
@@ -61,8 +65,13 @@ def validate_ville(stdout: str, sujet: str = "") -> dict:
             errs.append(f"{c.get('id')} est un garçon : hairStyle short, spiky, cap ou bald (pas {h})")
         if c.get("id") == "rico" and g != "garçon":
             errs.append("rico est un garçon")
-    if "rico" not in cast:
-        errs.append("le casting doit commencer par la mascotte rico")
+    hero = "toi" if NUIT else "rico"
+    if hero not in cast:
+        errs.append(f"le casting doit commencer par le héros {hero}")
+    if NUIT and not any(a.get("fx") in ("shadow", "ghost") for sc in scenes_all(d) for a in sc.get("actors", [])):
+        errs.append("la menace (fx shadow ou ghost) doit apparaître au moins une fois")
+    if NUIT and EP_NEED_CHOICE.get("on") and len([c for c in d.get("choix") or [] if c.strip()]) != 2:
+        errs.append("choix : exactement 2 options courtes (A et B) pour la suite")
     scenes = d.get("scenes", [])
     if not 8 <= len(scenes) <= 15:
         errs.append(f"{len(scenes)} scènes (attendu 9 à 13)")
@@ -78,16 +87,110 @@ def validate_ville(stdout: str, sujet: str = "") -> dict:
             errs.append(f"scène {i} : aucun personnage")
         for a in st.get("actors", []):
             a["scale"] = max(0.3, min(3.0, float(a.get("scale") or 1)))
-    compteur = bool(sujet) and not sujet.lower().startswith(("dans cette ville", "in this town"))  # titre libre
+    compteur = NUIT or (bool(sujet) and not sujet.lower().startswith(("dans cette ville", "in this town")))  # titre libre
     start = "in this town" if LANG == "en" else "dans cette ville"
     if not compteur and not d.get("title", "").lower().startswith(start):
         errs.append(f"le titre doit commencer par « {start.capitalize()}, »")
     if errs:
         return {"ok": False, "errors": errs, "script": d}
     d["type"] = "ville"
+    if NUIT:
+        d["horreur"] = True
+        if not EP_NEED_CHOICE.get("on"):
+            d.pop("choix", None)
     if compteur and not sujet[:1].isdigit():  # titre libre choisi exprès (format du top 30) : on le garde tel quel
         d["title"] = sujet.rstrip(" .")
     return {"ok": True, "script": d, "title": d["title"], "words": words}
+
+
+NUIT = CHANNEL == "nuit"  # Minuit 3D : horreur en séries de 3 épisodes, la suite est votée en commentaire
+EP_RE = re.compile(r"\s*\((?:é|e)pisode\s*([123])\)\s*$", re.I)
+EP_NEED_CHOICE: dict = {}
+
+NUIT_EP = {
+    1: """
+## ÉPISODE 1 (sur 3)
+- Pose la situation et la règle, fais monter la peur, puis ARRÊTE-TOI sur un DILEMME au pire moment.
+- Avant-dernière scène : le dilemme (« La poignée tourne. Tu as deux secondes. »).
+- Dernière scène : « Tu ouvres… ou tu te caches ? Écris A ou B en commentaire. » (adapte aux deux options).
+- choix = les 2 options, courtes (3 à 6 mots chacune, à l'infinitif ou en « tu ») : A en premier, B en second.
+  Les deux options doivent être tentantes et mener à des suites très différentes.
+""",
+    2: """
+## ÉPISODE 2 (sur 3)
+Voici l'épisode 1 (JSON) :
+{prev}
+Les spectateurs ont VOTÉ : {vote}
+- title = le sujet tel quel avec « (Épisode 2) ». hook = « Vous avez choisi : » + l'option gagnante, en une phrase choc.
+- REPRENDS À L'IDENTIQUE ville.cast de l'épisode 1 (mêmes id, couleurs, menace identique) et le même lieu au départ.
+- Raconte ce qui arrive AVEC ce choix : une conséquence surprenante, la menace se rapproche, on découvre un indice sur
+  ce qu'elle est. Puis un NOUVEAU dilemme encore plus fort.
+- Dernière scène : la question A ou B en commentaire. choix = les 2 nouvelles options (3 à 6 mots).
+- L'épisode doit se comprendre même sans avoir vu l'épisode 1 (un rappel en une phrase).
+""",
+    3: """
+## ÉPISODE 3 (FIN)
+Voici les épisodes précédents (JSON) :
+{prev}
+Les spectateurs ont VOTÉ : {vote}
+- title = le sujet tel quel avec « (Épisode 3) ». hook = « Vous avez choisi : » + l'option gagnante, en une phrase choc.
+- REPRENDS À L'IDENTIQUE ville.cast des épisodes précédents.
+- Raconte la FIN avec ce choix : la vérité sur la menace, et un TWIST final glaçant mais logique, qui donne envie de
+  revoir l'épisode 1 (un détail du début prend tout son sens). Dernière phrase courte qui fait frissonner.
+- Pas de choix A/B dans cet épisode (laisse choix vide) : la dernière phrase est la chute.
+""",
+}
+
+CRITIC_NUIT = """Tu es le meilleur script doctor de Shorts d'horreur (chaînes d'histoires qui font peur à 10 millions de vues).
+Voici un script pour la chaîne Minuit 3D. Rends-le TERRIFIANT, sans changer le sujet, l'épisode ni le format JSON :
+1. HOOK glaçant en moins de 3 secondes (une règle, un détail impossible, un message), au présent, en « tu ».
+2. Chaque phrase fait monter l'angoisse d'un cran ; supprime tout ce qui est descriptif, mou ou répété.
+3. Détails sensoriels concrets (un bruit, une lumière, un souffle) ; la menace se montre peu, puis plus près.
+4. Fin : dilemme A/B fort (épisodes 1 et 2, champ choix gardé) ou twist final glaçant et logique (épisode 3).
+5. Cohérence totale (même héros « toi », même menace, la règle ne change pas) et tout public (pas de gore).
+6. LONGUEUR STRICTE : 115 à 135 mots au total (hook + voix off), 9 à 13 scènes. COMPTE les mots : au-delà de 135,
+   la vidéo est refusée. Garde tel quel ce qui est déjà excellent.
+Renvoie le script final complet.
+
+SCRIPT ACTUEL :
+"""
+
+
+def nuit_schema(schema: dict, choice: bool) -> dict:
+    """Schéma Rico + décors/effets d'horreur + champ choix (A/B)."""
+    import copy
+    sc = copy.deepcopy(schema)
+
+    def walk(o):
+        if isinstance(o, dict):
+            e = o.get("enum")
+            if isinstance(e, list) and "street" in e:
+                o["enum"] = e + [x for x in ("forest", "corridor") if x not in e]
+            if isinstance(e, list) and "ghost" in e:
+                o["enum"] = e + (["shadow"] if "shadow" not in e else [])
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(sc)
+    sc["properties"]["choix"] = {"type": "array", "items": {"type": "string"},
+                                 "description": "Les 2 options du vote en commentaire (A puis B), 3 à 6 mots chacune"
+                                 + ("" if choice else " ; LAISSE VIDE pour l'épisode 3")}
+    if choice:
+        sc.setdefault("required", []).append("choix")
+    return sc
+
+
+def series_vote(prev_title: str) -> str:
+    """Option gagnante du vote (commentaires A/B) de l'épisode précédent ; A par défaut."""
+    try:
+        sys.path.insert(0, str(SCRIPTS))
+        from votes import winner
+        return winner(prev_title)
+    except Exception as e:
+        log(f"  vote illisible ({e}) : option A par défaut")
+        return "A"
 
 
 SERIES = ROOT / "series"  # partie 1 des séries, gardée dans le dépôt pour écrire la partie 2 (même le lendemain)
@@ -152,7 +255,7 @@ SCRIPT ACTUEL :
 
 def polish(script: dict, schema: dict, ville: bool, sujet: str, model: str, out: Path, timeout: int, note: str = "") -> dict:
     """Passe de relecture par un « script doctor » ; garde l'original si la version améliorée est invalide."""
-    prompt = (CRITIC_VILLE if ville else CRITIC_MM) + json.dumps(script, ensure_ascii=False, indent=1) + note
+    prompt = (CRITIC_NUIT if NUIT else CRITIC_VILLE if ville else CRITIC_MM) + json.dumps(script, ensure_ascii=False, indent=1) + note
     if ville and LANG == "en":
         prompt = "The script is for the ENGLISH channel: keep everything in natural American English.\n\n" + prompt
     t0 = time.time()
@@ -201,11 +304,35 @@ def main() -> None:
     model = args.model or cfg.get("model") or "sonnet"
     ville = args.type == "ville"
     schema = read_json(SCRIPTS / ("script_schema_ville.json" if ville else "script_schema.json"))
-    base = (SCRIPTS / ("prompt_ville.md" if ville else "prompt_script.md")).read_text(encoding="utf-8-sig")
+    base = (SCRIPTS / ("prompt_nuit.md" if NUIT else "prompt_ville.md" if ville else "prompt_script.md")).read_text(encoding="utf-8-sig")
     if ville and LANG == "en":
         base = (SCRIPTS / "prompt_ville_en.md").read_text(encoding="utf-8-sig") + base
     base = base.replace("{{SUJET}}", args.sujet).replace("{{TYPE}}", args.type)
-    part_m = PART_RE.search(args.sujet) if ville else None
+    ep_m = EP_RE.search(args.sujet) if NUIT else None
+    ep = int(ep_m.group(1)) if ep_m else 0
+    ep_file = SERIES / ("nuit-" + slugify(EP_RE.sub("", args.sujet)) + ".json") if ep else None
+    if ep:
+        schema = nuit_schema(schema, ep < 3)
+        EP_NEED_CHOICE["on"] = ep < 3
+        hist = json.loads(ep_file.read_text(encoding="utf-8")) if ep_file.exists() else {"episodes": []}
+        prev = [e for e in hist["episodes"] if e.get("ep", 0) < ep]
+        if ep > 1 and prev:
+            last = prev[-1]
+            letter = series_vote(last.get("title", ""))
+            opts = last.get("choix") or []
+            pick = opts[1] if letter == "B" and len(opts) > 1 else (opts[0] if opts else "")
+            log(f"  vote de l'épisode {ep - 1} : {letter} ({pick})")
+            base += NUIT_EP[ep].replace("{prev}", json.dumps([{k: e.get(k) for k in ("title", "hook", "scenes", "ville", "choix")}
+                                                               for e in prev], ensure_ascii=False)[:14000]).replace(
+                "{vote}", f"option {letter} : « {pick} »")
+        elif ep < 3:
+            if ep == 2:
+                log("  épisode 1 introuvable : l'épisode 2 est écrit comme un début de série")
+            base += NUIT_EP[1]
+        else:  # épisode 3 sans les précédents : histoire complète qui se suffit à elle-même
+            log("  épisodes précédents introuvables : l'épisode 3 devient une histoire complète")
+            base += "\n## HISTOIRE COMPLÈTE\nRaconte une histoire complète avec un twist final glaçant. Pas de choix A/B.\n"
+    part_m = PART_RE.search(args.sujet) if ville and not NUIT else None
     part = int(part_m.group(1)) if part_m else 0
     series_file = SERIES / (slugify(PART_RE.sub("", args.sujet)) + ".json") if part else None
     if part == 1:
@@ -251,10 +378,19 @@ def main() -> None:
                                "la partie 2 ! », PAS de résolution ni de « Ah non hein ! » (point 5 et 6 ne s'appliquent pas).",
                             2: "\n\nIMPORTANT : c'est la PARTIE 2 d'une série : garde le rappel du début, le casting "
                                "identique et le « (Partie 2) » du titre."}.get(part, "")
+                    if ep:
+                        note = (f"\n\nIMPORTANT : c'est l'ÉPISODE {ep} sur 3, garde « (Épisode {ep}) » dans le titre, le casting "
+                                + ("et le champ choix (2 options A/B), avec la question A ou B en dernière scène."
+                                   if ep < 3 else "identique, et termine sur le twist final (choix vide)."))
                     res["script"] = polish(res["script"], schema, True, args.sujet, cfg.get("critic_model") or model,
                                            out, args.timeout, note)
                     res["title"] = res["script"].get("title", res["title"])
                 write_json(script_path, res["script"])
+                if ep:
+                    SERIES.mkdir(exist_ok=True)
+                    hist = json.loads(ep_file.read_text(encoding="utf-8")) if ep_file.exists() else {"episodes": []}
+                    hist["episodes"] = [e for e in hist["episodes"] if e.get("ep") != ep] + [{"ep": ep, **res["script"]}]
+                    write_json(ep_file, hist)
                 if part == 1:
                     SERIES.mkdir(exist_ok=True)
                     write_json(series_file, res["script"])

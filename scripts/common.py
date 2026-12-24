@@ -23,7 +23,7 @@ TIKTOK = OUTPUT / "a_poster_tiktok"
 MUSIC = ROOT / "assets" / "music"
 SECRETS = ROOT / "secrets"
 CHANNEL = os.environ.get("VF_CHANNEL", "").strip()  # "" = Minute Mystère, "ville" = Rico Cubik FR, "town" = Rico Cubik EN
-RICO = CHANNEL in ("ville", "town")  # chaînes au format Rico (3D en blocs)
+RICO = CHANNEL in ("ville", "town", "nuit")  # chaînes au format Rico (3D en blocs) ; nuit = Minuit 3D (horreur)
 LANG = "en" if CHANNEL == "town" else "fr"
 SUJETS_CSV = Path(os.environ.get("VF_SUJETS_CSV") or ROOT / (f"sujets_{CHANNEL}.csv" if CHANNEL else "sujets.csv"))  # surcharge pour les tests
 REMOTION = ROOT / "remotion"

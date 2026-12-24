@@ -139,6 +139,11 @@ class GeminiEngine:
                 "surprise on the twists, a tiny pause before each punchline. "
                 "Do not read these instructions, only the text.\n\nText:\n")
 
+    STYLE_NUIT = ("Lis le texte ci-dessous en français comme un conteur d'histoires d'horreur : voix grave, basse et "
+                  "posée, presque un murmure, rythme lent qui fait monter l'angoisse, longues pauses avant les phrases "
+                  "qui font peur, ton calme et inquiétant (jamais joyeux). "
+                  "Ne lis pas cette consigne, lis seulement le texte.\n\nTexte :\n")
+
     def __init__(self, speed: float, voice: str | None = None):
         self.key = os.environ.get("GEMINI_API_KEY", "").strip()
         if not self.key:
@@ -147,13 +152,13 @@ class GeminiEngine:
         self.voice = voice or "Puck"
         locked = cfg.get(f"gemini_models_{CHANNEL}") if CHANNEL else None
         self.models = locked or ([m for m in [cfg.get("gemini_model")] if m] + self.MODELS)
-        self.tempo = float(cfg.get("gemini_tempo", 1.0))
+        self.tempo = float(cfg.get(f"gemini_tempo_{CHANNEL}", cfg.get("gemini_tempo", 1.0)))
         self.ffmpeg = ffmpeg_bin()
 
     def _call(self, model: str, text: str) -> bytes:
         import base64
         import json as _json
-        body = {"contents": [{"parts": [{"text": (self.STYLE_EN if LANG == "en" else self.STYLE) + text}]}],
+        body = {"contents": [{"parts": [{"text": (self.STYLE_NUIT if CHANNEL == "nuit" else self.STYLE_EN if LANG == "en" else self.STYLE) + text}]}],
                 "generationConfig": {"responseModalities": ["AUDIO"],
                                      "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": self.voice}}}}}
         req = urllib.request.Request(
@@ -306,7 +311,7 @@ def main() -> None:
 
     cfg = load_config()
     speed = args.speed or cfg.get("speed", 1.1)
-    voices = dict(cfg.get("voices", {}))
+    voices = {**cfg.get("voices", {}), **(cfg.get(f"voices_{CHANNEL}", {}) if CHANNEL else {})}
     if args.engine == "auto":
         # voix verrouillée par chaîne (ex. Rico : toujours Gemini/Puck, jamais de voix de secours)
         order = cfg.get(f"order_{CHANNEL}") if CHANNEL else None

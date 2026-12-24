@@ -353,9 +353,67 @@ const Stadium: React.FC<{seed: number; night: boolean}> = ({seed, night}) => {
   );
 };
 
+
+/** Forêt de nuit : troncs serrés, sapins en blocs, sol sombre (format Minuit 3D). */
+const Forest: React.FC<{seed: number}> = ({seed}) => {
+  const trees = useMemo(() => {
+    const r = rng(seed + 11);
+    const out: {p: V3; s: V3; c: string}[] = [];
+    for (let i = 0; i < 70; i++) {
+      const x = (r() - 0.5) * 120;
+      const z = -6 - r() * 110;
+      if (Math.abs(x) < 7 && z > -16) continue; // clairière autour des personnages
+      const h = 9 + r() * 10;
+      out.push({p: [x, h / 2, z], s: [1, h, 1], c: '#1d1712'});
+      out.push({p: [x, h * 0.55, z], s: [5.5, 3, 5.5], c: '#0f1f17'});
+      out.push({p: [x, h * 0.75, z], s: [4, 2.6, 4], c: '#112419'});
+      out.push({p: [x, h * 0.93, z], s: [2.4, 2.2, 2.4], c: '#13291c'});
+    }
+    return out;
+  }, [seed]);
+  const ground = useMemo(() => {
+    const r = rng(seed + 5);
+    return Array.from({length: 40}, () => ({p: [(r() - 0.5) * 40, 0.05, -r() * 40 + 8] as V3, s: [0.6 + r(), 0.1, 0.6 + r()] as V3, c: r() > 0.5 ? '#2a2418' : '#1f2a1a'}));
+  }, [seed]);
+  return (
+    <group>
+      <B s={[260, 0.2, 260]} p={[0, -0.1, -40]} c="#16190f" />
+      <Many items={ground} />
+      <Many items={trees} />
+      <B s={[0.5, 0.5, 0.5]} p={[-9, 1.4, -14]} c="#ff2020" e="#ff1010" shadow={false} />
+      <B s={[0.5, 0.5, 0.5]} p={[-8.2, 1.4, -14]} c="#ff2020" e="#ff1010" shadow={false} />
+    </group>
+  );
+};
+
+/** Couloir sans fin : portes, néons au plafond (format Minuit 3D). */
+const Corridor: React.FC<{seed: number}> = ({seed}) => {
+  const r = rng(seed + 3);
+  const doors = Array.from({length: 10}, (_, i) => i);
+  return (
+    <group>
+      <B s={[14, 0.2, 140]} p={[0, -0.1, -50]} c="#3a3530" />
+      <B s={[14, 0.3, 140]} p={[0, 10.2, -50]} c="#26231f" />
+      <B s={[0.4, 10.4, 140]} p={[-7, 5, -50]} c="#5a5446" />
+      <B s={[0.4, 10.4, 140]} p={[7, 5, -50]} c="#5a5446" />
+      {doors.map((i) => (
+        <group key={i}>
+          <B s={[0.2, 6.5, 3]} p={[i % 2 ? 6.8 : -6.8, 3.25, -8 - i * 11]} c={r() > 0.85 ? '#5a1010' : '#2e2419'} />
+          <B s={[0.3, 0.3, 0.3]} p={[i % 2 ? 6.6 : -6.6, 3.2, -7 - i * 11]} c="#b8a878" />
+        </group>
+      ))}
+      {doors.map((i) => (
+        <B key={`n${i}`} s={[3, 0.15, 0.6]} p={[0, 10, -4 - i * 12]} c="#dfe8d0" e={i % 3 === 1 ? undefined : '#cfe0c0'} shadow={false} />
+      ))}
+      <B s={[14, 10.4, 0.4]} p={[0, 5, -120]} c="#050505" />
+    </group>
+  );
+};
+
 export const SKY: Record<string, string> = {day: '#8fd3ff', sunset: '#ffb27a', night: '#14203f'};
 
-export const PlaceView: React.FC<{place: Place; seed: number; night: boolean}> = ({place, seed, night}) => {
+export const PlaceView: React.FC<{place: Place; seed: number; night: boolean; dark?: boolean}> = ({place, seed, night: n, dark}) => {
+  const night = n && !dark; // horreur : lampadaires et lampes éteints
   switch (place) {
     case 'park':
       return <Park seed={seed} night={night} />;
@@ -367,9 +425,13 @@ export const PlaceView: React.FC<{place: Place; seed: number; night: boolean}> =
       return <Shop seed={seed} />;
     case 'stadium':
       return <Stadium seed={seed} night={night} />;
+    case 'forest':
+      return <Forest seed={seed} />;
+    case 'corridor':
+      return <Corridor seed={seed} />;
     default:
       return <Street seed={seed} night={night} />;
   }
 };
 
-export const isIndoor = (p: Place) => p === 'classroom' || p === 'house' || p === 'shop';
+export const isIndoor = (p: Place) => p === 'classroom' || p === 'house' || p === 'shop' || p === 'corridor';

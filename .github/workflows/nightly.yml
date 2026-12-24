@@ -36,6 +36,8 @@ jobs:
             count: "2"
           - channel: "ville"   # Rico Cubik : 2 histoires par jour, 16h30 et 19h
             count: "2"
+          - channel: "nuit"    # Minuit 3D : horreur en séries de 3 épisodes votés en commentaire, 21h et 22h30
+            count: "2"
     env:
       VF_CHANNEL: ${{ matrix.channel }}
       VF_VIDEOS_PER_NIGHT: ${{ github.event.inputs.count || matrix.count }}
@@ -44,7 +46,7 @@ jobs:
       VF_RENDER_CONCURRENCY: "100%"
       VF_SKIP_IF_DONE_TODAY: ${{ github.event_name == 'schedule' && '1' || '' }}
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-      YOUTUBE_TOKEN_JSON: ${{ matrix.channel == 'ville' && (secrets.YOUTUBE_TOKEN_JSON_VILLE || secrets.YOUTUBE_TOKEN_RICO_CUBIK || 'absent') || secrets.YOUTUBE_TOKEN_JSON }}
+      YOUTUBE_TOKEN_JSON: ${{ matrix.channel == 'ville' && (secrets.YOUTUBE_TOKEN_JSON_VILLE || secrets.YOUTUBE_TOKEN_RICO_CUBIK || 'absent') || matrix.channel == 'nuit' && (secrets.YOUTUBE_TOKEN_JSON_NUIT || 'absent') || secrets.YOUTUBE_TOKEN_JSON }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI }}
       TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
       TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
@@ -57,6 +59,7 @@ jobs:
           # lancement manuel (.github/run-now) : « ville » = Rico Cubik FR, « town » = Rico Cubik EN, sinon Minute Mystère
           if [ "${{ github.event_name }}" = "push" ]; then
             want=""; grep -qi "ville" .github/run-now && want="ville"; grep -qi "town" .github/run-now && want="town"
+            grep -qi "nuit" .github/run-now && want="nuit"
             [ "$want" = "$VF_CHANNEL" ] || { echo "SKIP=1" >> "$GITHUB_ENV"; echo "Chaîne non demandée : rien à faire"; }
           fi
           # même chaîne YouTube : Minute Mystère FR jusqu'à fin 2026, puis Rico EN à partir de 2027
@@ -68,6 +71,9 @@ jobs:
           marker="last_batch${VF_CHANNEL:+_$VF_CHANNEL}.txt"
           if [ -n "$VF_SKIP_IF_DONE_TODAY" ] && [ "$(cat "$marker" 2>/dev/null)" = "$(date -u +%F)" ]; then
             echo "Lot du jour déjà fait"; echo "SKIP=1" >> "$GITHUB_ENV"
+          fi
+          if [ "$VF_CHANNEL" = "nuit" ] && [ "$YOUTUBE_TOKEN_JSON" = "absent" ]; then
+            echo "::notice::Secret YOUTUBE_TOKEN_JSON_NUIT absent : chaîne Minuit 3D ignorée"; echo "SKIP=1" >> "$GITHUB_ENV"
           fi
           if [ "$VF_CHANNEL" = "ville" ] && [ "$YOUTUBE_TOKEN_JSON" = "absent" ]; then
             echo "::notice::Secret YOUTUBE_TOKEN_RICO_CUBIK absent : chaîne Rico Cubik ignorée"; echo "SKIP=1" >> "$GITHUB_ENV"
@@ -124,9 +130,15 @@ jobs:
           case "$VF_CHANNEL" in
             ville) want_id=UC0HasW8NVNtpcRZLy6WFwug ;;  # Rico Cubik (FR)
             town)  want_id=UCvfaamU06ra0ndvsGRwopRw ;;  # Rico Cubik EN (ex-Minute Mystère)
+            nuit)  want_id="" ;;                         # Minuit 3D : toute chaîne SAUF les deux autres
             *)     want_id=UCvfaamU06ra0ndvsGRwopRw ;;
           esac
-          echo "$out" | grep -q "\"$want_id\"" || { echo "::error::le jeton ne correspond pas à la chaîne $VF_CHANNEL"; exit 1; }
+          if [ -z "$want_id" ]; then
+            if echo "$out" | grep -qE "UC0HasW8NVNtpcRZLy6WFwug|UCvfaamU06ra0ndvsGRwopRw"; then echo "::error::le jeton Minuit 3D pointe vers une autre chaîne"; exit 1; fi
+            echo "$out" | grep -q '"ok": true' || { echo "::error::jeton Minuit 3D invalide"; exit 1; }
+          else
+            echo "$out" | grep -q "\"$want_id\"" || { echo "::error::le jeton ne correspond pas à la chaîne $VF_CHANNEL"; exit 1; }
+          fi
 
       - name: Générer et publier
         if: env.SKIP != '1'

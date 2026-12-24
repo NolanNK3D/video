@@ -42,9 +42,9 @@ export type Actor = {
   fx?: Fx; // effet visuel : en or, en glace, en slime, transparent, en train de voler
 };
 
-export type Fx = 'none' | 'gold' | 'ice' | 'slime' | 'ghost' | 'fly';
+export type Fx = 'none' | 'gold' | 'ice' | 'slime' | 'ghost' | 'fly' | 'shadow';
 
-export type Place = 'street' | 'park' | 'classroom' | 'house' | 'shop' | 'stadium';
+export type Place = 'street' | 'park' | 'classroom' | 'house' | 'shop' | 'stadium' | 'forest' | 'corridor';
 export type Shot = 'wide' | 'medium' | 'close' | 'low' | 'top';
 
 export type Stage = {

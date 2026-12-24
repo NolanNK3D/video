@@ -40,7 +40,9 @@ def probe_duration(path: Path) -> float:
 
 
 def pick_music(kind: str | None) -> Path | None:
-    folders = [MUSIC / kind] if kind and (MUSIC / kind).is_dir() else []
+    from common import CHANNEL
+    folders = [MUSIC / CHANNEL] if CHANNEL == "nuit" else []  # Minuit 3D : musiques sombres à part
+    folders += [MUSIC / kind] if kind and (MUSIC / kind).is_dir() else []
     folders.append(MUSIC)
     for folder in folders:
         files = sorted(p for p in folder.iterdir() if p.is_file() and p.suffix.lower() in EXTS)
@@ -140,8 +142,8 @@ def accents(voice: Path) -> list[tuple[str, float]]:
         txt = (sc.get("voiceover_text") or "").lower()
         if "ah non hein" in txt or "oh come on" in txt:
             ev.append(("fail", s["start"] + 0.9))
-    if segs:
-        ev.append(("ding", segs[-1]["start"]))
+    if segs:  # horreur : impact grave sur la chute au lieu de la cloche
+        ev.append(("boom" if script.get("horreur") else "ding", segs[-1]["start"]))
     return ev
 
 

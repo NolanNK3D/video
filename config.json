@@ -25,7 +25,17 @@
     ],
     "gemini_models_town": [
       "gemini-3.1-flash-tts-preview"
-    ]
+    ],
+    "order_nuit": [
+      "gemini"
+    ],
+    "gemini_models_nuit": [
+      "gemini-3.1-flash-tts-preview"
+    ],
+    "voices_nuit": {
+      "gemini": "Enceladus"
+    },
+    "gemini_tempo_nuit": 1.0
   },
   "script": {
     "model": "sonnet",
@@ -43,8 +53,15 @@
       16.5,
       19
     ],
-    "publish_hours_town": [16.5, 19],
-    "publish_tz_town": "America/New_York"
+    "publish_hours_town": [
+      16.5,
+      19
+    ],
+    "publish_tz_town": "America/New_York",
+    "publish_hours_nuit": [
+      21,
+      22.5
+    ]
   },
   "mix": {
     "channel_ville": {
@@ -52,6 +69,9 @@
     },
     "channel_town": {
       "music_lufs": -22
+    },
+    "channel_nuit": {
+      "music_lufs": -24
     }
   }
 }
