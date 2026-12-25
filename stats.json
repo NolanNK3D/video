@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "retention": true,
-  "count": 39,
+  "count": 40,
   "top": [
     "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
     "Il a vendu la tour Eiffel deux fois : l'arnaque incroyable de Victor Lustig",
@@ -11,28 +11,30 @@
     "Pourquoi les bananes sont radioactives (et pourquoi tu peux les manger)",
     "Carte sans contact : comment elle paie SANS batterie ?",
     "Pourquoi les oignons te font pleurer (c'est une arme chimique !)",
-    "Pourquoi la musique te donne des frissons : ton cerveau te drogue !"
+    "Pourquoi la musique te donne des frissons : ton cerveau te drogue !",
+    "Évasion d'Alcatraz 1962 : les 3 détenus qu'on n'a jamais retrouvés"
   ],
   "flop": [
+    "Ton jeu de cartes mélangé n'a probablement JAMAIS existé 🤯",
     "Cette star d'Hollywood a inventé l'idée cachée dans ton Wi-Fi",
     "Le faux géant de Cardiff : la statue qui a dupé toute l'Amérique en 1869",
     "Il a combattu 29 ans après la fin de la guerre : l'histoire folle de Hiroo Onoda",
     "Comment le GPS de ton téléphone te trouve sans jamais parler aux satellites",
     "Violette Jessop : la femme qui a survécu au Titanic et à ses deux jumeaux",
-    "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
     "Pourquoi les avions laissent des traînées blanches dans le ciel ? La vraie raison",
+    "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
     "Apollo 13 : le filtre bricolé qui a sauvé 3 astronautes",
     "Stubby : le chien errant devenu sergent et héros de la Première Guerre mondiale"
   ],
   "best_hashtags": [
     "#arnaque",
     "#animaux",
-    "#science",
     "#mystere",
+    "#maths",
+    "#science",
     "#histoirevraie",
     "#lesavaistu",
-    "#minutemystere",
-    "#shorts"
+    "#minutemystere"
   ],
   "videos": [
     {
@@ -80,7 +82,7 @@
       "id": "Xs4C1LYLTys",
       "title": "Plier une feuille 103 fois : elle serait aussi épaisse que l'Univers observable",
       "published": "2026-12-16",
-      "views": 1008,
+      "views": 1009,
       "likes": 26,
       "comments": 0,
       "recent": false,
@@ -159,7 +161,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 47.7,
+      "retention_pct": 47.6,
       "avg_seconds": 21,
       "subs_gained": 2
     },
@@ -265,7 +267,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 37.4,
+      "retention_pct": 37.5,
       "avg_seconds": 22,
       "subs_gained": 1
     },
@@ -412,7 +414,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 28.9,
+      "retention_pct": 29.0,
       "avg_seconds": 15,
       "subs_gained": 2
     },
@@ -420,7 +422,7 @@
       "id": "_hSslb9zZJo",
       "title": "Il saute sans parachute à 5 500 mètres… et se réveille vivant !",
       "published": "2026-12-22",
-      "views": 792,
+      "views": 794,
       "likes": 16,
       "comments": 0,
       "recent": false,
@@ -431,7 +433,10 @@
         "#minutemystere",
         "#secondeguerremondiale",
         "#shorts"
-      ]
+      ],
+      "retention_pct": 43.8,
+      "avg_seconds": 24,
+      "subs_gained": 1
     },
     {
       "id": "RcMCn9IWcb8",
@@ -503,7 +508,7 @@
       "id": "DFIywJMCmi8",
       "title": "Pourquoi cet avion en papier a volé 69 mètres sans moteur",
       "published": "2026-12-18",
-      "views": 727,
+      "views": 729,
       "likes": 2,
       "comments": 0,
       "recent": false,
@@ -519,6 +524,27 @@
       "retention_pct": 29.6,
       "avg_seconds": 15,
       "subs_gained": 0
+    },
+    {
+      "id": "zuDbcDx14GI",
+      "title": "Pourquoi ton nez se bouche d'un côté à la fois",
+      "published": "2026-12-21",
+      "views": 380,
+      "likes": 14,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#corpshumain",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#nez",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 51.8,
+      "avg_seconds": 25,
+      "subs_gained": 1
     },
     {
       "id": "R5MO6Sdb--c",
@@ -543,31 +569,10 @@
       "subs_gained": 1
     },
     {
-      "id": "zuDbcDx14GI",
-      "title": "Pourquoi ton nez se bouche d'un côté à la fois",
-      "published": "2026-12-21",
-      "views": 379,
-      "likes": 14,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#corpshumain",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#nez",
-        "#science",
-        "#shorts"
-      ],
-      "retention_pct": 46.7,
-      "avg_seconds": 22,
-      "subs_gained": 0
-    },
-    {
       "id": "4ClHlsAlQpw",
       "title": "Pourquoi le ciel est bleu ? La vraie explication en 45 secondes",
       "published": "2026-12-07",
-      "views": 451,
+      "views": 452,
       "likes": 8,
       "comments": 0,
       "recent": false,
@@ -622,7 +627,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 57.5,
+      "retention_pct": 57.7,
       "avg_seconds": 29,
       "subs_gained": 0
     },
@@ -669,6 +674,28 @@
       "subs_gained": 0
     },
     {
+      "id": "Tb4RbmS0iEc",
+      "title": "Ton jeu de cartes mélangé n'a probablement JAMAIS existé 🤯",
+      "published": "2026-12-22",
+      "views": 253,
+      "likes": 1,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#cartes",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#maths",
+        "#minutemystere",
+        "#probabilites",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 49.0,
+      "avg_seconds": 25,
+      "subs_gained": 0
+    },
+    {
       "id": "Jn1YNmtJYYU",
       "title": "Cette star d'Hollywood a inventé l'idée cachée dans ton Wi-Fi",
       "published": "2026-12-14",
@@ -707,8 +734,8 @@
         "#mystere",
         "#shorts"
       ],
-      "retention_pct": 36.8,
-      "avg_seconds": 22,
+      "retention_pct": 38.6,
+      "avg_seconds": 23,
       "subs_gained": 0
     },
     {
@@ -772,6 +799,25 @@
       "subs_gained": 0
     },
     {
+      "id": "oNvulEEgsWA",
+      "title": "Pourquoi les avions laissent des traînées blanches dans le ciel ? La vraie raison",
+      "published": "2026-12-07",
+      "views": 6,
+      "likes": 3,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#avion",
+        "#meteo",
+        "#savoir",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 29.5,
+      "avg_seconds": 14,
+      "subs_gained": 1
+    },
+    {
       "id": "yzxYJj_rTEU",
       "title": "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
       "published": "2026-12-09",
@@ -792,25 +838,6 @@
       "retention_pct": 55.5,
       "avg_seconds": 33,
       "subs_gained": 0
-    },
-    {
-      "id": "oNvulEEgsWA",
-      "title": "Pourquoi les avions laissent des traînées blanches dans le ciel ? La vraie raison",
-      "published": "2026-12-07",
-      "views": 5,
-      "likes": 3,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#avion",
-        "#meteo",
-        "#savoir",
-        "#science",
-        "#shorts"
-      ],
-      "retention_pct": 29.5,
-      "avg_seconds": 14,
-      "subs_gained": 1
     },
     {
       "id": "6nTyRUvsK78",
@@ -855,10 +882,28 @@
   ],
   "recent": [
     {
+      "id": "k3yHdtvhelk",
+      "title": "1932 : l'Australie part en guerre contre des émeus… et perd !",
+      "published": "2026-12-24",
+      "views": 182,
+      "likes": 5,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animaux",
+        "#australie",
+        "#emeus",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#shorts"
+      ]
+    },
+    {
       "id": "W1H5b23feeY",
       "title": "Ton verre d'eau contient (sûrement) du pipi de dinosaure 🦖",
       "published": "2026-12-23",
-      "views": 969,
+      "views": 1046,
       "likes": 20,
       "comments": 0,
       "recent": true,
@@ -876,7 +921,7 @@
       "id": "PiIG9Nc0Ufo",
       "title": "1919 : une vague de mélasse de 7 mètres engloutit Boston",
       "published": "2026-12-23",
-      "views": 376,
+      "views": 453,
       "likes": 2,
       "comments": 0,
       "recent": true,
@@ -888,26 +933,7 @@
         "#minutemystere",
         "#shorts"
       ]
-    },
-    {
-      "id": "Tb4RbmS0iEc",
-      "title": "Ton jeu de cartes mélangé n'a probablement JAMAIS existé 🤯",
-      "published": "2026-12-22",
-      "views": 233,
-      "likes": 1,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#cartes",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#maths",
-        "#minutemystere",
-        "#probabilites",
-        "#science",
-        "#shorts"
-      ]
     }
   ],
-  "total_views": 26328
+  "total_views": 26692
 }
