@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "retention": true,
-  "count": 40,
+  "count": 42,
   "top": [
     "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
     "Il a vendu la tour Eiffel deux fois : l'arnaque incroyable de Victor Lustig",
@@ -30,8 +30,8 @@
     "#arnaque",
     "#animaux",
     "#mystere",
-    "#maths",
     "#science",
+    "#maths",
     "#histoirevraie",
     "#lesavaistu",
     "#minutemystere"
@@ -82,7 +82,7 @@
       "id": "Xs4C1LYLTys",
       "title": "Plier une feuille 103 fois : elle serait aussi épaisse que l'Univers observable",
       "published": "2026-12-16",
-      "views": 1009,
+      "views": 1010,
       "likes": 26,
       "comments": 0,
       "recent": false,
@@ -127,7 +127,7 @@
       "id": "kS5XU7aV4Q4",
       "title": "Il a vendu un pays entier qui n'existait pas : l'arnaque du Poyais",
       "published": "2026-12-17",
-      "views": 1048,
+      "views": 1049,
       "likes": 29,
       "comments": 0,
       "recent": false,
@@ -315,6 +315,27 @@
       "subs_gained": 1
     },
     {
+      "id": "W1H5b23feeY",
+      "title": "Ton verre d'eau contient (sûrement) du pipi de dinosaure 🦖",
+      "published": "2026-12-23",
+      "views": 1051,
+      "likes": 20,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#dinosaures",
+        "#eau",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 35.5,
+      "avg_seconds": 18,
+      "subs_gained": 4
+    },
+    {
       "id": "Jvf4RTGatTU",
       "title": "Ton micro-ondes ne chauffe pas ton repas : il fait danser l'eau !",
       "published": "2026-12-08",
@@ -422,7 +443,7 @@
       "id": "_hSslb9zZJo",
       "title": "Il saute sans parachute à 5 500 mètres… et se réveille vivant !",
       "published": "2026-12-22",
-      "views": 794,
+      "views": 795,
       "likes": 16,
       "comments": 0,
       "recent": false,
@@ -434,8 +455,8 @@
         "#secondeguerremondiale",
         "#shorts"
       ],
-      "retention_pct": 43.8,
-      "avg_seconds": 24,
+      "retention_pct": 44,
+      "avg_seconds": 25,
       "subs_gained": 1
     },
     {
@@ -464,7 +485,7 @@
       "id": "jcRCpOSIC0E",
       "title": "Et si la Lune disparaissait cette nuit ? Ce qui arrive vraiment à la Terre",
       "published": "2026-12-14",
-      "views": 580,
+      "views": 583,
       "likes": 12,
       "comments": 0,
       "recent": false,
@@ -508,7 +529,7 @@
       "id": "DFIywJMCmi8",
       "title": "Pourquoi cet avion en papier a volé 69 mètres sans moteur",
       "published": "2026-12-18",
-      "views": 729,
+      "views": 730,
       "likes": 2,
       "comments": 0,
       "recent": false,
@@ -521,7 +542,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 29.6,
+      "retention_pct": 29.9,
       "avg_seconds": 15,
       "subs_gained": 0
     },
@@ -529,7 +550,7 @@
       "id": "zuDbcDx14GI",
       "title": "Pourquoi ton nez se bouche d'un côté à la fois",
       "published": "2026-12-21",
-      "views": 380,
+      "views": 381,
       "likes": 14,
       "comments": 0,
       "recent": false,
@@ -542,9 +563,9 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 51.8,
+      "retention_pct": 52.9,
       "avg_seconds": 25,
-      "subs_gained": 1
+      "subs_gained": 2
     },
     {
       "id": "R5MO6Sdb--c",
@@ -608,6 +629,26 @@
       "retention_pct": 42.7,
       "avg_seconds": 18,
       "subs_gained": 4
+    },
+    {
+      "id": "PiIG9Nc0Ufo",
+      "title": "1919 : une vague de mélasse de 7 mètres engloutit Boston",
+      "published": "2026-12-23",
+      "views": 455,
+      "likes": 2,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#boston",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#melasse",
+        "#minutemystere",
+        "#shorts"
+      ],
+      "retention_pct": 40.1,
+      "avg_seconds": 21,
+      "subs_gained": 0
     },
     {
       "id": "F8soT1Qb99E",
@@ -677,7 +718,7 @@
       "id": "Tb4RbmS0iEc",
       "title": "Ton jeu de cartes mélangé n'a probablement JAMAIS existé 🤯",
       "published": "2026-12-22",
-      "views": 253,
+      "views": 254,
       "likes": 1,
       "comments": 0,
       "recent": false,
@@ -691,8 +732,8 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 49.0,
-      "avg_seconds": 25,
+      "retention_pct": 44.3,
+      "avg_seconds": 23,
       "subs_gained": 0
     },
     {
@@ -720,7 +761,7 @@
       "id": "p7QYRxOQQ8g",
       "title": "Le faux géant de Cardiff : la statue qui a dupé toute l'Amérique en 1869",
       "published": "2026-12-21",
-      "views": 163,
+      "views": 164,
       "likes": 2,
       "comments": 0,
       "recent": false,
@@ -734,7 +775,7 @@
         "#mystere",
         "#shorts"
       ],
-      "retention_pct": 38.6,
+      "retention_pct": 38.9,
       "avg_seconds": 23,
       "subs_gained": 0
     },
@@ -802,7 +843,7 @@
       "id": "oNvulEEgsWA",
       "title": "Pourquoi les avions laissent des traînées blanches dans le ciel ? La vraie raison",
       "published": "2026-12-07",
-      "views": 6,
+      "views": 7,
       "likes": 3,
       "comments": 0,
       "recent": false,
@@ -882,11 +923,68 @@
   ],
   "recent": [
     {
+      "id": "0rO2yHC9ebE",
+      "title": "Frappé 7 fois par la foudre… et la fin est encore plus folle ⚡",
+      "published": "2026-12-25",
+      "views": 400,
+      "likes": 13,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#foudre",
+        "#histoirevraie",
+        "#insolite",
+        "#lesavaistu",
+        "#lesaviestu",
+        "#minutemystere",
+        "#record",
+        "#shorts"
+      ]
+    },
+    {
+      "id": "KaWROdC0FYA",
+      "title": "Pourquoi le wombat fait-il des crottes en CUBES ? 🎲",
+      "published": "2026-12-25",
+      "views": 230,
+      "likes": 3,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animaux",
+        "#australie",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#science",
+        "#shorts",
+        "#wombat"
+      ]
+    },
+    {
+      "id": "Y5RgSENxKj4",
+      "title": "Et si la Terre s'arrêtait de tourner d'un seul coup ? 🌍",
+      "published": "2026-12-25",
+      "views": 935,
+      "likes": 16,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#espace",
+        "#etsi",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#science",
+        "#shorts",
+        "#terre"
+      ]
+    },
+    {
       "id": "k3yHdtvhelk",
       "title": "1932 : l'Australie part en guerre contre des émeus… et perd !",
       "published": "2026-12-24",
-      "views": 182,
-      "likes": 5,
+      "views": 218,
+      "likes": 6,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -898,42 +996,7 @@
         "#minutemystere",
         "#shorts"
       ]
-    },
-    {
-      "id": "W1H5b23feeY",
-      "title": "Ton verre d'eau contient (sûrement) du pipi de dinosaure 🦖",
-      "published": "2026-12-23",
-      "views": 1046,
-      "likes": 20,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#dinosaures",
-        "#eau",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#science",
-        "#shorts"
-      ]
-    },
-    {
-      "id": "PiIG9Nc0Ufo",
-      "title": "1919 : une vague de mélasse de 7 mètres engloutit Boston",
-      "published": "2026-12-23",
-      "views": 453,
-      "likes": 2,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#boston",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#melasse",
-        "#minutemystere",
-        "#shorts"
-      ]
     }
   ],
-  "total_views": 26692
+  "total_views": 28311
 }
