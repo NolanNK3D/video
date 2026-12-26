@@ -1,0 +1,398 @@
+{
+  "title": "Dans cette ville, à minuit, tout le monde échange de corps (Partie 1)",
+  "title_emojis": "🕛🔄",
+  "thumb_text": "QUI A MON CORPS ?!",
+  "hook": "Dans cette ville, à minuit, tout le monde échange de corps.",
+  "type": "ville",
+  "ville": {
+    "cast": [
+      {
+        "id": "rico",
+        "name": "Rico",
+        "gender": "garçon",
+        "shirt": "#2fbf71",
+        "pants": "#2d3a8c",
+        "skin": "#ffd9b3",
+        "hair": "#ff8a1e",
+        "hairStyle": "spiky",
+        "accessory": "headphones"
+      },
+      {
+        "id": "lea",
+        "name": "Léa",
+        "gender": "fille",
+        "shirt": "#ff5fa2",
+        "pants": "#5b3a8c",
+        "skin": "#c98b5a",
+        "hair": "#2b1b12",
+        "hairStyle": "long",
+        "accessory": "none"
+      },
+      {
+        "id": "maire",
+        "name": "le maire",
+        "gender": "garçon",
+        "shirt": "#3a3a4a",
+        "pants": "#1f1f2b",
+        "skin": "#f2c8a0",
+        "hair": "#888888",
+        "hairStyle": "bald",
+        "accessory": "mustache"
+      },
+      {
+        "id": "max",
+        "name": "Max",
+        "gender": "garçon",
+        "shirt": "#e63946",
+        "pants": "#222222",
+        "skin": "#8d5a3b",
+        "hair": "#111111",
+        "hairStyle": "cap",
+        "accessory": "glasses"
+      }
+    ],
+    "hook_stage": {
+      "place": "street",
+      "time": "night",
+      "shot": "wide",
+      "focus": "maire",
+      "actors": [
+        {
+          "id": "maire",
+          "action": "dance",
+          "expr": "happy",
+          "scale": 1.0,
+          "label": "= LÉA",
+          "labelColor": "#4d96ff",
+          "fx": "none"
+        },
+        {
+          "id": "lea",
+          "action": "shocked",
+          "expr": "shocked",
+          "scale": 1.0,
+          "label": "= LE MAIRE",
+          "labelColor": "#ff9f43",
+          "fx": "none"
+        },
+        {
+          "id": "max",
+          "action": "point",
+          "expr": "angry",
+          "scale": 1.0,
+          "label": "= SA MÈRE",
+          "labelColor": "#ff9f43",
+          "fx": "none"
+        },
+        {
+          "id": "rico",
+          "action": "walk",
+          "expr": "smug",
+          "scale": 1.0,
+          "label": "= ???",
+          "labelColor": "#ff3b5c",
+          "fx": "none"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "voiceover_text": "Sauf que moi, à onze heures, je dors déjà comme un bébé.",
+      "on_screen_text": "",
+      "visual_hint": "Rico s'écroule de sommeil dans sa maison.",
+      "stage": {
+        "place": "house",
+        "time": "night",
+        "shot": "medium",
+        "focus": "rico",
+        "actors": [
+          {
+            "id": "rico",
+            "action": "fall",
+            "expr": "neutral",
+            "scale": 1.0,
+            "label": "23:00",
+            "labelColor": "#4d96ff",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Une nuit, ma voisine Léa atterrit dans le maire et annule les cours.",
+      "on_screen_text": "",
+      "visual_hint": "Le corps du maire, habité par Léa, danse de joie en pleine rue devant Max.",
+      "stage": {
+        "place": "street",
+        "time": "night",
+        "shot": "low",
+        "focus": "maire",
+        "actors": [
+          {
+            "id": "maire",
+            "action": "dance",
+            "expr": "happy",
+            "scale": 1.0,
+            "label": "= LÉA",
+            "labelColor": "#4d96ff",
+            "fx": "none"
+          },
+          {
+            "id": "max",
+            "action": "jump",
+            "expr": "happy",
+            "scale": 1.0,
+            "label": "0 COURS",
+            "labelColor": "#2fbf71",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Le maire, lui, doit répondre au crush de Léa.",
+      "on_screen_text": "",
+      "visual_hint": "Gros plan sur le corps de Léa, habité par le maire, complètement paniqué.",
+      "stage": {
+        "place": "house",
+        "time": "night",
+        "shot": "close",
+        "focus": "lea",
+        "actors": [
+          {
+            "id": "lea",
+            "action": "think",
+            "expr": "scared",
+            "scale": 1.0,
+            "label": "= LE MAIRE",
+            "labelColor": "#ff9f43",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Et au collège, Max m'appelle « le bébé » devant tout le monde.",
+      "on_screen_text": "",
+      "visual_hint": "Max pointe Rico du doigt, Léa rit, Rico a honte.",
+      "stage": {
+        "place": "classroom",
+        "time": "day",
+        "shot": "wide",
+        "focus": "rico",
+        "actors": [
+          {
+            "id": "max",
+            "action": "point",
+            "expr": "smug",
+            "scale": 1.0,
+            "label": "STAR",
+            "labelColor": "#ff9f43",
+            "fx": "none"
+          },
+          {
+            "id": "rico",
+            "action": "idle",
+            "expr": "sad",
+            "scale": 1.0,
+            "label": "BÉBÉ",
+            "labelColor": "#ff3b5c",
+            "fx": "none"
+          },
+          {
+            "id": "lea",
+            "action": "laugh",
+            "expr": "happy",
+            "scale": 1.0,
+            "label": "",
+            "labelColor": "#4d96ff",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Jusqu'au matin où Léa me montre une vidéo : mon corps danse dehors !",
+      "on_screen_text": "",
+      "visual_hint": "Léa, inquiète, montre la preuve à Rico, qui n'en revient pas.",
+      "stage": {
+        "place": "park",
+        "time": "day",
+        "shot": "medium",
+        "focus": "rico",
+        "actors": [
+          {
+            "id": "lea",
+            "action": "point",
+            "expr": "scared",
+            "scale": 1.0,
+            "label": "",
+            "labelColor": "#4d96ff",
+            "fx": "none"
+          },
+          {
+            "id": "rico",
+            "action": "shocked",
+            "expr": "shocked",
+            "scale": 1.0,
+            "label": "HEIN ?!",
+            "labelColor": "#ff9f43",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Pire : il a dépensé mes trois cents euros d'économies.",
+      "on_screen_text": "",
+      "visual_hint": "Rico pleure devant la boutique, ruiné.",
+      "stage": {
+        "place": "shop",
+        "time": "day",
+        "shot": "close",
+        "focus": "rico",
+        "actors": [
+          {
+            "id": "rico",
+            "action": "cry",
+            "expr": "sad",
+            "scale": 1.0,
+            "label": "-300 €",
+            "labelColor": "#ff3b5c",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Quelqu'un me vole chaque nuit, et je veux savoir qui.",
+      "on_screen_text": "",
+      "visual_hint": "Rico, furieux, dévisage les trois suspects.",
+      "stage": {
+        "place": "street",
+        "time": "sunset",
+        "shot": "wide",
+        "focus": "rico",
+        "actors": [
+          {
+            "id": "rico",
+            "action": "think",
+            "expr": "angry",
+            "scale": 1.0,
+            "label": "QUI ?",
+            "labelColor": "#ff9f43",
+            "fx": "none"
+          },
+          {
+            "id": "max",
+            "action": "wave",
+            "expr": "smug",
+            "scale": 1.0,
+            "label": "SUSPECT 1",
+            "labelColor": "#ff3b5c",
+            "fx": "none"
+          },
+          {
+            "id": "maire",
+            "action": "walk",
+            "expr": "neutral",
+            "scale": 1.0,
+            "label": "SUSPECT 2",
+            "labelColor": "#ff3b5c",
+            "fx": "none"
+          },
+          {
+            "id": "lea",
+            "action": "idle",
+            "expr": "scared",
+            "scale": 1.0,
+            "label": "SUSPECT 3",
+            "labelColor": "#ff3b5c",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Ce soir, trois colas : interdit de dormir.",
+      "on_screen_text": "",
+      "visual_hint": "Rico, survolté, saute partout dans sa maison.",
+      "stage": {
+        "place": "house",
+        "time": "night",
+        "shot": "medium",
+        "focus": "rico",
+        "actors": [
+          {
+            "id": "rico",
+            "action": "jump",
+            "expr": "angry",
+            "scale": 1.0,
+            "label": "3 COLAS",
+            "labelColor": "#2fbf71",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "À minuit, tout devient noir… et je me réveille dans le maire.",
+      "on_screen_text": "",
+      "visual_hint": "Gros plan sur le maire, choqué, avec l'étiquette Rico.",
+      "stage": {
+        "place": "park",
+        "time": "night",
+        "shot": "close",
+        "focus": "maire",
+        "actors": [
+          {
+            "id": "maire",
+            "action": "shocked",
+            "expr": "shocked",
+            "scale": 1.0,
+            "label": "= RICO",
+            "labelColor": "#2fbf71",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Et là, mon propre corps me sourit : « Enfin réveillé ? » La suite dans la partie 2 !",
+      "on_screen_text": "",
+      "visual_hint": "Le corps de Rico sourit d'un air malin face au maire terrifié.",
+      "stage": {
+        "place": "park",
+        "time": "night",
+        "shot": "low",
+        "focus": "rico",
+        "actors": [
+          {
+            "id": "rico",
+            "action": "wave",
+            "expr": "smug",
+            "scale": 1.0,
+            "label": "= ???",
+            "labelColor": "#ff3b5c",
+            "fx": "none"
+          },
+          {
+            "id": "maire",
+            "action": "shocked",
+            "expr": "scared",
+            "scale": 1.0,
+            "label": "= RICO",
+            "labelColor": "#2fbf71",
+            "fx": "none"
+          }
+        ]
+      }
+    }
+  ],
+  "description": "Ici, à minuit, tout le monde change de corps. Moi, je dormais toujours avant… jusqu'au jour où j'ai vu mon corps danser dehors sans moi. Mais qui est dedans… 👀\n\nEt toi, tu soupçonnes qui : Max, Léa ou le maire ?",
+  "hashtags": [
+    "#danscetteville",
+    "#echangedecorps"
+  ]
+}

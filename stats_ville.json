@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "retention": true,
-  "count": 20,
+  "count": 22,
   "top": [
     "Dans cette ville, le jour de ton anniversaire, tes parents doivent t'obéir 🎂👑",
     "Dans cette ville, ta taille dépend de ta note",
@@ -10,28 +10,28 @@
     "Dans cette ville, chaque like sur ta photo te fait grandir d'un centimètre 📸📏"
   ],
   "flop": [
-    "Dans ce monde, tout le monde voit ton niveau de courage 🦁📉",
-    "3 vœux… pas un de plus 🧞✨",
+    "Dans cette ville, le Père Noël a perdu sa liste magique (Partie 1) 🎅📜",
     "Ne sors jamais quand la cloche sonne trois fois… (Partie 1) 🔔👻",
     "10 fois géant 🦖🔟",
-    "Ne sors jamais quand la cloche sonne trois fois… (Partie 2) 🔔👻"
+    "Ne sors jamais quand la cloche sonne trois fois… (Partie 2) 🔔👻",
+    "Dans cette ville, le Père Noël a perdu sa liste magique (Partie 2) 🎅🧦"
   ],
   "best_hashtags": [
     "#ecole",
     "#animation",
     "#danscetteville",
+    "#noel",
     "#fyp",
     "#histoire",
     "#pourtoi",
-    "#roblox",
-    "#storytime"
+    "#roblox"
   ],
   "videos": [
     {
       "id": "OoxRZrn8Kjk",
       "title": "Dans cette ville, le jour de ton anniversaire, tes parents doivent t'obéir 🎂👑",
       "published": "2026-12-20",
-      "views": 26606,
+      "views": 26614,
       "likes": 415,
       "comments": 0,
       "recent": false,
@@ -45,7 +45,7 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 96.3,
+      "retention_pct": 96.1,
       "avg_seconds": 43,
       "subs_gained": 74
     },
@@ -118,7 +118,7 @@
       "id": "pRHoqiIvN6c",
       "title": "Dans cette ville, chaque like sur ta photo te fait grandir d'un centimètre 📸📏",
       "published": "2026-12-09",
-      "views": 5588,
+      "views": 5589,
       "likes": 140,
       "comments": 1,
       "recent": false,
@@ -209,7 +209,7 @@
       "id": "wMs1aD7vrxA",
       "title": "Dans cette ville, le prof qui met la pire note doit danser devant l'école 📝🕺",
       "published": "2026-12-20",
-      "views": 4563,
+      "views": 4561,
       "likes": 67,
       "comments": 0,
       "recent": false,
@@ -223,7 +223,7 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 70.1,
+      "retention_pct": 69.9,
       "avg_seconds": 30,
       "subs_gained": 5
     },
@@ -231,7 +231,7 @@
       "id": "-wI72nH7Wk8",
       "title": "Dans cette ville, à Noël, tu reçois le cadeau que tu mérites 🎁🪨",
       "published": "2026-12-18",
-      "views": 5069,
+      "views": 5072,
       "likes": 38,
       "comments": 1,
       "recent": false,
@@ -290,9 +290,31 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 67.9,
+      "retention_pct": 67.8,
       "avg_seconds": 32,
       "subs_gained": 3
+    },
+    {
+      "id": "136-evhE8aw",
+      "title": "Dans cette ville, ton téléphone vibre quand ton crush pense à toi 📳💘",
+      "published": "2026-12-22",
+      "views": 2770,
+      "likes": 35,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#crush",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ],
+      "retention_pct": 73.1,
+      "avg_seconds": 35,
+      "subs_gained": 4
     },
     {
       "id": "WHdryM26uC4",
@@ -312,7 +334,7 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 61.1,
+      "retention_pct": 61.2,
       "avg_seconds": 26,
       "subs_gained": 4
     },
@@ -340,33 +362,11 @@
       "subs_gained": 5
     },
     {
-      "id": "136-evhE8aw",
-      "title": "Dans cette ville, ton téléphone vibre quand ton crush pense à toi 📳💘",
-      "published": "2026-12-22",
-      "views": 2698,
-      "likes": 35,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#animation",
-        "#crush",
-        "#danscetteville",
-        "#fyp",
-        "#histoire",
-        "#pourtoi",
-        "#roblox",
-        "#storytime"
-      ],
-      "retention_pct": 58.0,
-      "avg_seconds": 27,
-      "subs_gained": 3
-    },
-    {
       "id": "Jhh9DybJMFE",
       "title": "Dans ce monde, tout le monde voit ton niveau de courage 🦁📉",
       "published": "2026-12-22",
-      "views": 2819,
-      "likes": 27,
+      "views": 3002,
+      "likes": 28,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -380,8 +380,8 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 52.9,
-      "avg_seconds": 28,
+      "retention_pct": 61.9,
+      "avg_seconds": 32,
       "subs_gained": 8
     },
     {
@@ -407,10 +407,32 @@
       "subs_gained": 2
     },
     {
+      "id": "EAxn01AFh0Q",
+      "title": "Dans cette ville, le Père Noël a perdu sa liste magique (Partie 1) 🎅📜",
+      "published": "2026-12-23",
+      "views": 2157,
+      "likes": 32,
+      "comments": 1,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#perenoel",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ],
+      "retention_pct": 56.7,
+      "avg_seconds": 24,
+      "subs_gained": 5
+    },
+    {
       "id": "CB2nULEDAmQ",
       "title": "Ne sors jamais quand la cloche sonne trois fois… (Partie 1) 🔔👻",
       "published": "2026-12-21",
-      "views": 2090,
+      "views": 2099,
       "likes": 35,
       "comments": 0,
       "recent": false,
@@ -424,8 +446,8 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 48.6,
-      "avg_seconds": 23,
+      "retention_pct": 49.3,
+      "avg_seconds": 24,
       "subs_gained": 7
     },
     {
@@ -455,7 +477,7 @@
       "id": "pMAGBKGP5ss",
       "title": "Ne sors jamais quand la cloche sonne trois fois… (Partie 2) 🔔👻",
       "published": "2026-12-21",
-      "views": 1348,
+      "views": 1361,
       "likes": 32,
       "comments": 0,
       "recent": false,
@@ -472,15 +494,76 @@
       "retention_pct": 46.8,
       "avg_seconds": 25,
       "subs_gained": 4
+    },
+    {
+      "id": "xtu_vqt13Pc",
+      "title": "Dans cette ville, le Père Noël a perdu sa liste magique (Partie 2) 🎅🧦",
+      "published": "2026-12-23",
+      "views": 1140,
+      "likes": 19,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#perenoel",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ],
+      "retention_pct": 45.7,
+      "avg_seconds": 19,
+      "subs_gained": 4
     }
   ],
   "recent": [
     {
+      "id": "oCVR9YTllM0",
+      "title": "Dans cette ville, ton argent de poche dépend de ta gentillesse 💸😇",
+      "published": "2026-12-25",
+      "views": 1890,
+      "likes": 31,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animation",
+        "#argentdepoche",
+        "#danscetteville",
+        "#fyp",
+        "#gentillesse",
+        "#histoire",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ]
+    },
+    {
+      "id": "uzMoSXSZi0k",
+      "title": "Dans cette ville, ton anniversaire dure toute une semaine… sauf le mien 🎂⏱️",
+      "published": "2026-12-25",
+      "views": 1737,
+      "likes": 27,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animation",
+        "#anniversaire",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ]
+    },
+    {
       "id": "PL0SER6r_SM",
       "title": "Dans cette ville, à la cantine, tu manges ce que tu mérites 🍔🫥",
       "published": "2026-12-24",
-      "views": 1603,
-      "likes": 22,
+      "views": 2004,
+      "likes": 27,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -499,9 +582,9 @@
       "id": "rwJzJf_pX0Y",
       "title": "Dans cette ville, quand tu bâilles, tout le monde s'endort 🥱💤",
       "published": "2026-12-24",
-      "views": 1555,
-      "likes": 33,
-      "comments": 0,
+      "views": 2096,
+      "likes": 39,
+      "comments": 1,
       "recent": true,
       "hashtags": [
         "#animation",
@@ -513,45 +596,7 @@
         "#roblox",
         "#storytime"
       ]
-    },
-    {
-      "id": "xtu_vqt13Pc",
-      "title": "Dans cette ville, le Père Noël a perdu sa liste magique (Partie 2) 🎅🧦",
-      "published": "2026-12-23",
-      "views": 1065,
-      "likes": 17,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#animation",
-        "#danscetteville",
-        "#fyp",
-        "#histoire",
-        "#perenoel",
-        "#pourtoi",
-        "#roblox",
-        "#storytime"
-      ]
-    },
-    {
-      "id": "EAxn01AFh0Q",
-      "title": "Dans cette ville, le Père Noël a perdu sa liste magique (Partie 1) 🎅📜",
-      "published": "2026-12-23",
-      "views": 2070,
-      "likes": 32,
-      "comments": 1,
-      "recent": true,
-      "hashtags": [
-        "#animation",
-        "#danscetteville",
-        "#fyp",
-        "#histoire",
-        "#perenoel",
-        "#pourtoi",
-        "#roblox",
-        "#storytime"
-      ]
     }
   ],
-  "total_views": 132517
+  "total_views": 137535
 }
