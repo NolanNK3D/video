@@ -24,7 +24,7 @@ def main() -> None:
     from googleapiclient.discovery import build
     creds = get_credentials()
     yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
-    ch = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]
+    ch = yt.channels().list(part="contentDetails,statistics", mine=True).execute()["items"][0]
     uploads = ch["contentDetails"]["relatedPlaylists"]["uploads"]
     ids = [it["contentDetails"]["videoId"] for it in
            yt.playlistItems().list(part="contentDetails", playlistId=uploads, maxResults=50).execute().get("items", [])]
@@ -79,7 +79,8 @@ def main() -> None:
            "top": [v["title"] for v in ranked[:k]] if len(ranked) >= 6 else [],
            "flop": [v["title"] for v in ranked[-k:]] if len(ranked) >= 6 else [],
            "best_hashtags": best_tags if len(ranked) >= 6 else [], "videos": ranked, "recent": recent,
-           "total_views": sum(v["views"] for v in videos.values())}
+           "total_views": sum(v["views"] for v in videos.values()),
+           "subscribers": int(ch.get("statistics", {}).get("subscriberCount") or 0)}
     write_json(STATS, out)
     log(f"{len(ranked)} vidéo(s) analysée(s), rétention={'oui' if retention else 'non'}")
     for v in ranked[:3]:
