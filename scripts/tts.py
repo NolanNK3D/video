@@ -144,8 +144,14 @@ class GeminiEngine:
                   "qui font peur, ton calme et inquiétant (jamais joyeux). "
                   "Ne lis pas cette consigne, lis seulement le texte.\n\nTexte :\n")
 
+    # repli si le filtre refuse le style « horreur » (finishReason=SAFETY) : ton conteur neutre
+    STYLE_NUIT_SOFT = ("Lis le texte ci-dessous en français comme un conteur qui raconte une histoire mystérieuse au coin "
+                       "du feu : voix calme, posée et grave, rythme lent, pauses pour le suspense. "
+                       "Ne lis pas cette consigne, lis seulement le texte.\n\nTexte :\n")
+
     def __init__(self, speed: float, voice: str | None = None):
         self.key = os.environ.get("GEMINI_API_KEY", "").strip()
+        self.soft = False
         if not self.key:
             raise RuntimeError("GEMINI_API_KEY absente")
         cfg = load_config()
@@ -158,9 +164,15 @@ class GeminiEngine:
     def _call(self, model: str, text: str) -> bytes:
         import base64
         import json as _json
-        body = {"contents": [{"parts": [{"text": (self.STYLE_NUIT if CHANNEL == "nuit" else self.STYLE_EN if LANG == "en" else self.STYLE) + text}]}],
+        style = ((self.STYLE_NUIT_SOFT if self.soft else self.STYLE_NUIT) if CHANNEL == "nuit"
+                 else self.STYLE_EN if LANG == "en" else self.STYLE)
+        body = {"contents": [{"parts": [{"text": style + text}]}],
                 "generationConfig": {"responseModalities": ["AUDIO"],
                                      "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": self.voice}}}}}
+        if CHANNEL == "nuit":  # fiction d'horreur tout public : on évite les refus abusifs du filtre
+            body["safetySettings"] = [{"category": c, "threshold": "BLOCK_ONLY_HIGH"} for c in (
+                "HARM_CATEGORY_DANGEROUS_CONTENT", "HARM_CATEGORY_HARASSMENT", "HARM_CATEGORY_HATE_SPEECH",
+                "HARM_CATEGORY_SEXUALLY_EXPLICIT")]
         req = urllib.request.Request(
             f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
             data=_json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": self.key})
@@ -193,6 +205,9 @@ class GeminiEngine:
                 except (NoAudio, urllib.error.URLError, TimeoutError) as e:
                     last = f"{model} {str(e)[:200]}"
                     log(f"  {last} (essai {attempt + 1})")
+                    if "SAFETY" in str(e) and CHANNEL == "nuit" and not self.soft:
+                        self.soft = True  # style plus neutre, même voix
+                        log("  filtre de sécurité : nouvel essai avec un style de conteur neutre")
                     time.sleep(5)
         raise RuntimeError(f"Gemini indisponible : {last}")
 

@@ -27,13 +27,16 @@
       "gemini-3.1-flash-tts-preview"
     ],
     "order_nuit": [
-      "gemini"
+      "gemini",
+      "edge"
     ],
     "gemini_models_nuit": [
-      "gemini-3.1-flash-tts-preview"
+      "gemini-3.1-flash-tts-preview",
+      "gemini-2.5-flash-preview-tts"
     ],
     "voices_nuit": {
-      "gemini": "Enceladus"
+      "gemini": "Enceladus",
+      "edge": "fr-FR-HenriNeural"
     },
     "gemini_tempo_nuit": 1.0
   },
