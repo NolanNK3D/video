@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "retention": true,
-  "count": 42,
+  "count": 43,
   "top": [
     "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
     "Il a vendu la tour Eiffel deux fois : l'arnaque incroyable de Victor Lustig",
@@ -28,10 +28,10 @@
   ],
   "best_hashtags": [
     "#arnaque",
-    "#animaux",
     "#mystere",
     "#science",
     "#maths",
+    "#animaux",
     "#histoirevraie",
     "#lesavaistu",
     "#minutemystere"
@@ -169,7 +169,7 @@
       "id": "VVruVstAdZg",
       "title": "Carte sans contact : comment elle paie SANS batterie ?",
       "published": "2026-12-10",
-      "views": 1015,
+      "views": 1017,
       "likes": 30,
       "comments": 0,
       "recent": false,
@@ -318,7 +318,7 @@
       "id": "W1H5b23feeY",
       "title": "Ton verre d'eau contient (sûrement) du pipi de dinosaure 🦖",
       "published": "2026-12-23",
-      "views": 1051,
+      "views": 1057,
       "likes": 20,
       "comments": 0,
       "recent": false,
@@ -331,7 +331,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 35.5,
+      "retention_pct": 35.0,
       "avg_seconds": 18,
       "subs_gained": 4
     },
@@ -455,7 +455,7 @@
         "#secondeguerremondiale",
         "#shorts"
       ],
-      "retention_pct": 44,
+      "retention_pct": 43.9,
       "avg_seconds": 25,
       "subs_gained": 1
     },
@@ -463,7 +463,7 @@
       "id": "RcMCn9IWcb8",
       "title": "Pourquoi la neige crisse sous tes pas ? Le secret des cristaux",
       "published": "2026-12-18",
-      "views": 947,
+      "views": 949,
       "likes": 9,
       "comments": 0,
       "recent": false,
@@ -529,7 +529,7 @@
       "id": "DFIywJMCmi8",
       "title": "Pourquoi cet avion en papier a volé 69 mètres sans moteur",
       "published": "2026-12-18",
-      "views": 730,
+      "views": 731,
       "likes": 2,
       "comments": 0,
       "recent": false,
@@ -542,7 +542,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 29.9,
+      "retention_pct": 29.8,
       "avg_seconds": 15,
       "subs_gained": 0
     },
@@ -550,7 +550,7 @@
       "id": "zuDbcDx14GI",
       "title": "Pourquoi ton nez se bouche d'un côté à la fois",
       "published": "2026-12-21",
-      "views": 381,
+      "views": 382,
       "likes": 14,
       "comments": 0,
       "recent": false,
@@ -563,7 +563,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 52.9,
+      "retention_pct": 52.7,
       "avg_seconds": 25,
       "subs_gained": 2
     },
@@ -634,7 +634,7 @@
       "id": "PiIG9Nc0Ufo",
       "title": "1919 : une vague de mélasse de 7 mètres engloutit Boston",
       "published": "2026-12-23",
-      "views": 455,
+      "views": 456,
       "likes": 2,
       "comments": 0,
       "recent": false,
@@ -646,7 +646,7 @@
         "#minutemystere",
         "#shorts"
       ],
-      "retention_pct": 40.1,
+      "retention_pct": 39.2,
       "avg_seconds": 21,
       "subs_gained": 0
     },
@@ -715,10 +715,31 @@
       "subs_gained": 0
     },
     {
+      "id": "k3yHdtvhelk",
+      "title": "1932 : l'Australie part en guerre contre des émeus… et perd !",
+      "published": "2026-12-24",
+      "views": 252,
+      "likes": 6,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animaux",
+        "#australie",
+        "#emeus",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#shorts"
+      ],
+      "retention_pct": 34.2,
+      "avg_seconds": 22,
+      "subs_gained": 0
+    },
+    {
       "id": "Tb4RbmS0iEc",
       "title": "Ton jeu de cartes mélangé n'a probablement JAMAIS existé 🤯",
       "published": "2026-12-22",
-      "views": 254,
+      "views": 255,
       "likes": 1,
       "comments": 0,
       "recent": false,
@@ -732,8 +753,8 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 44.3,
-      "avg_seconds": 23,
+      "retention_pct": 41.4,
+      "avg_seconds": 21,
       "subs_gained": 0
     },
     {
@@ -923,11 +944,48 @@
   ],
   "recent": [
     {
+      "id": "0wx_WO4MOBE",
+      "title": "La police traquait une tueuse… qui n'existait pas 😳",
+      "published": "2026-12-26",
+      "views": 680,
+      "likes": 4,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#adn",
+        "#enquete",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#mystere",
+        "#shorts"
+      ]
+    },
+    {
+      "id": "rxs61luZY1M",
+      "title": "Cette grenouille gèle en hiver… puis son cœur repart ! 🐸❄️",
+      "published": "2026-12-26",
+      "views": 826,
+      "likes": 14,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animaux",
+        "#grenouille",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#mystere",
+        "#science",
+        "#shorts"
+      ]
+    },
+    {
       "id": "0rO2yHC9ebE",
       "title": "Frappé 7 fois par la foudre… et la fin est encore plus folle ⚡",
       "published": "2026-12-25",
-      "views": 400,
-      "likes": 13,
+      "views": 867,
+      "likes": 21,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -945,8 +1003,8 @@
       "id": "KaWROdC0FYA",
       "title": "Pourquoi le wombat fait-il des crottes en CUBES ? 🎲",
       "published": "2026-12-25",
-      "views": 230,
-      "likes": 3,
+      "views": 470,
+      "likes": 6,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -964,8 +1022,8 @@
       "id": "Y5RgSENxKj4",
       "title": "Et si la Terre s'arrêtait de tourner d'un seul coup ? 🌍",
       "published": "2026-12-25",
-      "views": 935,
-      "likes": 16,
+      "views": 995,
+      "likes": 18,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -978,25 +1036,7 @@
         "#shorts",
         "#terre"
       ]
-    },
-    {
-      "id": "k3yHdtvhelk",
-      "title": "1932 : l'Australie part en guerre contre des émeus… et perd !",
-      "published": "2026-12-24",
-      "views": 218,
-      "likes": 6,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#animaux",
-        "#australie",
-        "#emeus",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#shorts"
-      ]
     }
   ],
-  "total_views": 28311
+  "total_views": 30632
 }
