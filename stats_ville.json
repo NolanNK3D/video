@@ -1,16 +1,18 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "retention": true,
-  "count": 22,
+  "count": 24,
   "top": [
     "Dans cette ville, le jour de ton anniversaire, tes parents doivent t'obéir 🎂👑",
     "Dans cette ville, ta taille dépend de ta note",
     "Dans cette ville, la pire note de la classe gagne un million 📝💰",
     "Dans cette ville, le Père Noël ne livre que le plus sage 🎅😇",
-    "Dans cette ville, chaque like sur ta photo te fait grandir d'un centimètre 📸📏"
+    "Dans cette ville, chaque like sur ta photo te fait grandir d'un centimètre 📸📏",
+    "Le garçon qui pouvait mettre le monde sur pause ⏸️😤"
   ],
   "flop": [
-    "Dans cette ville, le Père Noël a perdu sa liste magique (Partie 1) 🎅📜",
+    "3 vœux… pas un de plus 🧞✨",
+    "Dans cette ville, à la cantine, tu manges ce que tu mérites 🍔🫥",
     "Ne sors jamais quand la cloche sonne trois fois… (Partie 1) 🔔👻",
     "10 fois géant 🦖🔟",
     "Ne sors jamais quand la cloche sonne trois fois… (Partie 2) 🔔👻",
@@ -31,7 +33,7 @@
       "id": "OoxRZrn8Kjk",
       "title": "Dans cette ville, le jour de ton anniversaire, tes parents doivent t'obéir 🎂👑",
       "published": "2026-12-20",
-      "views": 26614,
+      "views": 26620,
       "likes": 415,
       "comments": 0,
       "recent": false,
@@ -45,7 +47,7 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 96.1,
+      "retention_pct": 96.0,
       "avg_seconds": 43,
       "subs_gained": 74
     },
@@ -53,7 +55,7 @@
       "id": "w7t7QPl27yA",
       "title": "Dans cette ville, ta taille dépend de ta note",
       "published": "2026-12-07",
-      "views": 24695,
+      "views": 24697,
       "likes": 359,
       "comments": 0,
       "recent": false,
@@ -133,7 +135,7 @@
         "#selfie",
         "#storytime"
       ],
-      "retention_pct": 61.2,
+      "retention_pct": 61.1,
       "avg_seconds": 31,
       "subs_gained": 28
     },
@@ -141,7 +143,7 @@
       "id": "5hO1lMmtsCs",
       "title": "Le garçon qui pouvait mettre le monde sur pause ⏸️😤",
       "published": "2026-12-19",
-      "views": 5189,
+      "views": 5194,
       "likes": 87,
       "comments": 0,
       "recent": false,
@@ -186,7 +188,7 @@
       "id": "Ew69QREI1Ko",
       "title": "Dans cette ville, ta note au contrôle devient ton argent de poche 📝💶",
       "published": "2026-12-18",
-      "views": 5355,
+      "views": 5361,
       "likes": 60,
       "comments": 0,
       "recent": false,
@@ -209,7 +211,7 @@
       "id": "wMs1aD7vrxA",
       "title": "Dans cette ville, le prof qui met la pire note doit danser devant l'école 📝🕺",
       "published": "2026-12-20",
-      "views": 4561,
+      "views": 4566,
       "likes": 67,
       "comments": 0,
       "recent": false,
@@ -223,7 +225,7 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 69.9,
+      "retention_pct": 69.7,
       "avg_seconds": 30,
       "subs_gained": 5
     },
@@ -231,7 +233,7 @@
       "id": "-wI72nH7Wk8",
       "title": "Dans cette ville, à Noël, tu reçois le cadeau que tu mérites 🎁🪨",
       "published": "2026-12-18",
-      "views": 5072,
+      "views": 5075,
       "likes": 38,
       "comments": 1,
       "recent": false,
@@ -253,7 +255,7 @@
       "id": "S5sLnVSD-Ps",
       "title": "Dans cette ville, tout le monde a un super-pouvoir, sauf moi 🦸🙋",
       "published": "2026-12-08",
-      "views": 3398,
+      "views": 3399,
       "likes": 45,
       "comments": 2,
       "recent": false,
@@ -276,7 +278,7 @@
       "id": "XzFnzkLdJDI",
       "title": "Dans cette ville, ton crush apparaît au-dessus de ta tête 😍💭",
       "published": "2026-12-17",
-      "views": 3001,
+      "views": 3006,
       "likes": 29,
       "comments": 1,
       "recent": false,
@@ -290,31 +292,9 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 67.8,
+      "retention_pct": 67.7,
       "avg_seconds": 32,
       "subs_gained": 3
-    },
-    {
-      "id": "136-evhE8aw",
-      "title": "Dans cette ville, ton téléphone vibre quand ton crush pense à toi 📳💘",
-      "published": "2026-12-22",
-      "views": 2770,
-      "likes": 35,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#animation",
-        "#crush",
-        "#danscetteville",
-        "#fyp",
-        "#histoire",
-        "#pourtoi",
-        "#roblox",
-        "#storytime"
-      ],
-      "retention_pct": 73.1,
-      "avg_seconds": 35,
-      "subs_gained": 4
     },
     {
       "id": "WHdryM26uC4",
@@ -334,15 +314,60 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 61.2,
+      "retention_pct": 61.1,
       "avg_seconds": 26,
       "subs_gained": 4
+    },
+    {
+      "id": "136-evhE8aw",
+      "title": "Dans cette ville, ton téléphone vibre quand ton crush pense à toi 📳💘",
+      "published": "2026-12-22",
+      "views": 2790,
+      "likes": 35,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#crush",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ],
+      "retention_pct": 70.8,
+      "avg_seconds": 33,
+      "subs_gained": 4
+    },
+    {
+      "id": "Jhh9DybJMFE",
+      "title": "Dans ce monde, tout le monde voit ton niveau de courage 🦁📉",
+      "published": "2026-12-22",
+      "views": 3037,
+      "likes": 28,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#courage",
+        "#crush",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ],
+      "retention_pct": 62.3,
+      "avg_seconds": 33,
+      "subs_gained": 8
     },
     {
       "id": "XOKrsYaZZ80",
       "title": "Dans cette ville, le roi est tiré au sort chaque matin 👑🎲",
       "published": "2026-12-14",
-      "views": 2684,
+      "views": 2687,
       "likes": 38,
       "comments": 0,
       "recent": false,
@@ -362,17 +387,16 @@
       "subs_gained": 5
     },
     {
-      "id": "Jhh9DybJMFE",
-      "title": "Dans ce monde, tout le monde voit ton niveau de courage 🦁📉",
-      "published": "2026-12-22",
-      "views": 3002,
-      "likes": 28,
-      "comments": 0,
+      "id": "rwJzJf_pX0Y",
+      "title": "Dans cette ville, quand tu bâilles, tout le monde s'endort 🥱💤",
+      "published": "2026-12-24",
+      "views": 2281,
+      "likes": 42,
+      "comments": 1,
       "recent": false,
       "hashtags": [
         "#animation",
-        "#courage",
-        "#crush",
+        "#baillement",
         "#danscetteville",
         "#fyp",
         "#histoire",
@@ -380,37 +404,15 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 61.9,
-      "avg_seconds": 32,
-      "subs_gained": 8
-    },
-    {
-      "id": "KGXLxiTzD6Y",
-      "title": "3 vœux… pas un de plus 🧞✨",
-      "published": "2026-12-16",
-      "views": 2098,
-      "likes": 32,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#animation",
-        "#danscetteville",
-        "#fyp",
-        "#histoire",
-        "#pourtoi",
-        "#roblox",
-        "#storytime",
-        "#voeux"
-      ],
-      "retention_pct": 63.1,
+      "retention_pct": 56.9,
       "avg_seconds": 27,
-      "subs_gained": 2
+      "subs_gained": 13
     },
     {
       "id": "EAxn01AFh0Q",
       "title": "Dans cette ville, le Père Noël a perdu sa liste magique (Partie 1) 🎅📜",
       "published": "2026-12-23",
-      "views": 2157,
+      "views": 2197,
       "likes": 32,
       "comments": 1,
       "recent": false,
@@ -424,15 +426,60 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 56.7,
-      "avg_seconds": 24,
-      "subs_gained": 5
+      "retention_pct": 58.5,
+      "avg_seconds": 25,
+      "subs_gained": 6
+    },
+    {
+      "id": "KGXLxiTzD6Y",
+      "title": "3 vœux… pas un de plus 🧞✨",
+      "published": "2026-12-16",
+      "views": 2100,
+      "likes": 32,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#pourtoi",
+        "#roblox",
+        "#storytime",
+        "#voeux"
+      ],
+      "retention_pct": 63.0,
+      "avg_seconds": 27,
+      "subs_gained": 2
+    },
+    {
+      "id": "PL0SER6r_SM",
+      "title": "Dans cette ville, à la cantine, tu manges ce que tu mérites 🍔🫥",
+      "published": "2026-12-24",
+      "views": 2166,
+      "likes": 27,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#cantine",
+        "#danscetteville",
+        "#ecole",
+        "#fyp",
+        "#histoire",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ],
+      "retention_pct": 61.2,
+      "avg_seconds": 30,
+      "subs_gained": 4
     },
     {
       "id": "CB2nULEDAmQ",
       "title": "Ne sors jamais quand la cloche sonne trois fois… (Partie 1) 🔔👻",
       "published": "2026-12-21",
-      "views": 2099,
+      "views": 2102,
       "likes": 35,
       "comments": 0,
       "recent": false,
@@ -446,7 +493,7 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 49.3,
+      "retention_pct": 49.2,
       "avg_seconds": 24,
       "subs_gained": 7
     },
@@ -477,7 +524,7 @@
       "id": "pMAGBKGP5ss",
       "title": "Ne sors jamais quand la cloche sonne trois fois… (Partie 2) 🔔👻",
       "published": "2026-12-21",
-      "views": 1361,
+      "views": 1367,
       "likes": 32,
       "comments": 0,
       "recent": false,
@@ -491,15 +538,15 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 46.8,
+      "retention_pct": 46.9,
       "avg_seconds": 25,
-      "subs_gained": 4
+      "subs_gained": 5
     },
     {
       "id": "xtu_vqt13Pc",
       "title": "Dans cette ville, le Père Noël a perdu sa liste magique (Partie 2) 🎅🧦",
       "published": "2026-12-23",
-      "views": 1140,
+      "views": 1166,
       "likes": 19,
       "comments": 0,
       "recent": false,
@@ -513,18 +560,56 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 45.7,
+      "retention_pct": 45.2,
       "avg_seconds": 19,
-      "subs_gained": 4
+      "subs_gained": 7
     }
   ],
   "recent": [
     {
+      "id": "mvPMBbYdHMY",
+      "title": "Dans cette ville, à minuit, tout le monde échange de corps (Partie 2) 🕛🕺",
+      "published": "2026-12-26",
+      "views": 1149,
+      "likes": 20,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#echangedecorps",
+        "#fyp",
+        "#histoire",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ]
+    },
+    {
+      "id": "FseRJhe5XSc",
+      "title": "Dans cette ville, à minuit, tout le monde échange de corps (Partie 1) 🕛🔄",
+      "published": "2026-12-26",
+      "views": 1693,
+      "likes": 22,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#echangedecorps",
+        "#fyp",
+        "#histoire",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ]
+    },
+    {
       "id": "oCVR9YTllM0",
       "title": "Dans cette ville, ton argent de poche dépend de ta gentillesse 💸😇",
       "published": "2026-12-25",
-      "views": 1890,
-      "likes": 31,
+      "views": 2534,
+      "likes": 34,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -543,8 +628,8 @@
       "id": "uzMoSXSZi0k",
       "title": "Dans cette ville, ton anniversaire dure toute une semaine… sauf le mien 🎂⏱️",
       "published": "2026-12-25",
-      "views": 1737,
-      "likes": 27,
+      "views": 2491,
+      "likes": 34,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -557,46 +642,7 @@
         "#roblox",
         "#storytime"
       ]
-    },
-    {
-      "id": "PL0SER6r_SM",
-      "title": "Dans cette ville, à la cantine, tu manges ce que tu mérites 🍔🫥",
-      "published": "2026-12-24",
-      "views": 2004,
-      "likes": 27,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#animation",
-        "#cantine",
-        "#danscetteville",
-        "#ecole",
-        "#fyp",
-        "#histoire",
-        "#pourtoi",
-        "#roblox",
-        "#storytime"
-      ]
-    },
-    {
-      "id": "rwJzJf_pX0Y",
-      "title": "Dans cette ville, quand tu bâilles, tout le monde s'endort 🥱💤",
-      "published": "2026-12-24",
-      "views": 2096,
-      "likes": 39,
-      "comments": 1,
-      "recent": true,
-      "hashtags": [
-        "#animation",
-        "#baillement",
-        "#danscetteville",
-        "#fyp",
-        "#histoire",
-        "#pourtoi",
-        "#roblox",
-        "#storytime"
-      ]
     }
   ],
-  "total_views": 137535
+  "total_views": 142290
 }
