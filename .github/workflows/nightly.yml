@@ -52,7 +52,11 @@ jobs:
       TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
       TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
     steps:
+      # dernière version de main (et pas le commit du déclenchement) : un run planifié parti en retard voit ainsi
+      # le marqueur et les statuts écrits par le run précédent, sinon il refait le même lot (vidéos en double)
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Chaîne concernée ?
         run: |
