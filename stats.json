@@ -1,13 +1,14 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "retention": true,
-  "count": 43,
+  "count": 46,
   "top": [
     "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
     "Il a vendu la tour Eiffel deux fois : l'arnaque incroyable de Victor Lustig",
     "Plier une feuille 103 fois : elle serait aussi épaisse que l'Univers observable",
     "In this town, everyone is a millionaire… except me 💰😭",
     "Il a vendu un pays entier qui n'existait pas : l'arnaque du Poyais",
+    "Et si la Terre s'arrêtait de tourner d'un seul coup ? 🌍",
     "Pourquoi les bananes sont radioactives (et pourquoi tu peux les manger)",
     "Carte sans contact : comment elle paie SANS batterie ?",
     "Pourquoi les oignons te font pleurer (c'est une arme chimique !)",
@@ -15,26 +16,27 @@
     "Évasion d'Alcatraz 1962 : les 3 détenus qu'on n'a jamais retrouvés"
   ],
   "flop": [
+    "Il a vendu un faux Vermeer aux nazis… et ça lui a sauvé la vie",
     "Ton jeu de cartes mélangé n'a probablement JAMAIS existé 🤯",
     "Cette star d'Hollywood a inventé l'idée cachée dans ton Wi-Fi",
     "Le faux géant de Cardiff : la statue qui a dupé toute l'Amérique en 1869",
     "Il a combattu 29 ans après la fin de la guerre : l'histoire folle de Hiroo Onoda",
     "Comment le GPS de ton téléphone te trouve sans jamais parler aux satellites",
     "Violette Jessop : la femme qui a survécu au Titanic et à ses deux jumeaux",
-    "Pourquoi les avions laissent des traînées blanches dans le ciel ? La vraie raison",
     "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
+    "Pourquoi les avions laissent des traînées blanches dans le ciel ? La vraie raison",
     "Apollo 13 : le filtre bricolé qui a sauvé 3 astronautes",
     "Stubby : le chien errant devenu sergent et héros de la Première Guerre mondiale"
   ],
   "best_hashtags": [
     "#arnaque",
-    "#mystere",
     "#science",
+    "#mystere",
     "#maths",
-    "#animaux",
     "#histoirevraie",
     "#lesavaistu",
-    "#minutemystere"
+    "#minutemystere",
+    "#animaux"
   ],
   "videos": [
     {
@@ -145,6 +147,28 @@
       "subs_gained": 5
     },
     {
+      "id": "Y5RgSENxKj4",
+      "title": "Et si la Terre s'arrêtait de tourner d'un seul coup ? 🌍",
+      "published": "2026-12-25",
+      "views": 1010,
+      "likes": 18,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#espace",
+        "#etsi",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#science",
+        "#shorts",
+        "#terre"
+      ],
+      "retention_pct": 57.0,
+      "avg_seconds": 28,
+      "subs_gained": 3
+    },
+    {
       "id": "Uain39U1jJE",
       "title": "Pourquoi les bananes sont radioactives (et pourquoi tu peux les manger)",
       "published": "2026-12-17",
@@ -169,7 +193,7 @@
       "id": "VVruVstAdZg",
       "title": "Carte sans contact : comment elle paie SANS batterie ?",
       "published": "2026-12-10",
-      "views": 1017,
+      "views": 1018,
       "likes": 30,
       "comments": 0,
       "recent": false,
@@ -213,7 +237,7 @@
       "id": "0FXRbXpT-Uk",
       "title": "Pourquoi la musique te donne des frissons : ton cerveau te drogue !",
       "published": "2026-12-09",
-      "views": 1096,
+      "views": 1097,
       "likes": 26,
       "comments": 0,
       "recent": false,
@@ -315,10 +339,32 @@
       "subs_gained": 1
     },
     {
+      "id": "0rO2yHC9ebE",
+      "title": "Frappé 7 fois par la foudre… et la fin est encore plus folle ⚡",
+      "published": "2026-12-25",
+      "views": 934,
+      "likes": 23,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#foudre",
+        "#histoirevraie",
+        "#insolite",
+        "#lesavaistu",
+        "#lesaviestu",
+        "#minutemystere",
+        "#record",
+        "#shorts"
+      ],
+      "retention_pct": 43.8,
+      "avg_seconds": 26,
+      "subs_gained": 0
+    },
+    {
       "id": "W1H5b23feeY",
       "title": "Ton verre d'eau contient (sûrement) du pipi de dinosaure 🦖",
       "published": "2026-12-23",
-      "views": 1057,
+      "views": 1058,
       "likes": 20,
       "comments": 0,
       "recent": false,
@@ -361,7 +407,7 @@
       "id": "x6WNC3Fg8rU",
       "title": "Ton écran ne sent pas ton doigt : il sent ton électricité",
       "published": "2026-12-15",
-      "views": 930,
+      "views": 931,
       "likes": 25,
       "comments": 1,
       "recent": false,
@@ -443,7 +489,7 @@
       "id": "_hSslb9zZJo",
       "title": "Il saute sans parachute à 5 500 mètres… et se réveille vivant !",
       "published": "2026-12-22",
-      "views": 795,
+      "views": 797,
       "likes": 16,
       "comments": 0,
       "recent": false,
@@ -499,7 +545,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 42.9,
+      "retention_pct": 43.0,
       "avg_seconds": 23,
       "subs_gained": 2
     },
@@ -563,7 +609,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 52.7,
+      "retention_pct": 52.6,
       "avg_seconds": 25,
       "subs_gained": 2
     },
@@ -609,6 +655,28 @@
       "subs_gained": 3
     },
     {
+      "id": "KaWROdC0FYA",
+      "title": "Pourquoi le wombat fait-il des crottes en CUBES ? 🎲",
+      "published": "2026-12-25",
+      "views": 487,
+      "likes": 7,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animaux",
+        "#australie",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#science",
+        "#shorts",
+        "#wombat"
+      ],
+      "retention_pct": 32.1,
+      "avg_seconds": 14,
+      "subs_gained": 0
+    },
+    {
       "id": "Ssif2k6o72M",
       "title": "Ton café ne te réveille pas vraiment : ce qu'il fait à ton cerveau",
       "published": "2026-12-13",
@@ -634,7 +702,7 @@
       "id": "PiIG9Nc0Ufo",
       "title": "1919 : une vague de mélasse de 7 mètres engloutit Boston",
       "published": "2026-12-23",
-      "views": 456,
+      "views": 458,
       "likes": 2,
       "comments": 0,
       "recent": false,
@@ -694,6 +762,27 @@
       "subs_gained": 1
     },
     {
+      "id": "k3yHdtvhelk",
+      "title": "1932 : l'Australie part en guerre contre des émeus… et perd !",
+      "published": "2026-12-24",
+      "views": 256,
+      "likes": 6,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animaux",
+        "#australie",
+        "#emeus",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#shorts"
+      ],
+      "retention_pct": 34.6,
+      "avg_seconds": 23,
+      "subs_gained": 0
+    },
+    {
       "id": "MIioE2vEGRw",
       "title": "Il a vendu un faux Vermeer aux nazis… et ça lui a sauvé la vie",
       "published": "2026-12-19",
@@ -712,27 +801,6 @@
       ],
       "retention_pct": 45.6,
       "avg_seconds": 25,
-      "subs_gained": 0
-    },
-    {
-      "id": "k3yHdtvhelk",
-      "title": "1932 : l'Australie part en guerre contre des émeus… et perd !",
-      "published": "2026-12-24",
-      "views": 252,
-      "likes": 6,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#animaux",
-        "#australie",
-        "#emeus",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#shorts"
-      ],
-      "retention_pct": 34.2,
-      "avg_seconds": 22,
       "subs_gained": 0
     },
     {
@@ -796,7 +864,7 @@
         "#mystere",
         "#shorts"
       ],
-      "retention_pct": 38.9,
+      "retention_pct": 38.5,
       "avg_seconds": 23,
       "subs_gained": 0
     },
@@ -861,6 +929,28 @@
       "subs_gained": 0
     },
     {
+      "id": "yzxYJj_rTEU",
+      "title": "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
+      "published": "2026-12-09",
+      "views": 18,
+      "likes": 1,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#catastrophe",
+        "#histoire",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#shorts",
+        "#tchernobyl",
+        "#urss"
+      ],
+      "retention_pct": 55.5,
+      "avg_seconds": 33,
+      "subs_gained": 0
+    },
+    {
       "id": "oNvulEEgsWA",
       "title": "Pourquoi les avions laissent des traînées blanches dans le ciel ? La vraie raison",
       "published": "2026-12-07",
@@ -878,28 +968,6 @@
       "retention_pct": 29.5,
       "avg_seconds": 14,
       "subs_gained": 1
-    },
-    {
-      "id": "yzxYJj_rTEU",
-      "title": "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
-      "published": "2026-12-09",
-      "views": 17,
-      "likes": 1,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#catastrophe",
-        "#histoire",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#shorts",
-        "#tchernobyl",
-        "#urss"
-      ],
-      "retention_pct": 55.5,
-      "avg_seconds": 33,
-      "subs_gained": 0
     },
     {
       "id": "6nTyRUvsK78",
@@ -944,11 +1012,46 @@
   ],
   "recent": [
     {
+      "id": "AXTyxKPMTDg",
+      "title": "Cléopâtre est plus proche de ton téléphone que de la grande pyramide 🤯",
+      "published": "2026-12-27",
+      "views": 26,
+      "likes": 0,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#cleopatre",
+        "#egypteancienne",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#pyramides",
+        "#shorts"
+      ]
+    },
+    {
+      "id": "Oa_7In-H5nw",
+      "title": "Il s'envole sur une chaise de jardin… et croise des avions ! 🎈",
+      "published": "2026-12-27",
+      "views": 144,
+      "likes": 1,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#ballons",
+        "#histoirevraie",
+        "#larrywalters",
+        "#lesavaistu",
+        "#minutemystere",
+        "#shorts"
+      ]
+    },
+    {
       "id": "0wx_WO4MOBE",
       "title": "La police traquait une tueuse… qui n'existait pas 😳",
       "published": "2026-12-26",
-      "views": 680,
-      "likes": 4,
+      "views": 795,
+      "likes": 6,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -965,8 +1068,8 @@
       "id": "rxs61luZY1M",
       "title": "Cette grenouille gèle en hiver… puis son cœur repart ! 🐸❄️",
       "published": "2026-12-26",
-      "views": 826,
-      "likes": 14,
+      "views": 891,
+      "likes": 15,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -979,64 +1082,8 @@
         "#science",
         "#shorts"
       ]
-    },
-    {
-      "id": "0rO2yHC9ebE",
-      "title": "Frappé 7 fois par la foudre… et la fin est encore plus folle ⚡",
-      "published": "2026-12-25",
-      "views": 867,
-      "likes": 21,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#foudre",
-        "#histoirevraie",
-        "#insolite",
-        "#lesavaistu",
-        "#lesaviestu",
-        "#minutemystere",
-        "#record",
-        "#shorts"
-      ]
-    },
-    {
-      "id": "KaWROdC0FYA",
-      "title": "Pourquoi le wombat fait-il des crottes en CUBES ? 🎲",
-      "published": "2026-12-25",
-      "views": 470,
-      "likes": 6,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#animaux",
-        "#australie",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#science",
-        "#shorts",
-        "#wombat"
-      ]
-    },
-    {
-      "id": "Y5RgSENxKj4",
-      "title": "Et si la Terre s'arrêtait de tourner d'un seul coup ? 🌍",
-      "published": "2026-12-25",
-      "views": 995,
-      "likes": 18,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#espace",
-        "#etsi",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#science",
-        "#shorts",
-        "#terre"
-      ]
     }
   ],
-  "total_views": 30632
+  "total_views": 31094,
+  "subscribers": 55
 }
