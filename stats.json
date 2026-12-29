@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "retention": true,
   "count": 46,
   "top": [
@@ -11,16 +11,16 @@
     "Et si la Terre s'arrêtait de tourner d'un seul coup ? 🌍",
     "Pourquoi les bananes sont radioactives (et pourquoi tu peux les manger)",
     "Carte sans contact : comment elle paie SANS batterie ?",
+    "Frappé 7 fois par la foudre… et la fin est encore plus folle ⚡",
     "Pourquoi les oignons te font pleurer (c'est une arme chimique !)",
-    "Pourquoi la musique te donne des frissons : ton cerveau te drogue !",
-    "Évasion d'Alcatraz 1962 : les 3 détenus qu'on n'a jamais retrouvés"
+    "Pourquoi la musique te donne des frissons : ton cerveau te drogue !"
   ],
   "flop": [
+    "1932 : l'Australie part en guerre contre des émeus… et perd !",
     "Il a vendu un faux Vermeer aux nazis… et ça lui a sauvé la vie",
     "Ton jeu de cartes mélangé n'a probablement JAMAIS existé 🤯",
     "Cette star d'Hollywood a inventé l'idée cachée dans ton Wi-Fi",
     "Le faux géant de Cardiff : la statue qui a dupé toute l'Amérique en 1869",
-    "Il a combattu 29 ans après la fin de la guerre : l'histoire folle de Hiroo Onoda",
     "Comment le GPS de ton téléphone te trouve sans jamais parler aux satellites",
     "Violette Jessop : la femme qui a survécu au Titanic et à ses deux jumeaux",
     "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
@@ -30,20 +30,20 @@
   ],
   "best_hashtags": [
     "#arnaque",
-    "#science",
     "#mystere",
+    "#science",
     "#maths",
+    "#physique",
     "#histoirevraie",
     "#lesavaistu",
-    "#minutemystere",
-    "#animaux"
+    "#minutemystere"
   ],
   "videos": [
     {
       "id": "2PNUxN4fXZs",
       "title": "Pourquoi les flamants roses naissent gris (et ce qui les rend roses)",
       "published": "2026-12-09",
-      "views": 1199,
+      "views": 1202,
       "likes": 17,
       "comments": 1,
       "recent": false,
@@ -150,7 +150,7 @@
       "id": "Y5RgSENxKj4",
       "title": "Et si la Terre s'arrêtait de tourner d'un seul coup ? 🌍",
       "published": "2026-12-25",
-      "views": 1010,
+      "views": 1020,
       "likes": 18,
       "comments": 0,
       "recent": false,
@@ -164,7 +164,7 @@
         "#shorts",
         "#terre"
       ],
-      "retention_pct": 57.0,
+      "retention_pct": 57.3,
       "avg_seconds": 28,
       "subs_gained": 3
     },
@@ -207,9 +207,31 @@
         "#shorts",
         "#technologie"
       ],
-      "retention_pct": 43.2,
+      "retention_pct": 43.3,
       "avg_seconds": 23,
       "subs_gained": 4
+    },
+    {
+      "id": "0rO2yHC9ebE",
+      "title": "Frappé 7 fois par la foudre… et la fin est encore plus folle ⚡",
+      "published": "2026-12-25",
+      "views": 936,
+      "likes": 23,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#foudre",
+        "#histoirevraie",
+        "#insolite",
+        "#lesavaistu",
+        "#lesaviestu",
+        "#minutemystere",
+        "#record",
+        "#shorts"
+      ],
+      "retention_pct": 55.0,
+      "avg_seconds": 33,
+      "subs_gained": 1
     },
     {
       "id": "UYqcq2XPXsk",
@@ -339,28 +361,6 @@
       "subs_gained": 1
     },
     {
-      "id": "0rO2yHC9ebE",
-      "title": "Frappé 7 fois par la foudre… et la fin est encore plus folle ⚡",
-      "published": "2026-12-25",
-      "views": 934,
-      "likes": 23,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#foudre",
-        "#histoirevraie",
-        "#insolite",
-        "#lesavaistu",
-        "#lesaviestu",
-        "#minutemystere",
-        "#record",
-        "#shorts"
-      ],
-      "retention_pct": 43.8,
-      "avg_seconds": 26,
-      "subs_gained": 0
-    },
-    {
       "id": "W1H5b23feeY",
       "title": "Ton verre d'eau contient (sûrement) du pipi de dinosaure 🦖",
       "published": "2026-12-23",
@@ -377,9 +377,30 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 35.0,
+      "retention_pct": 35.1,
       "avg_seconds": 18,
       "subs_gained": 4
+    },
+    {
+      "id": "0wx_WO4MOBE",
+      "title": "La police traquait une tueuse… qui n'existait pas 😳",
+      "published": "2026-12-26",
+      "views": 816,
+      "likes": 6,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#adn",
+        "#enquete",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#mystere",
+        "#shorts"
+      ],
+      "retention_pct": 71.8,
+      "avg_seconds": 43,
+      "subs_gained": 1
     },
     {
       "id": "Jvf4RTGatTU",
@@ -467,7 +488,7 @@
       "id": "iBZ0QuSFN-U",
       "title": "Et si la gravité était deux fois plus forte ? Ton corps n'y survivrait pas",
       "published": "2026-12-20",
-      "views": 995,
+      "views": 997,
       "likes": 20,
       "comments": 2,
       "recent": false,
@@ -486,10 +507,32 @@
       "subs_gained": 2
     },
     {
+      "id": "rxs61luZY1M",
+      "title": "Cette grenouille gèle en hiver… puis son cœur repart ! 🐸❄️",
+      "published": "2026-12-26",
+      "views": 901,
+      "likes": 15,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animaux",
+        "#grenouille",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#mystere",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 36.6,
+      "avg_seconds": 19,
+      "subs_gained": 2
+    },
+    {
       "id": "_hSslb9zZJo",
       "title": "Il saute sans parachute à 5 500 mètres… et se réveille vivant !",
       "published": "2026-12-22",
-      "views": 797,
+      "views": 798,
       "likes": 16,
       "comments": 0,
       "recent": false,
@@ -575,7 +618,7 @@
       "id": "DFIywJMCmi8",
       "title": "Pourquoi cet avion en papier a volé 69 mètres sans moteur",
       "published": "2026-12-18",
-      "views": 731,
+      "views": 732,
       "likes": 2,
       "comments": 0,
       "recent": false,
@@ -596,7 +639,7 @@
       "id": "zuDbcDx14GI",
       "title": "Pourquoi ton nez se bouche d'un côté à la fois",
       "published": "2026-12-21",
-      "views": 382,
+      "views": 383,
       "likes": 14,
       "comments": 0,
       "recent": false,
@@ -636,47 +679,6 @@
       "subs_gained": 1
     },
     {
-      "id": "4ClHlsAlQpw",
-      "title": "Pourquoi le ciel est bleu ? La vraie explication en 45 secondes",
-      "published": "2026-12-07",
-      "views": 452,
-      "likes": 8,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#ciel",
-        "#physique",
-        "#savoir",
-        "#science",
-        "#shorts"
-      ],
-      "retention_pct": 41.0,
-      "avg_seconds": 18,
-      "subs_gained": 3
-    },
-    {
-      "id": "KaWROdC0FYA",
-      "title": "Pourquoi le wombat fait-il des crottes en CUBES ? 🎲",
-      "published": "2026-12-25",
-      "views": 487,
-      "likes": 7,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#animaux",
-        "#australie",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#science",
-        "#shorts",
-        "#wombat"
-      ],
-      "retention_pct": 32.1,
-      "avg_seconds": 14,
-      "subs_gained": 0
-    },
-    {
       "id": "Ssif2k6o72M",
       "title": "Ton café ne te réveille pas vraiment : ce qu'il fait à ton cerveau",
       "published": "2026-12-13",
@@ -699,6 +701,28 @@
       "subs_gained": 4
     },
     {
+      "id": "KaWROdC0FYA",
+      "title": "Pourquoi le wombat fait-il des crottes en CUBES ? 🎲",
+      "published": "2026-12-25",
+      "views": 487,
+      "likes": 7,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animaux",
+        "#australie",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#science",
+        "#shorts",
+        "#wombat"
+      ],
+      "retention_pct": 28.6,
+      "avg_seconds": 12,
+      "subs_gained": 0
+    },
+    {
       "id": "PiIG9Nc0Ufo",
       "title": "1919 : une vague de mélasse de 7 mètres engloutit Boston",
       "published": "2026-12-23",
@@ -714,7 +738,7 @@
         "#minutemystere",
         "#shorts"
       ],
-      "retention_pct": 39.2,
+      "retention_pct": 39.1,
       "avg_seconds": 21,
       "subs_gained": 0
     },
@@ -778,7 +802,7 @@
         "#minutemystere",
         "#shorts"
       ],
-      "retention_pct": 34.6,
+      "retention_pct": 35.0,
       "avg_seconds": 23,
       "subs_gained": 0
     },
@@ -866,25 +890,6 @@
       ],
       "retention_pct": 38.5,
       "avg_seconds": 23,
-      "subs_gained": 0
-    },
-    {
-      "id": "tjTypPSsYak",
-      "title": "Il a combattu 29 ans après la fin de la guerre : l'histoire folle de Hiroo Onoda",
-      "published": "2026-12-07",
-      "views": 28,
-      "likes": 4,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#hirooonoda",
-        "#histoire",
-        "#japon",
-        "#secondeguerremondiale",
-        "#shorts"
-      ],
-      "retention_pct": 39.6,
-      "avg_seconds": 22,
       "subs_gained": 0
     },
     {
@@ -1012,11 +1017,47 @@
   ],
   "recent": [
     {
+      "id": "Ht2vByZZUy0",
+      "title": "Il a vendu le pont de Brooklyn… plusieurs fois ! 🌉",
+      "published": "2026-12-28",
+      "views": 211,
+      "likes": 3,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#arnaque",
+        "#georgeparker",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#newyork",
+        "#shorts"
+      ]
+    },
+    {
+      "id": "yMGac15psZo",
+      "title": "Ton glaçon devrait couler… et heureusement qu'il flotte !",
+      "published": "2026-12-28",
+      "views": 1,
+      "likes": 0,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#eau",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#physique",
+        "#science",
+        "#shorts"
+      ]
+    },
+    {
       "id": "AXTyxKPMTDg",
       "title": "Cléopâtre est plus proche de ton téléphone que de la grande pyramide 🤯",
       "published": "2026-12-27",
-      "views": 26,
-      "likes": 0,
+      "views": 51,
+      "likes": 1,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -1033,8 +1074,8 @@
       "id": "Oa_7In-H5nw",
       "title": "Il s'envole sur une chaise de jardin… et croise des avions ! 🎈",
       "published": "2026-12-27",
-      "views": 144,
-      "likes": 1,
+      "views": 161,
+      "likes": 2,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -1045,45 +1086,8 @@
         "#minutemystere",
         "#shorts"
       ]
-    },
-    {
-      "id": "0wx_WO4MOBE",
-      "title": "La police traquait une tueuse… qui n'existait pas 😳",
-      "published": "2026-12-26",
-      "views": 795,
-      "likes": 6,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#adn",
-        "#enquete",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#mystere",
-        "#shorts"
-      ]
-    },
-    {
-      "id": "rxs61luZY1M",
-      "title": "Cette grenouille gèle en hiver… puis son cœur repart ! 🐸❄️",
-      "published": "2026-12-26",
-      "views": 891,
-      "likes": 15,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#animaux",
-        "#grenouille",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#mystere",
-        "#science",
-        "#shorts"
-      ]
     }
   ],
-  "total_views": 31094,
-  "subscribers": 55
+  "total_views": 30919,
+  "subscribers": 56
 }
