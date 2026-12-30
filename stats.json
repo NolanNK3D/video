@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "retention": true,
   "count": 46,
   "top": [
@@ -11,9 +11,9 @@
     "Et si la Terre s'arrêtait de tourner d'un seul coup ? 🌍",
     "Pourquoi les bananes sont radioactives (et pourquoi tu peux les manger)",
     "Carte sans contact : comment elle paie SANS batterie ?",
+    "La police traquait une tueuse… qui n'existait pas 😳",
     "Frappé 7 fois par la foudre… et la fin est encore plus folle ⚡",
-    "Pourquoi les oignons te font pleurer (c'est une arme chimique !)",
-    "Pourquoi la musique te donne des frissons : ton cerveau te drogue !"
+    "Pourquoi les oignons te font pleurer (c'est une arme chimique !)"
   ],
   "flop": [
     "1932 : l'Australie part en guerre contre des émeus… et perd !",
@@ -21,22 +21,22 @@
     "Ton jeu de cartes mélangé n'a probablement JAMAIS existé 🤯",
     "Cette star d'Hollywood a inventé l'idée cachée dans ton Wi-Fi",
     "Le faux géant de Cardiff : la statue qui a dupé toute l'Amérique en 1869",
-    "Comment le GPS de ton téléphone te trouve sans jamais parler aux satellites",
-    "Violette Jessop : la femme qui a survécu au Titanic et à ses deux jumeaux",
+    "Il s'envole sur une chaise de jardin… et croise des avions ! 🎈",
+    "Cléopâtre est plus proche de ton téléphone que de la grande pyramide 🤯",
     "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
-    "Pourquoi les avions laissent des traînées blanches dans le ciel ? La vraie raison",
+    "Violette Jessop : la femme qui a survécu au Titanic et à ses deux jumeaux",
     "Apollo 13 : le filtre bricolé qui a sauvé 3 astronautes",
     "Stubby : le chien errant devenu sergent et héros de la Première Guerre mondiale"
   ],
   "best_hashtags": [
+    "#savoir",
     "#arnaque",
-    "#mystere",
     "#science",
+    "#mystere",
+    "#technologie",
     "#maths",
     "#physique",
-    "#histoirevraie",
-    "#lesavaistu",
-    "#minutemystere"
+    "#animaux"
   ],
   "videos": [
     {
@@ -150,7 +150,7 @@
       "id": "Y5RgSENxKj4",
       "title": "Et si la Terre s'arrêtait de tourner d'un seul coup ? 🌍",
       "published": "2026-12-25",
-      "views": 1020,
+      "views": 1021,
       "likes": 18,
       "comments": 0,
       "recent": false,
@@ -164,7 +164,7 @@
         "#shorts",
         "#terre"
       ],
-      "retention_pct": 57.3,
+      "retention_pct": 56.9,
       "avg_seconds": 28,
       "subs_gained": 3
     },
@@ -207,15 +207,36 @@
         "#shorts",
         "#technologie"
       ],
-      "retention_pct": 43.3,
+      "retention_pct": 43.4,
       "avg_seconds": 23,
       "subs_gained": 4
+    },
+    {
+      "id": "0wx_WO4MOBE",
+      "title": "La police traquait une tueuse… qui n'existait pas 😳",
+      "published": "2026-12-26",
+      "views": 816,
+      "likes": 6,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#adn",
+        "#enquete",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#mystere",
+        "#shorts"
+      ],
+      "retention_pct": 90.0,
+      "avg_seconds": 54,
+      "subs_gained": 1
     },
     {
       "id": "0rO2yHC9ebE",
       "title": "Frappé 7 fois par la foudre… et la fin est encore plus folle ⚡",
       "published": "2026-12-25",
-      "views": 936,
+      "views": 938,
       "likes": 23,
       "comments": 0,
       "recent": false,
@@ -229,8 +250,8 @@
         "#record",
         "#shorts"
       ],
-      "retention_pct": 55.0,
-      "avg_seconds": 33,
+      "retention_pct": 53.6,
+      "avg_seconds": 32,
       "subs_gained": 1
     },
     {
@@ -364,7 +385,7 @@
       "id": "W1H5b23feeY",
       "title": "Ton verre d'eau contient (sûrement) du pipi de dinosaure 🦖",
       "published": "2026-12-23",
-      "views": 1058,
+      "views": 1059,
       "likes": 20,
       "comments": 0,
       "recent": false,
@@ -377,30 +398,9 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 35.1,
+      "retention_pct": 35.0,
       "avg_seconds": 18,
       "subs_gained": 4
-    },
-    {
-      "id": "0wx_WO4MOBE",
-      "title": "La police traquait une tueuse… qui n'existait pas 😳",
-      "published": "2026-12-26",
-      "views": 816,
-      "likes": 6,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#adn",
-        "#enquete",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#mystere",
-        "#shorts"
-      ],
-      "retention_pct": 71.8,
-      "avg_seconds": 43,
-      "subs_gained": 1
     },
     {
       "id": "Jvf4RTGatTU",
@@ -510,8 +510,8 @@
       "id": "rxs61luZY1M",
       "title": "Cette grenouille gèle en hiver… puis son cœur repart ! 🐸❄️",
       "published": "2026-12-26",
-      "views": 901,
-      "likes": 15,
+      "views": 911,
+      "likes": 16,
       "comments": 0,
       "recent": false,
       "hashtags": [
@@ -524,9 +524,9 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 36.6,
+      "retention_pct": 37.2,
       "avg_seconds": 19,
-      "subs_gained": 2
+      "subs_gained": 3
     },
     {
       "id": "_hSslb9zZJo",
@@ -726,7 +726,7 @@
       "id": "PiIG9Nc0Ufo",
       "title": "1919 : une vague de mélasse de 7 mètres engloutit Boston",
       "published": "2026-12-23",
-      "views": 458,
+      "views": 460,
       "likes": 2,
       "comments": 0,
       "recent": false,
@@ -802,7 +802,7 @@
         "#minutemystere",
         "#shorts"
       ],
-      "retention_pct": 35.0,
+      "retention_pct": 34.9,
       "avg_seconds": 23,
       "subs_gained": 0
     },
@@ -893,22 +893,66 @@
       "subs_gained": 0
     },
     {
-      "id": "GifPmKko4kY",
-      "title": "Comment le GPS de ton téléphone te trouve sans jamais parler aux satellites",
-      "published": "2026-12-07",
-      "views": 36,
+      "id": "Oa_7In-H5nw",
+      "title": "Il s'envole sur une chaise de jardin… et croise des avions ! 🎈",
+      "published": "2026-12-27",
+      "views": 162,
       "likes": 2,
       "comments": 0,
       "recent": false,
       "hashtags": [
-        "#gps",
-        "#savoir",
-        "#science",
-        "#shorts",
-        "#technologie"
+        "#ballons",
+        "#histoirevraie",
+        "#larrywalters",
+        "#lesavaistu",
+        "#minutemystere",
+        "#shorts"
       ],
-      "retention_pct": 28.6,
-      "avg_seconds": 13,
+      "retention_pct": 35.9,
+      "avg_seconds": 19,
+      "subs_gained": 0
+    },
+    {
+      "id": "AXTyxKPMTDg",
+      "title": "Cléopâtre est plus proche de ton téléphone que de la grande pyramide 🤯",
+      "published": "2026-12-27",
+      "views": 58,
+      "likes": 1,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#cleopatre",
+        "#egypteancienne",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#pyramides",
+        "#shorts"
+      ],
+      "retention_pct": 37.7,
+      "avg_seconds": 19,
+      "subs_gained": 0
+    },
+    {
+      "id": "yzxYJj_rTEU",
+      "title": "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
+      "published": "2026-12-09",
+      "views": 20,
+      "likes": 1,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#catastrophe",
+        "#histoire",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#shorts",
+        "#tchernobyl",
+        "#urss"
+      ],
+      "retention_pct": 64.1,
+      "avg_seconds": 39,
       "subs_gained": 0
     },
     {
@@ -934,47 +978,6 @@
       "subs_gained": 0
     },
     {
-      "id": "yzxYJj_rTEU",
-      "title": "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
-      "published": "2026-12-09",
-      "views": 18,
-      "likes": 1,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#catastrophe",
-        "#histoire",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#shorts",
-        "#tchernobyl",
-        "#urss"
-      ],
-      "retention_pct": 55.5,
-      "avg_seconds": 33,
-      "subs_gained": 0
-    },
-    {
-      "id": "oNvulEEgsWA",
-      "title": "Pourquoi les avions laissent des traînées blanches dans le ciel ? La vraie raison",
-      "published": "2026-12-07",
-      "views": 7,
-      "likes": 3,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#avion",
-        "#meteo",
-        "#savoir",
-        "#science",
-        "#shorts"
-      ],
-      "retention_pct": 29.5,
-      "avg_seconds": 14,
-      "subs_gained": 1
-    },
-    {
       "id": "6nTyRUvsK78",
       "title": "Apollo 13 : le filtre bricolé qui a sauvé 3 astronautes",
       "published": "2026-12-08",
@@ -997,7 +1000,7 @@
       "id": "SfOdmcsKZwg",
       "title": "Stubby : le chien errant devenu sergent et héros de la Première Guerre mondiale",
       "published": "2026-12-20",
-      "views": 7,
+      "views": 10,
       "likes": 0,
       "comments": 0,
       "recent": false,
@@ -1017,11 +1020,46 @@
   ],
   "recent": [
     {
+      "id": "X1MO5IROLM8",
+      "title": "Cette ville brûle sous terre depuis plus de 60 ans 🔥",
+      "published": "2026-12-29",
+      "views": 255,
+      "likes": 4,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#centralia",
+        "#histoirevraie",
+        "#incendie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#mystere",
+        "#shorts"
+      ]
+    },
+    {
+      "id": "E1zrrA_l0XU",
+      "title": "18 ans coincé dans un aéroport à Paris : l'histoire vraie et sa fin incroyable",
+      "published": "2026-12-29",
+      "views": 427,
+      "likes": 4,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#aeroport",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#leterminal",
+        "#minutemystere",
+        "#shorts"
+      ]
+    },
+    {
       "id": "Ht2vByZZUy0",
       "title": "Il a vendu le pont de Brooklyn… plusieurs fois ! 🌉",
       "published": "2026-12-28",
-      "views": 211,
-      "likes": 3,
+      "views": 237,
+      "likes": 5,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -1051,43 +1089,8 @@
         "#science",
         "#shorts"
       ]
-    },
-    {
-      "id": "AXTyxKPMTDg",
-      "title": "Cléopâtre est plus proche de ton téléphone que de la grande pyramide 🤯",
-      "published": "2026-12-27",
-      "views": 51,
-      "likes": 1,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#cleopatre",
-        "#egypteancienne",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#pyramides",
-        "#shorts"
-      ]
-    },
-    {
-      "id": "Oa_7In-H5nw",
-      "title": "Il s'envole sur une chaise de jardin… et croise des avions ! 🎈",
-      "published": "2026-12-27",
-      "views": 161,
-      "likes": 2,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#ballons",
-        "#histoirevraie",
-        "#larrywalters",
-        "#lesavaistu",
-        "#minutemystere",
-        "#shorts"
-      ]
     }
   ],
-  "total_views": 30919,
-  "subscribers": 56
+  "total_views": 31613,
+  "subscribers": 57
 }
