@@ -134,7 +134,7 @@ jobs:
           case "$VF_CHANNEL" in
             ville) want_id=UC0HasW8NVNtpcRZLy6WFwug ;;  # Rico Cubik (FR)
             town)  want_id=UCvfaamU06ra0ndvsGRwopRw ;;  # Rico Cubik EN (ex-Minute Mystère)
-            nuit)  want_id="" ;;                         # Minuit 3D : toute chaîne SAUF les deux autres
+            nuit)  want_id=UCEF-v4R4SaR0H-2eutgTqEw ;;  # Minuit 3D
             *)     want_id=UCvfaamU06ra0ndvsGRwopRw ;;
           esac
           if [ -z "$want_id" ]; then
