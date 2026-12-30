@@ -3,9 +3,9 @@
     {
       "ep": 1,
       "title": "Tu reçois un SMS de ton propre numéro (Épisode 1)",
-      "title_emojis": "📱🌑",
+      "title_emojis": "📱👁️",
       "thumb_text": "NE TE RETOURNE PAS",
-      "hook": "Ton propre numéro t'écrit : « Ne te retourne pas. »",
+      "hook": "Ton propre numéro t'envoie un SMS : « Ne te retourne pas. »",
       "type": "ville",
       "ville": {
         "cast": [
@@ -24,11 +24,11 @@
             "id": "chose",
             "name": "la chose",
             "gender": "garçon",
-            "shirt": "#0b0b0f",
-            "pants": "#0b0b0f",
-            "skin": "#15151a",
+            "shirt": "#0a0a0a",
+            "pants": "#0a0a0a",
+            "skin": "#111111",
             "hair": "#000000",
-            "hairStyle": "bald",
+            "hairStyle": "short",
             "accessory": "none"
           }
         ],
@@ -40,10 +40,10 @@
           "actors": [
             {
               "id": "toi",
-              "action": "shocked",
+              "action": "idle",
               "expr": "scared",
               "scale": 1.0,
-              "label": "1 MESSAGE",
+              "label": "1 SMS",
               "labelColor": "#ff2b2b",
               "fx": "none"
             },
@@ -51,7 +51,7 @@
               "id": "chose",
               "action": "idle",
               "expr": "neutral",
-              "scale": 1.4,
+              "scale": 1.5,
               "label": "",
               "labelColor": "#ff2b2b",
               "fx": "shadow"
@@ -61,9 +61,9 @@
       },
       "scenes": [
         {
-          "voiceover_text": "Trois heures treize. Tu es seul, toutes portes fermées à clé.",
+          "voiceover_text": "Trois heures du matin. Tu es seul, porte verrouillée.",
           "on_screen_text": "",
-          "visual_hint": "Toi, assis dans le salon sombre.",
+          "visual_hint": "Toi, assis seul dans la maison sombre.",
           "stage": {
             "place": "house",
             "time": "night",
@@ -75,7 +75,7 @@
                 "action": "sit",
                 "expr": "scared",
                 "scale": 1.0,
-                "label": "3:13",
+                "label": "3:00",
                 "labelColor": "#ff2b2b",
                 "fx": "none"
               }
@@ -83,9 +83,9 @@
           }
         },
         {
-          "voiceover_text": "Tu réponds : « Qui es-tu ? » Les trois points clignotent déjà.",
+          "voiceover_text": "Tu réponds : « Qui es-tu ? »",
           "on_screen_text": "",
-          "visual_hint": "Tu fixes l'écran, la réponse s'écrit.",
+          "visual_hint": "Toi, tendu, qui réponds au message.",
           "stage": {
             "place": "house",
             "time": "night",
@@ -97,7 +97,7 @@
                 "action": "think",
                 "expr": "scared",
                 "scale": 1.0,
-                "label": "...",
+                "label": "",
                 "labelColor": "#ff2b2b",
                 "fx": "none"
               }
@@ -105,9 +105,53 @@
           }
         },
         {
-          "voiceover_text": "« Je suis toi, dans dix minutes. Règle numéro un : ne te retourne jamais. »",
+          "voiceover_text": "Réponse immédiate : « Toi. Dans dix minutes. »",
           "on_screen_text": "",
-          "visual_hint": "Gros plan sur ton visage effrayé.",
+          "visual_hint": "Gros plan sur ton visage sous le choc.",
+          "stage": {
+            "place": "house",
+            "time": "night",
+            "shot": "close",
+            "focus": "toi",
+            "actors": [
+              {
+                "id": "toi",
+                "action": "shocked",
+                "expr": "shocked",
+                "scale": 1.0,
+                "label": "10 MIN",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Une photo arrive. C'est ton dos, pris à l'instant.",
+          "on_screen_text": "",
+          "visual_hint": "Toi, immobile, seul au milieu de la pièce.",
+          "stage": {
+            "place": "house",
+            "time": "night",
+            "shot": "wide",
+            "focus": "toi",
+            "actors": [
+              {
+                "id": "toi",
+                "action": "idle",
+                "expr": "scared",
+                "scale": 1.0,
+                "label": "1 PHOTO",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Au bord de l'image, des doigts noirs se tendent vers toi.",
+          "on_screen_text": "",
+          "visual_hint": "Ton visage terrifié en découvrant le détail de la photo.",
           "stage": {
             "place": "house",
             "time": "night",
@@ -119,7 +163,7 @@
                 "action": "shocked",
                 "expr": "scared",
                 "scale": 1.0,
-                "label": "RÈGLE 1",
+                "label": "",
                 "labelColor": "#ff2b2b",
                 "fx": "none"
               }
@@ -127,14 +171,36 @@
           }
         },
         {
-          "voiceover_text": "Derrière toi, le parquet craque. Une fois. Puis plus près.",
+          "voiceover_text": "Tu avances dans le couloir, sans te retourner.",
           "on_screen_text": "",
-          "visual_hint": "Au fond de la pièce, une silhouette noire derrière toi.",
+          "visual_hint": "Toi, qui marches dans le couloir sombre.",
           "stage": {
-            "place": "house",
+            "place": "corridor",
+            "time": "night",
+            "shot": "medium",
+            "focus": "toi",
+            "actors": [
+              {
+                "id": "toi",
+                "action": "walk",
+                "expr": "scared",
+                "scale": 1.0,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Derrière toi, le parquet craque. Tu t'arrêtes. Lui, non.",
+          "on_screen_text": "",
+          "visual_hint": "Tu es figé ; la silhouette noire avance au fond du couloir.",
+          "stage": {
+            "place": "corridor",
             "time": "night",
             "shot": "wide",
-            "focus": "chose",
+            "focus": "toi",
             "actors": [
               {
                 "id": "toi",
@@ -149,7 +215,7 @@
                 "id": "chose",
                 "action": "walk",
                 "expr": "neutral",
-                "scale": 1.4,
+                "scale": 1.5,
                 "label": "",
                 "labelColor": "#ff2b2b",
                 "fx": "shadow"
@@ -158,13 +224,13 @@
           }
         },
         {
-          "voiceover_text": "Nouveau message : une photo de ton dos, prise à l'instant.",
+          "voiceover_text": "Nouveau SMS : « Il a compris que tu sais. »",
           "on_screen_text": "",
-          "visual_hint": "Tu découvres la photo sur ton écran, figé.",
+          "visual_hint": "Gros plan sur ton visage effrayé dans le couloir.",
           "stage": {
-            "place": "house",
+            "place": "corridor",
             "time": "night",
-            "shot": "medium",
+            "shot": "close",
             "focus": "toi",
             "actors": [
               {
@@ -172,7 +238,7 @@
                 "action": "shocked",
                 "expr": "scared",
                 "scale": 1.0,
-                "label": "PHOTO",
+                "label": "3:07",
                 "labelColor": "#ff2b2b",
                 "fx": "none"
               }
@@ -180,93 +246,9 @@
           }
         },
         {
-          "voiceover_text": "Sur la photo, une main noire flotte au-dessus de ton épaule.",
+          "voiceover_text": "La lumière s'éteint. Un souffle glacé touche ta nuque.",
           "on_screen_text": "",
-          "visual_hint": "La silhouette noire tend le bras juste derrière toi.",
-          "stage": {
-            "place": "house",
-            "time": "night",
-            "shot": "medium",
-            "focus": "toi",
-            "actors": [
-              {
-                "id": "toi",
-                "action": "idle",
-                "expr": "scared",
-                "scale": 1.0,
-                "label": "",
-                "labelColor": "#ff2b2b",
-                "fx": "none"
-              },
-              {
-                "id": "chose",
-                "action": "point",
-                "expr": "neutral",
-                "scale": 1.4,
-                "label": "",
-                "labelColor": "#ff2b2b",
-                "fx": "shadow"
-              }
-            ]
-          }
-        },
-        {
-          "voiceover_text": "Un souffle glacé touche ta nuque. Tu fonces vers la porte.",
-          "on_screen_text": "",
-          "visual_hint": "Tu fuis dans le couloir, la silhouette te suit.",
-          "stage": {
-            "place": "corridor",
-            "time": "night",
-            "shot": "wide",
-            "focus": "toi",
-            "actors": [
-              {
-                "id": "toi",
-                "action": "run",
-                "expr": "scared",
-                "scale": 1.0,
-                "label": "",
-                "labelColor": "#ff2b2b",
-                "fx": "none"
-              },
-              {
-                "id": "chose",
-                "action": "walk",
-                "expr": "neutral",
-                "scale": 1.4,
-                "label": "",
-                "labelColor": "#ff2b2b",
-                "fx": "shadow"
-              }
-            ]
-          }
-        },
-        {
-          "voiceover_text": "Ton téléphone vibre : « N'ouvre surtout pas. Dehors, c'est pire. »",
-          "on_screen_text": "",
-          "visual_hint": "Tu t'arrêtes net devant la porte.",
-          "stage": {
-            "place": "corridor",
-            "time": "night",
-            "shot": "medium",
-            "focus": "toi",
-            "actors": [
-              {
-                "id": "toi",
-                "action": "shocked",
-                "expr": "scared",
-                "scale": 1.0,
-                "label": "3:22",
-                "labelColor": "#ff2b2b",
-                "fx": "none"
-              }
-            ]
-          }
-        },
-        {
-          "voiceover_text": "Alors, contre ton oreille, ta propre voix murmure : « Ouvre. »",
-          "on_screen_text": "",
-          "visual_hint": "La chose en gros plan, immense et noire.",
+          "visual_hint": "Gros plan sur la chose, juste derrière toi.",
           "stage": {
             "place": "corridor",
             "time": "night",
@@ -276,25 +258,12 @@
               {
                 "id": "chose",
                 "action": "idle",
-                "expr": "neutral",
-                "scale": 1.4,
+                "expr": "angry",
+                "scale": 1.5,
                 "label": "",
                 "labelColor": "#ff2b2b",
                 "fx": "shadow"
-              }
-            ]
-          }
-        },
-        {
-          "voiceover_text": "La lumière s'éteint. La poignée tourne toute seule.",
-          "on_screen_text": "",
-          "visual_hint": "Toi, coincé entre la porte et la silhouette.",
-          "stage": {
-            "place": "corridor",
-            "time": "night",
-            "shot": "low",
-            "focus": "toi",
-            "actors": [
+              },
               {
                 "id": "toi",
                 "action": "shocked",
@@ -303,12 +272,34 @@
                 "label": "",
                 "labelColor": "#ff2b2b",
                 "fx": "none"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Devant toi, la porte d'entrée. À côté, le placard.",
+          "on_screen_text": "",
+          "visual_hint": "Toi, face aux deux issues, la silhouette dans ton dos.",
+          "stage": {
+            "place": "corridor",
+            "time": "night",
+            "shot": "medium",
+            "focus": "toi",
+            "actors": [
+              {
+                "id": "toi",
+                "action": "think",
+                "expr": "scared",
+                "scale": 1.0,
+                "label": "A ou B",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
               },
               {
                 "id": "chose",
                 "action": "idle",
                 "expr": "neutral",
-                "scale": 1.4,
+                "scale": 1.5,
                 "label": "",
                 "labelColor": "#ff2b2b",
                 "fx": "shadow"
@@ -317,9 +308,31 @@
           }
         },
         {
-          "voiceover_text": "A, tu ouvres. B, tu te retournes. Écris A ou B en commentaire.",
+          "voiceover_text": "Dernier SMS : « Moi, j'ai choisi trop tard. »",
           "on_screen_text": "",
-          "visual_hint": "Tu restes figé, le choix devant toi.",
+          "visual_hint": "Gros plan sur ton visage horrifié qui lit le dernier message.",
+          "stage": {
+            "place": "corridor",
+            "time": "night",
+            "shot": "close",
+            "focus": "toi",
+            "actors": [
+              {
+                "id": "toi",
+                "action": "shocked",
+                "expr": "shocked",
+                "scale": 1.0,
+                "label": "1 SMS",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Tu fuis dehors… ou tu te caches dans le placard ? Écris A ou B en commentaire.",
+          "on_screen_text": "",
+          "visual_hint": "Toi, hésitant, la silhouette derrière.",
           "stage": {
             "place": "corridor",
             "time": "night",
@@ -328,18 +341,18 @@
             "actors": [
               {
                 "id": "toi",
-                "action": "idle",
+                "action": "think",
                 "expr": "scared",
                 "scale": 1.0,
-                "label": "A OU B ?",
+                "label": "A ou B ?",
                 "labelColor": "#ff2b2b",
                 "fx": "none"
               },
               {
                 "id": "chose",
                 "action": "idle",
-                "expr": "neutral",
-                "scale": 1.4,
+                "expr": "angry",
+                "scale": 1.5,
                 "label": "",
                 "labelColor": "#ff2b2b",
                 "fx": "shadow"
@@ -348,14 +361,14 @@
           }
         }
       ],
-      "description": "Il est trois heures treize, et je reçois un SMS de mon propre numéro. Règle numéro un : ne jamais me retourner. Mais derrière moi, le parquet vient de craquer… 👀\n\nEt toi, tu ouvres la porte ou tu te retournes ? Vote A ou B en commentaire 👇",
+      "description": "Tu reçois un SMS de ton propre numéro à trois heures du matin. Il ne dit qu'une chose : ne te retourne pas… 👀\n\nEt toi, tu choisis A ou B ? Vote en commentaire : la suite dépend de toi 👇",
       "hashtags": [
-        "#regles",
-        "#sms"
+        "#sms",
+        "#horreur"
       ],
       "choix": [
-        "Ouvrir la porte et sortir",
-        "Te retourner vers la chose"
+        "Tu fuis dehors",
+        "Tu te caches au placard"
       ],
       "horreur": true
     }

@@ -4,7 +4,7 @@
       "ep": 1,
       "title": "Ne réponds jamais si on frappe trois fois après minuit (Épisode 1)",
       "title_emojis": "🚪👁️",
-      "thumb_text": "N'OUVRE SURTOUT PAS",
+      "thumb_text": "NE RÉPONDS PAS",
       "hook": "Si on frappe trois fois après minuit, ne réponds jamais.",
       "type": "ville",
       "ville": {
@@ -22,18 +22,29 @@
           },
           {
             "id": "chose",
-            "name": "La chose",
-            "gender": "garçon",
-            "shirt": "#0b0b0f",
-            "pants": "#0b0b0f",
-            "skin": "#15151a",
+            "name": "la chose",
+            "gender": "fille",
+            "shirt": "#111111",
+            "pants": "#0a0a0a",
+            "skin": "#1a1a1a",
             "hair": "#000000",
-            "hairStyle": "bald",
+            "hairStyle": "long",
+            "accessory": "none"
+          },
+          {
+            "id": "lina",
+            "name": "Lina",
+            "gender": "fille",
+            "shirt": "#d98cb3",
+            "pants": "#6b5b8c",
+            "skin": "#e9c4a0",
+            "hair": "#4a2e1c",
+            "hairStyle": "long",
             "accessory": "none"
           }
         ],
         "hook_stage": {
-          "place": "corridor",
+          "place": "street",
           "time": "night",
           "shot": "wide",
           "focus": "chose",
@@ -52,7 +63,7 @@
               "action": "idle",
               "expr": "neutral",
               "scale": 1.5,
-              "label": "TOC TOC TOC",
+              "label": "RÈGLE 1",
               "labelColor": "#ff2b2b",
               "fx": "shadow"
             }
@@ -61,21 +72,52 @@
       },
       "scenes": [
         {
-          "voiceover_text": "Minuit trois. Tu es seul. Toc. Toc. Toc.",
+          "voiceover_text": "Ce soir, tu gardes Lina, ta petite sœur.",
           "on_screen_text": "",
-          "visual_hint": "Assis seul dans le salon sombre, tu te figes en entendant frapper.",
+          "visual_hint": "Toi et Lina dans la maison, la nuit.",
           "stage": {
             "place": "house",
             "time": "night",
-            "shot": "wide",
+            "shot": "medium",
             "focus": "toi",
             "actors": [
               {
                 "id": "toi",
-                "action": "sit",
-                "expr": "scared",
+                "action": "wave",
+                "expr": "neutral",
                 "scale": 1.0,
-                "label": "00:03",
+                "label": "",
+                "labelColor": "#4d96ff",
+                "fx": "none"
+              },
+              {
+                "id": "lina",
+                "action": "idle",
+                "expr": "happy",
+                "scale": 0.75,
+                "label": "LINA",
+                "labelColor": "#4d96ff",
+                "fx": "none"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Sur le frigo, maman a souligné cette règle deux fois.",
+          "on_screen_text": "",
+          "visual_hint": "Tu lis la règle, seul dans la cuisine.",
+          "stage": {
+            "place": "house",
+            "time": "night",
+            "shot": "medium",
+            "focus": "toi",
+            "actors": [
+              {
+                "id": "toi",
+                "action": "think",
+                "expr": "neutral",
+                "scale": 1.0,
+                "label": "RÈGLE 1",
                 "labelColor": "#ff2b2b",
                 "fx": "none"
               }
@@ -83,13 +125,35 @@
           }
         },
         {
-          "voiceover_text": "Tu retiens ton souffle. La poignée descend, tout doucement.",
+          "voiceover_text": "Minuit treize. Toc. Toc. Toc.",
           "on_screen_text": "",
-          "visual_hint": "Gros plan sur ton visage figé, les yeux rivés sur la porte.",
+          "visual_hint": "Tu sursautes au bruit.",
           "stage": {
             "place": "house",
             "time": "night",
             "shot": "close",
+            "focus": "toi",
+            "actors": [
+              {
+                "id": "toi",
+                "action": "shocked",
+                "expr": "shocked",
+                "scale": 1.0,
+                "label": "0:13",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Tu ne bouges plus. Derrière la porte, quelque chose respire.",
+          "on_screen_text": "",
+          "visual_hint": "Tu restes figé, seul et petit dans le couloir.",
+          "stage": {
+            "place": "corridor",
+            "time": "night",
+            "shot": "wide",
             "focus": "toi",
             "actors": [
               {
@@ -107,9 +171,31 @@
         {
           "voiceover_text": "Puis une voix : « C'est maman. J'ai oublié mes clés. »",
           "on_screen_text": "",
-          "visual_hint": "Tu avances vers la porte, hésitant.",
+          "visual_hint": "Tu écoutes, hésitant, près de la porte.",
           "stage": {
-            "place": "house",
+            "place": "corridor",
+            "time": "night",
+            "shot": "medium",
+            "focus": "toi",
+            "actors": [
+              {
+                "id": "toi",
+                "action": "think",
+                "expr": "neutral",
+                "scale": 1.0,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Exactement sa voix. Ta main touche déjà la poignée.",
+          "on_screen_text": "",
+          "visual_hint": "Tu avances vers la porte, la main tendue.",
+          "stage": {
+            "place": "corridor",
             "time": "night",
             "shot": "medium",
             "focus": "toi",
@@ -127,41 +213,19 @@
           }
         },
         {
-          "voiceover_text": "C'est exactement sa voix. Même sa petite toux.",
+          "voiceover_text": "Ton téléphone vibre. Maman : « Je suis au travail. Tout va bien ? »",
           "on_screen_text": "",
-          "visual_hint": "Tu réfléchis devant la porte, presque rassuré.",
+          "visual_hint": "Ton visage terrifié devant le message.",
           "stage": {
-            "place": "house",
+            "place": "corridor",
             "time": "night",
             "shot": "close",
             "focus": "toi",
             "actors": [
               {
                 "id": "toi",
-                "action": "think",
-                "expr": "neutral",
-                "scale": 1.0,
-                "label": "",
-                "labelColor": "#ff2b2b",
-                "fx": "none"
-              }
-            ]
-          }
-        },
-        {
-          "voiceover_text": "Ta main touche le verrou. Ton téléphone vibre.",
-          "on_screen_text": "",
-          "visual_hint": "Tu t'arrêtes net, la main tendue vers la porte.",
-          "stage": {
-            "place": "house",
-            "time": "night",
-            "shot": "medium",
-            "focus": "toi",
-            "actors": [
-              {
-                "id": "toi",
-                "action": "point",
-                "expr": "shocked",
+                "action": "shocked",
+                "expr": "scared",
                 "scale": 1.0,
                 "label": "1 MESSAGE",
                 "labelColor": "#ff2b2b",
@@ -171,41 +235,19 @@
           }
         },
         {
-          "voiceover_text": "Maman : « Je dors chez mamie. N'ouvre à personne. »",
+          "voiceover_text": "Tu recules. La voix chuchote : « Tant pis. Lina va m'ouvrir. »",
           "on_screen_text": "",
-          "visual_hint": "Gros plan sur ton visage terrifié.",
-          "stage": {
-            "place": "house",
-            "time": "night",
-            "shot": "close",
-            "focus": "toi",
-            "actors": [
-              {
-                "id": "toi",
-                "action": "shocked",
-                "expr": "scared",
-                "scale": 1.0,
-                "label": "MAMAN",
-                "labelColor": "#ff2b2b",
-                "fx": "none"
-              }
-            ]
-          }
-        },
-        {
-          "voiceover_text": "Par la fenêtre, une silhouette immense colle son oreille à ta porte.",
-          "on_screen_text": "",
-          "visual_hint": "Dehors, une grande silhouette noire se tient immobile dans la nuit.",
+          "visual_hint": "La chose en gros plan dehors, les yeux rouges, souriante.",
           "stage": {
             "place": "street",
             "time": "night",
-            "shot": "wide",
+            "shot": "close",
             "focus": "chose",
             "actors": [
               {
                 "id": "chose",
                 "action": "idle",
-                "expr": "neutral",
+                "expr": "smug",
                 "scale": 1.5,
                 "label": "",
                 "labelColor": "#ff2b2b",
@@ -215,40 +257,18 @@
           }
         },
         {
-          "voiceover_text": "Elle murmure ton prénom. Cette fois, avec ta propre voix.",
+          "voiceover_text": "Tu cours à sa chambre. Son lit est encore chaud. Vide.",
           "on_screen_text": "",
-          "visual_hint": "Tu recules dans le couloir, horrifié.",
+          "visual_hint": "Tu arrives en courant dans la chambre vide.",
           "stage": {
-            "place": "corridor",
-            "time": "night",
-            "shot": "medium",
-            "focus": "toi",
-            "actors": [
-              {
-                "id": "toi",
-                "action": "shocked",
-                "expr": "scared",
-                "scale": 1.0,
-                "label": "TA VOIX",
-                "labelColor": "#ff2b2b",
-                "fx": "none"
-              }
-            ]
-          }
-        },
-        {
-          "voiceover_text": "« Ouvre vite. La chose est déjà dans la maison, avec toi. »",
-          "on_screen_text": "",
-          "visual_hint": "Tu restes paralysé, seul au milieu du couloir sombre.",
-          "stage": {
-            "place": "corridor",
+            "place": "house",
             "time": "night",
             "shot": "wide",
             "focus": "toi",
             "actors": [
               {
                 "id": "toi",
-                "action": "idle",
+                "action": "run",
                 "expr": "scared",
                 "scale": 1.0,
                 "label": "",
@@ -259,14 +279,14 @@
           }
         },
         {
-          "voiceover_text": "Tu regardes dehors. Il n'y a plus personne.",
+          "voiceover_text": "Elle est devant la porte, les yeux fermés, la main sur la clé.",
           "on_screen_text": "",
-          "visual_hint": "Gros plan sur tes yeux écarquillés face à la fenêtre vide.",
+          "visual_hint": "Lina, somnambule, au bout du couloir, toi loin derrière.",
           "stage": {
-            "place": "house",
+            "place": "corridor",
             "time": "night",
-            "shot": "close",
-            "focus": "toi",
+            "shot": "wide",
+            "focus": "lina",
             "actors": [
               {
                 "id": "toi",
@@ -276,32 +296,32 @@
                 "label": "",
                 "labelColor": "#ff2b2b",
                 "fx": "none"
+              },
+              {
+                "id": "lina",
+                "action": "idle",
+                "expr": "neutral",
+                "scale": 0.75,
+                "label": "LINA",
+                "labelColor": "#ff9f43",
+                "fx": "none"
               }
             ]
           }
         },
         {
-          "voiceover_text": "Derrière toi, le parquet craque. Un souffle glacé touche ta nuque.",
+          "voiceover_text": "Le verrou claque. Mais crier, c'est peut-être déjà répondre.",
           "on_screen_text": "",
-          "visual_hint": "La silhouette noire surgit en très gros plan, juste derrière toi.",
+          "visual_hint": "Ton visage paniqué, tu hésites.",
           "stage": {
             "place": "corridor",
             "time": "night",
             "shot": "close",
-            "focus": "chose",
+            "focus": "toi",
             "actors": [
               {
-                "id": "chose",
-                "action": "idle",
-                "expr": "neutral",
-                "scale": 1.5,
-                "label": "",
-                "labelColor": "#ff2b2b",
-                "fx": "shadow"
-              },
-              {
                 "id": "toi",
-                "action": "idle",
+                "action": "think",
                 "expr": "scared",
                 "scale": 1.0,
                 "label": "",
@@ -312,9 +332,9 @@
           }
         },
         {
-          "voiceover_text": "Tu ouvres à ta voix, ou tu te caches sous le lit ? Écris A ou B.",
+          "voiceover_text": "Tu cries son nom… ou tu avances sans bruit ? Écris A ou B.",
           "on_screen_text": "",
-          "visual_hint": "Toi, figé entre la porte et la silhouette.",
+          "visual_hint": "Toi, Lina et la silhouette qui attend.",
           "stage": {
             "place": "corridor",
             "time": "night",
@@ -323,11 +343,20 @@
             "actors": [
               {
                 "id": "toi",
-                "action": "think",
+                "action": "idle",
                 "expr": "scared",
                 "scale": 1.0,
-                "label": "A ou B ?",
+                "label": "A OU B ?",
                 "labelColor": "#ff2b2b",
+                "fx": "none"
+              },
+              {
+                "id": "lina",
+                "action": "idle",
+                "expr": "neutral",
+                "scale": 0.75,
+                "label": "",
+                "labelColor": "#ff9f43",
                 "fx": "none"
               },
               {
@@ -343,14 +372,14 @@
           }
         }
       ],
-      "description": "Tu es seul chez toi quand on frappe trois fois, et la voix derrière la porte est celle de ta mère. Puis ton téléphone vibre… 👁️\n\nEt toi, A ou B ? Vote en commentaire : la suite dépend de toi 👇",
+      "description": "Tu gardes ta petite sœur quand on frappe trois fois, à minuit treize. Derrière la porte, tu entends la voix de ta mère, mais elle est au travail… 👀\n\nEt toi, tu cries ou tu avances sans bruit ? Vote A ou B en commentaire : la suite dépend de toi 👇",
       "hashtags": [
         "#regles",
-        "#histoirequifaitpeur"
+        "#babysitting"
       ],
       "choix": [
-        "Ouvrir la porte à ta voix",
-        "Te cacher sous le lit"
+        "Crier le nom de Lina",
+        "Avancer vers elle sans bruit"
       ],
       "horreur": true
     }
