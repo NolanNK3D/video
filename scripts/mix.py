@@ -82,12 +82,17 @@ def make_sfx_track(times: list[float], d: float, vol: float, out: Path, events=N
         x = np.linspace(0, 1, n, dtype=np.float32)
         env = np.where(x < 0.72, (x / 0.72) ** 2.5, np.clip((1 - x) / 0.28, 0, 1) ** 1.5)
         start = max(0, int((t - 0.3) * sr))
-        seg = noise * env * vol
-        track[start:start + n] += seg[: len(track) - start]
+        if start >= len(track):
+            continue
+        seg = (noise * env * vol)[: len(track) - start]
+        track[start:start + len(seg)] += seg
     for kind, t in events or []:
         snd = accent(kind, sr, np)
         start = max(0, int(t * sr))
-        track[start:start + len(snd)] += (snd * vol * ACCENT_GAIN.get(kind, 1.0))[: len(track) - start]
+        if start >= len(track):  # bruitage après la fin (voix plus courte que prévu) : ignoré
+            continue
+        piece = (snd * vol * ACCENT_GAIN.get(kind, 1.0))[: len(track) - start]
+        track[start:start + len(piece)] += piece
     sf.write(out, np.stack([track, track], axis=1)[: int(d * sr)], sr, subtype="PCM_16")
 
 

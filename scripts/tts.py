@@ -194,6 +194,10 @@ class GeminiEngine:
                     pcm = self._call(model, text)
                     a = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768.0
                     log(f"  Gemini {model} / {self.voice} : {len(a) / self.sr:.1f} s d'audio")
+                    expect = len(text.split()) / 2.3  # débit parlé normal (secondes)
+                    if len(text.split()) > 20 and not 0.45 * expect < len(a) / self.sr < 1.6 * expect:
+                        # les modèles en préversion « déraillent » parfois (boucles, charabia) : on refuse
+                        raise NoAudio(f"durée anormale ({len(a) / self.sr:.0f} s pour environ {expect:.0f} s attendues)")
                     return self._tempo(a)
                 except urllib.error.HTTPError as e:
                     last = f"{model} HTTP {e.code} {e.read()[:200]!r}"
@@ -297,6 +301,12 @@ def synthesize_whole(engine, segs: list[dict]) -> tuple[np.ndarray, list[dict]]:
         wav = Path(td, "v.wav")
         sf.write(wav, audio, sr, subtype="PCM_16")
         heard = align.transcribe(wav, [s["text"] for s in segs])
+    import difflib
+    said = [t["k"] for t in align.script_tokens([dict(s, index=i) for i, s in enumerate(segs)])]
+    match = difflib.SequenceMatcher(None, said, [h["k"] for h in heard], autojunk=False)
+    ratio = sum(b.size for b in match.get_matching_blocks()) / max(1, len(said))
+    if ratio < 0.4:  # voix inintelligible ou texte différent : moteur suivant plutôt qu'une vidéo ratée
+        raise RuntimeError(f"voix inintelligible ({ratio:.0%} des mots reconnus)")
     for i, s in enumerate(segs):
         s.update(index=i, start=0.0, end=total)
     toks = align.script_tokens(segs)
