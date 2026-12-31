@@ -371,6 +371,378 @@
         "Tu te caches au placard"
       ],
       "horreur": true
+    },
+    {
+      "ep": 2,
+      "title": "Tu reçois un SMS de ton propre numéro (Épisode 2)",
+      "title_emojis": "📱🌑",
+      "thumb_text": "MAUVAIS CHOIX",
+      "hook": "Tu fuis dehors. Ton propre numéro t'écrit : « Mauvais choix. »",
+      "type": "ville",
+      "ville": {
+        "cast": [
+          {
+            "id": "toi",
+            "name": "Toi",
+            "gender": "garçon",
+            "shirt": "#3b4a6b",
+            "pants": "#22252e",
+            "skin": "#e9c4a0",
+            "hair": "#2b1d14",
+            "hairStyle": "short",
+            "accessory": "none"
+          },
+          {
+            "id": "chose",
+            "name": "la chose",
+            "gender": "garçon",
+            "shirt": "#0a0a0a",
+            "pants": "#0a0a0a",
+            "skin": "#111111",
+            "hair": "#000000",
+            "hairStyle": "short",
+            "accessory": "none"
+          }
+        ],
+        "hook_stage": {
+          "place": "street",
+          "time": "night",
+          "shot": "wide",
+          "focus": "toi",
+          "actors": [
+            {
+              "id": "toi",
+              "action": "shocked",
+              "expr": "scared",
+              "scale": 1.0,
+              "label": "1 SMS",
+              "labelColor": "#ff2b2b",
+              "fx": "none"
+            },
+            {
+              "id": "chose",
+              "action": "idle",
+              "expr": "neutral",
+              "scale": 1.5,
+              "label": "",
+              "labelColor": "#ff2b2b",
+              "fx": "shadow"
+            }
+          ]
+        }
+      },
+      "scenes": [
+        {
+          "voiceover_text": "Trois heures huit. La porte se verrouille derrière toi.",
+          "on_screen_text": "",
+          "visual_hint": "Toi, seul dans la rue, enfermé dehors.",
+          "stage": {
+            "place": "street",
+            "time": "night",
+            "shot": "medium",
+            "focus": "toi",
+            "actors": [
+              {
+                "id": "toi",
+                "action": "shocked",
+                "expr": "scared",
+                "scale": 1.0,
+                "label": "3:08",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "La rue est vide. Pourtant, tu entends courir.",
+          "on_screen_text": "",
+          "visual_hint": "Toi, immobile au milieu de la rue déserte, qui écoutes.",
+          "stage": {
+            "place": "street",
+            "time": "night",
+            "shot": "wide",
+            "focus": "toi",
+            "actors": [
+              {
+                "id": "toi",
+                "action": "idle",
+                "expr": "scared",
+                "scale": 1.0,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Un à un, les lampadaires s'éteignent derrière toi.",
+          "on_screen_text": "",
+          "visual_hint": "Tu cours dans la rue qui s'assombrit.",
+          "stage": {
+            "place": "street",
+            "time": "night",
+            "shot": "medium",
+            "focus": "toi",
+            "actors": [
+              {
+                "id": "toi",
+                "action": "run",
+                "expr": "scared",
+                "scale": 1.0,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Ton téléphone vibre : « Moi aussi, j'ai couru par là. »",
+          "on_screen_text": "",
+          "visual_hint": "Gros plan sur ton visage qui lit le message.",
+          "stage": {
+            "place": "street",
+            "time": "night",
+            "shot": "close",
+            "focus": "toi",
+            "actors": [
+              {
+                "id": "toi",
+                "action": "shocked",
+                "expr": "shocked",
+                "scale": 1.0,
+                "label": "1 SMS",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Au bout de la rue, la chose t'attend.",
+          "on_screen_text": "",
+          "visual_hint": "La silhouette noire, immobile, au loin devant toi.",
+          "stage": {
+            "place": "street",
+            "time": "night",
+            "shot": "wide",
+            "focus": "toi",
+            "actors": [
+              {
+                "id": "toi",
+                "action": "idle",
+                "expr": "scared",
+                "scale": 1.0,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              },
+              {
+                "id": "chose",
+                "action": "idle",
+                "expr": "neutral",
+                "scale": 1.5,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "shadow"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Tu te caches dans le parc, une main sur la bouche.",
+          "on_screen_text": "",
+          "visual_hint": "Vue du dessus : toi, recroquevillé dans le parc.",
+          "stage": {
+            "place": "park",
+            "time": "night",
+            "shot": "top",
+            "focus": "toi",
+            "actors": [
+              {
+                "id": "toi",
+                "action": "sit",
+                "expr": "scared",
+                "scale": 1.0,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Nouvelle photo : toi, caché ici. Datée de demain.",
+          "on_screen_text": "",
+          "visual_hint": "Toi, caché, qui découvres la photo.",
+          "stage": {
+            "place": "park",
+            "time": "night",
+            "shot": "medium",
+            "focus": "toi",
+            "actors": [
+              {
+                "id": "toi",
+                "action": "sit",
+                "expr": "shocked",
+                "scale": 1.0,
+                "label": "DEMAIN",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Dessus, ton visage est noir. Tes yeux sont rouges.",
+          "on_screen_text": "",
+          "visual_hint": "Gros plan sur ton visage terrifié.",
+          "stage": {
+            "place": "park",
+            "time": "night",
+            "shot": "close",
+            "focus": "toi",
+            "actors": [
+              {
+                "id": "toi",
+                "action": "shocked",
+                "expr": "scared",
+                "scale": 1.0,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Un souffle glacé sur ta nuque. Et tu comprends : la chose, c'est toi.",
+          "on_screen_text": "",
+          "visual_hint": "Gros plan sur la silhouette aux yeux rouges, tout près.",
+          "stage": {
+            "place": "park",
+            "time": "night",
+            "shot": "close",
+            "focus": "chose",
+            "actors": [
+              {
+                "id": "chose",
+                "action": "idle",
+                "expr": "neutral",
+                "scale": 1.5,
+                "label": "TOI ?",
+                "labelColor": "#ff2b2b",
+                "fx": "shadow"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "SMS : « À quatre heures, elle prend ta place. »",
+          "on_screen_text": "",
+          "visual_hint": "La silhouette avance vers toi dans le parc.",
+          "stage": {
+            "place": "park",
+            "time": "night",
+            "shot": "low",
+            "focus": "chose",
+            "actors": [
+              {
+                "id": "toi",
+                "action": "sit",
+                "expr": "scared",
+                "scale": 1.0,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              },
+              {
+                "id": "chose",
+                "action": "walk",
+                "expr": "neutral",
+                "scale": 1.5,
+                "label": "4:00",
+                "labelColor": "#ff2b2b",
+                "fx": "shadow"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Ton téléphone sonne. C'est ton numéro. La chose murmure : « Ne réponds pas. »",
+          "on_screen_text": "",
+          "visual_hint": "Toi, figé, le téléphone sonne, la silhouette juste à côté.",
+          "stage": {
+            "place": "park",
+            "time": "night",
+            "shot": "medium",
+            "focus": "toi",
+            "actors": [
+              {
+                "id": "toi",
+                "action": "shocked",
+                "expr": "shocked",
+                "scale": 1.0,
+                "label": "1 APPEL",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              },
+              {
+                "id": "chose",
+                "action": "idle",
+                "expr": "neutral",
+                "scale": 1.5,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "shadow"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Tu décroches… ou tu jettes le téléphone ? Écris A ou B en commentaire.",
+          "on_screen_text": "",
+          "visual_hint": "Toi, hésitant, la silhouette face à toi.",
+          "stage": {
+            "place": "park",
+            "time": "night",
+            "shot": "wide",
+            "focus": "toi",
+            "actors": [
+              {
+                "id": "toi",
+                "action": "think",
+                "expr": "scared",
+                "scale": 1.0,
+                "label": "A ou B ?",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              },
+              {
+                "id": "chose",
+                "action": "idle",
+                "expr": "angry",
+                "scale": 1.5,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "shadow"
+              }
+            ]
+          }
+        }
+      ],
+      "description": "Je fuis dehors, mais mon propre numéro m'écrit encore. La nouvelle photo est datée de demain, et mon visage n'est plus le mien… 👀\n\nEt toi, tu décroches (A) ou tu jettes le téléphone (B) ?",
+      "hashtags": [
+        "#sms",
+        "#histoirequifaitpeur"
+      ],
+      "choix": [
+        "Tu décroches à l'appel",
+        "Tu jettes ton téléphone"
+      ],
+      "horreur": true
     }
   ]
 }
