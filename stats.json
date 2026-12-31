@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "retention": true,
   "count": 46,
   "top": [
@@ -10,13 +10,12 @@
     "Il a vendu un pays entier qui n'existait pas : l'arnaque du Poyais",
     "Et si la Terre s'arrêtait de tourner d'un seul coup ? 🌍",
     "Pourquoi les bananes sont radioactives (et pourquoi tu peux les manger)",
-    "Carte sans contact : comment elle paie SANS batterie ?",
     "La police traquait une tueuse… qui n'existait pas 😳",
+    "Carte sans contact : comment elle paie SANS batterie ?",
     "Frappé 7 fois par la foudre… et la fin est encore plus folle ⚡",
     "Pourquoi les oignons te font pleurer (c'est une arme chimique !)"
   ],
   "flop": [
-    "1932 : l'Australie part en guerre contre des émeus… et perd !",
     "Il a vendu un faux Vermeer aux nazis… et ça lui a sauvé la vie",
     "Ton jeu de cartes mélangé n'a probablement JAMAIS existé 🤯",
     "Cette star d'Hollywood a inventé l'idée cachée dans ton Wi-Fi",
@@ -26,16 +25,17 @@
     "Tchernobyl : les 3 hommes qui ont plongé dans l'eau radioactive pour éviter pire",
     "Violette Jessop : la femme qui a survécu au Titanic et à ses deux jumeaux",
     "Apollo 13 : le filtre bricolé qui a sauvé 3 astronautes",
-    "Stubby : le chien errant devenu sergent et héros de la Première Guerre mondiale"
+    "Stubby : le chien errant devenu sergent et héros de la Première Guerre mondiale",
+    "Ton glaçon devrait couler… et heureusement qu'il flotte !"
   ],
   "best_hashtags": [
     "#savoir",
-    "#arnaque",
-    "#science",
     "#mystere",
+    "#science",
+    "#arnaque",
     "#technologie",
     "#maths",
-    "#physique",
+    "#shorts",
     "#animaux"
   ],
   "videos": [
@@ -57,7 +57,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 57.8,
+      "retention_pct": 57.7,
       "avg_seconds": 28,
       "subs_gained": 1
     },
@@ -164,7 +164,7 @@
         "#shorts",
         "#terre"
       ],
-      "retention_pct": 56.9,
+      "retention_pct": 56.5,
       "avg_seconds": 28,
       "subs_gained": 3
     },
@@ -190,6 +190,27 @@
       "subs_gained": 2
     },
     {
+      "id": "0wx_WO4MOBE",
+      "title": "La police traquait une tueuse… qui n'existait pas 😳",
+      "published": "2026-12-26",
+      "views": 817,
+      "likes": 7,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#adn",
+        "#enquete",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#mystere",
+        "#shorts"
+      ],
+      "retention_pct": 89.3,
+      "avg_seconds": 54,
+      "subs_gained": 1
+    },
+    {
       "id": "VVruVstAdZg",
       "title": "Carte sans contact : comment elle paie SANS batterie ?",
       "published": "2026-12-10",
@@ -212,31 +233,10 @@
       "subs_gained": 4
     },
     {
-      "id": "0wx_WO4MOBE",
-      "title": "La police traquait une tueuse… qui n'existait pas 😳",
-      "published": "2026-12-26",
-      "views": 816,
-      "likes": 6,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#adn",
-        "#enquete",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#mystere",
-        "#shorts"
-      ],
-      "retention_pct": 90.0,
-      "avg_seconds": 54,
-      "subs_gained": 1
-    },
-    {
       "id": "0rO2yHC9ebE",
       "title": "Frappé 7 fois par la foudre… et la fin est encore plus folle ⚡",
       "published": "2026-12-25",
-      "views": 938,
+      "views": 939,
       "likes": 23,
       "comments": 0,
       "recent": false,
@@ -363,7 +363,7 @@
       "id": "vXGyo8yiw8I",
       "title": "Comment le gecko marche au plafond sans aucune colle ?",
       "published": "2026-12-12",
-      "views": 1154,
+      "views": 1155,
       "likes": 23,
       "comments": 0,
       "recent": false,
@@ -385,7 +385,7 @@
       "id": "W1H5b23feeY",
       "title": "Ton verre d'eau contient (sûrement) du pipi de dinosaure 🦖",
       "published": "2026-12-23",
-      "views": 1059,
+      "views": 1061,
       "likes": 20,
       "comments": 0,
       "recent": false,
@@ -406,7 +406,7 @@
       "id": "Jvf4RTGatTU",
       "title": "Ton micro-ondes ne chauffe pas ton repas : il fait danser l'eau !",
       "published": "2026-12-08",
-      "views": 1197,
+      "views": 1198,
       "likes": 25,
       "comments": 0,
       "recent": false,
@@ -466,25 +466,6 @@
       "subs_gained": 1
     },
     {
-      "id": "gXZLVp5ySC0",
-      "title": "Comment les chauves-souris voient dans le noir avec leurs oreilles",
-      "published": "2026-12-08",
-      "views": 1039,
-      "likes": 19,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#animaux",
-        "#chauvesouris",
-        "#echolocation",
-        "#science",
-        "#shorts"
-      ],
-      "retention_pct": 31.5,
-      "avg_seconds": 14,
-      "subs_gained": 2
-    },
-    {
       "id": "iBZ0QuSFN-U",
       "title": "Et si la gravité était deux fois plus forte ? Ton corps n'y survivrait pas",
       "published": "2026-12-20",
@@ -502,7 +483,7 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 29.0,
+      "retention_pct": 29.2,
       "avg_seconds": 15,
       "subs_gained": 2
     },
@@ -510,7 +491,7 @@
       "id": "rxs61luZY1M",
       "title": "Cette grenouille gèle en hiver… puis son cœur repart ! 🐸❄️",
       "published": "2026-12-26",
-      "views": 911,
+      "views": 912,
       "likes": 16,
       "comments": 0,
       "recent": false,
@@ -524,9 +505,9 @@
         "#science",
         "#shorts"
       ],
-      "retention_pct": 37.2,
+      "retention_pct": 37.5,
       "avg_seconds": 19,
-      "subs_gained": 3
+      "subs_gained": 4
     },
     {
       "id": "_hSslb9zZJo",
@@ -591,28 +572,6 @@
       "retention_pct": 43.0,
       "avg_seconds": 23,
       "subs_gained": 2
-    },
-    {
-      "id": "n0K_894cYEg",
-      "title": "Mary Celeste : le navire retrouvé sans personne à bord, 10 disparus jamais retrouvés",
-      "published": "2026-12-08",
-      "views": 329,
-      "likes": 9,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#histoire",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#maryceleste",
-        "#minutemystere",
-        "#mystere",
-        "#navirefantome",
-        "#shorts"
-      ],
-      "retention_pct": 104.4,
-      "avg_seconds": 57,
-      "subs_gained": 0
     },
     {
       "id": "DFIywJMCmi8",
@@ -765,6 +724,27 @@
       "subs_gained": 0
     },
     {
+      "id": "Ht2vByZZUy0",
+      "title": "Il a vendu le pont de Brooklyn… plusieurs fois ! 🌉",
+      "published": "2026-12-28",
+      "views": 280,
+      "likes": 5,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#arnaque",
+        "#georgeparker",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#newyork",
+        "#shorts"
+      ],
+      "retention_pct": 53.8,
+      "avg_seconds": 25,
+      "subs_gained": 1
+    },
+    {
       "id": "pt3M2VHscYc",
       "title": "Mars Climate Orbiter : 125 millions de dollars perdus à cause d'une erreur d'unités",
       "published": "2026-12-11",
@@ -896,7 +876,7 @@
       "id": "Oa_7In-H5nw",
       "title": "Il s'envole sur une chaise de jardin… et croise des avions ! 🎈",
       "published": "2026-12-27",
-      "views": 162,
+      "views": 164,
       "likes": 2,
       "comments": 0,
       "recent": false,
@@ -908,15 +888,15 @@
         "#minutemystere",
         "#shorts"
       ],
-      "retention_pct": 35.9,
-      "avg_seconds": 19,
+      "retention_pct": 37.1,
+      "avg_seconds": 20,
       "subs_gained": 0
     },
     {
       "id": "AXTyxKPMTDg",
       "title": "Cléopâtre est plus proche de ton téléphone que de la grande pyramide 🤯",
       "published": "2026-12-27",
-      "views": 58,
+      "views": 60,
       "likes": 1,
       "comments": 0,
       "recent": false,
@@ -929,8 +909,8 @@
         "#pyramides",
         "#shorts"
       ],
-      "retention_pct": 37.7,
-      "avg_seconds": 19,
+      "retention_pct": 44.1,
+      "avg_seconds": 23,
       "subs_gained": 0
     },
     {
@@ -1016,15 +996,74 @@
       "retention_pct": 8.8,
       "avg_seconds": 4,
       "subs_gained": 0
+    },
+    {
+      "id": "yMGac15psZo",
+      "title": "Ton glaçon devrait couler… et heureusement qu'il flotte !",
+      "published": "2026-12-28",
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#eau",
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#physique",
+        "#science",
+        "#shorts"
+      ],
+      "retention_pct": 9.9,
+      "avg_seconds": 5,
+      "subs_gained": 0
     }
   ],
   "recent": [
     {
+      "id": "_HAUcd_tNlg",
+      "title": "Parti pêcher 2 jours, il dérive 438 jours dans le Pacifique",
+      "published": "2026-12-30",
+      "views": 57,
+      "likes": 2,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#histoirevraie",
+        "#lesavaistu",
+        "#minutemystere",
+        "#ocean",
+        "#pacifique",
+        "#savoir",
+        "#shorts",
+        "#survie"
+      ]
+    },
+    {
+      "id": "2iH1YQuuPGI",
+      "title": "Il s'est posté en Australie dans une caisse pour rentrer chez lui !",
+      "published": "2026-12-30",
+      "views": 728,
+      "likes": 12,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#australie",
+        "#histoirevraie",
+        "#incroyable",
+        "#lesavaistu",
+        "#minutemystere",
+        "#regspiers",
+        "#savoir",
+        "#shorts"
+      ]
+    },
+    {
       "id": "X1MO5IROLM8",
       "title": "Cette ville brûle sous terre depuis plus de 60 ans 🔥",
       "published": "2026-12-29",
-      "views": 255,
-      "likes": 4,
+      "views": 817,
+      "likes": 13,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -1041,8 +1080,8 @@
       "id": "E1zrrA_l0XU",
       "title": "18 ans coincé dans un aéroport à Paris : l'histoire vraie et sa fin incroyable",
       "published": "2026-12-29",
-      "views": 427,
-      "likes": 4,
+      "views": 498,
+      "likes": 5,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -1053,44 +1092,8 @@
         "#minutemystere",
         "#shorts"
       ]
-    },
-    {
-      "id": "Ht2vByZZUy0",
-      "title": "Il a vendu le pont de Brooklyn… plusieurs fois ! 🌉",
-      "published": "2026-12-28",
-      "views": 237,
-      "likes": 5,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#arnaque",
-        "#georgeparker",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#newyork",
-        "#shorts"
-      ]
-    },
-    {
-      "id": "yMGac15psZo",
-      "title": "Ton glaçon devrait couler… et heureusement qu'il flotte !",
-      "published": "2026-12-28",
-      "views": 1,
-      "likes": 0,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#eau",
-        "#histoirevraie",
-        "#lesavaistu",
-        "#minutemystere",
-        "#physique",
-        "#science",
-        "#shorts"
-      ]
     }
   ],
-  "total_views": 31613,
-  "subscribers": 57
+  "total_views": 31718,
+  "subscribers": 58
 }
