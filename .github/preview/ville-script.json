@@ -1,0 +1,569 @@
+{
+  "title": "Dans cette ville, être en retard est un crime",
+  "title_emojis": "⏰🚓",
+  "thumb_text": "1 MINUTE = PRISON",
+  "hook": "Dans cette ville, une minute de retard, et c'est la prison.",
+  "type": "ville",
+  "ville": {
+    "cast": [
+      {
+        "id": "rico",
+        "name": "Rico",
+        "gender": "garçon",
+        "shirt": "#2fbf71",
+        "pants": "#2d3a8c",
+        "skin": "#ffd9b3",
+        "hair": "#ff8a1e",
+        "hairStyle": "spiky",
+        "accessory": "headphones"
+      },
+      {
+        "id": "maire",
+        "name": "le Maire",
+        "gender": "garçon",
+        "shirt": "#3d1a5c",
+        "pants": "#222222",
+        "skin": "#f2c8a0",
+        "hair": "#888888",
+        "hairStyle": "short",
+        "accessory": "tophat"
+      },
+      {
+        "id": "police",
+        "name": "le policier",
+        "gender": "garçon",
+        "shirt": "#1c2a5a",
+        "pants": "#111a33",
+        "skin": "#8d5a3b",
+        "hair": "#1a1a1a",
+        "hairStyle": "short",
+        "accessory": "policecap"
+      },
+      {
+        "id": "lea",
+        "name": "Léa",
+        "gender": "fille",
+        "shirt": "#ff6fa5",
+        "pants": "#f4f4f4",
+        "skin": "#c98b5a",
+        "hair": "#4a2a14",
+        "hairStyle": "long",
+        "accessory": "glasses"
+      }
+    ],
+    "hook_stage": {
+      "place": "street",
+      "time": "day",
+      "shot": "wide",
+      "focus": "lea",
+      "weather": "clear",
+      "prop": {
+        "kind": "none",
+        "title": "",
+        "text": "",
+        "stamp": ""
+      },
+      "actors": [
+        {
+          "id": "lea",
+          "action": "run",
+          "expr": "scared",
+          "scale": 1.0,
+          "label": "+1 MIN",
+          "labelColor": "#ff3b5c",
+          "fx": "none"
+        },
+        {
+          "id": "police",
+          "action": "run",
+          "expr": "angry",
+          "scale": 1.0,
+          "label": "STOP !",
+          "labelColor": "#ff3b5c",
+          "fx": "none"
+        },
+        {
+          "id": "rico",
+          "action": "shocked",
+          "expr": "shocked",
+          "scale": 1.0,
+          "label": "",
+          "labelColor": "#4d96ff",
+          "fx": "none"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "voiceover_text": "Sauf que moi, je suis né avec deux semaines de retard.",
+      "on_screen_text": "",
+      "visual_hint": "Rico, terrifié, cache son secret en gros plan.",
+      "stage": {
+        "place": "house",
+        "time": "day",
+        "shot": "close",
+        "focus": "rico",
+        "weather": "clear",
+        "prop": {
+          "kind": "none",
+          "title": "",
+          "text": "",
+          "stamp": ""
+        },
+        "actors": [
+          {
+            "id": "rico",
+            "action": "think",
+            "expr": "scared",
+            "scale": 1.0,
+            "label": "+2 SEMAINES",
+            "labelColor": "#ff3b5c",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Lundi, Léa, mon crush, rate son bus : trois jours de prison.",
+      "on_screen_text": "",
+      "visual_hint": "Léa pleure, arrêtée par le policier devant Rico sous le choc.",
+      "stage": {
+        "place": "street",
+        "time": "day",
+        "shot": "medium",
+        "focus": "lea",
+        "weather": "rain",
+        "prop": {
+          "kind": "none",
+          "title": "",
+          "text": "",
+          "stamp": ""
+        },
+        "actors": [
+          {
+            "id": "lea",
+            "action": "cry",
+            "expr": "sad",
+            "scale": 1.0,
+            "label": "3 JOURS",
+            "labelColor": "#ff3b5c",
+            "fx": "none"
+          },
+          {
+            "id": "police",
+            "action": "point",
+            "expr": "angry",
+            "scale": 1.0,
+            "label": "",
+            "labelColor": "#4d96ff",
+            "fx": "none"
+          },
+          {
+            "id": "rico",
+            "action": "shocked",
+            "expr": "sad",
+            "scale": 1.0,
+            "label": "",
+            "labelColor": "#4d96ff",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Alors moi, je dors carrément en classe.",
+      "on_screen_text": "",
+      "visual_hint": "Rico, tout fier, seul dans la classe en pleine nuit.",
+      "stage": {
+        "place": "classroom",
+        "time": "night",
+        "shot": "wide",
+        "focus": "rico",
+        "weather": "clear",
+        "prop": {
+          "kind": "none",
+          "title": "",
+          "text": "",
+          "stamp": ""
+        },
+        "actors": [
+          {
+            "id": "rico",
+            "action": "sit",
+            "expr": "smug",
+            "scale": 1.0,
+            "label": "EN AVANCE",
+            "labelColor": "#2fbf71",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Jusqu'au jour où maman poste ma photo : né quatorze jours trop tard.",
+      "on_screen_text": "",
+      "visual_hint": "Le chiffre du retard claque à l'écran, Rico est mort de honte.",
+      "stage": {
+        "place": "classroom",
+        "time": "day",
+        "shot": "close",
+        "focus": "rico",
+        "weather": "clear",
+        "prop": {
+          "kind": "texte",
+          "title": "14 JOURS",
+          "text": "",
+          "stamp": ""
+        },
+        "actors": [
+          {
+            "id": "rico",
+            "action": "shocked",
+            "expr": "shocked",
+            "scale": 1.0,
+            "label": "LA HONTE",
+            "labelColor": "#ff3b5c",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Toute l'école rigole. La police, non.",
+      "on_screen_text": "",
+      "visual_hint": "Léa éclate de rire pendant que le policier fonce sur Rico.",
+      "stage": {
+        "place": "classroom",
+        "time": "day",
+        "shot": "wide",
+        "focus": "police",
+        "weather": "clear",
+        "prop": {
+          "kind": "none",
+          "title": "",
+          "text": "",
+          "stamp": ""
+        },
+        "actors": [
+          {
+            "id": "lea",
+            "action": "laugh",
+            "expr": "happy",
+            "scale": 1.0,
+            "label": "",
+            "labelColor": "#4d96ff",
+            "fx": "none"
+          },
+          {
+            "id": "rico",
+            "action": "idle",
+            "expr": "scared",
+            "scale": 1.0,
+            "label": "SUSPECT",
+            "labelColor": "#ff3b5c",
+            "fx": "none"
+          },
+          {
+            "id": "police",
+            "action": "run",
+            "expr": "angry",
+            "scale": 1.0,
+            "label": "",
+            "labelColor": "#4d96ff",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Le Maire réclame quatorze ans de prison : un par jour.",
+      "on_screen_text": "",
+      "visual_hint": "Le Maire, écrasant, pointe Rico pendant son jugement.",
+      "stage": {
+        "place": "mairie",
+        "time": "day",
+        "shot": "low",
+        "focus": "maire",
+        "weather": "rain",
+        "prop": {
+          "kind": "none",
+          "title": "",
+          "text": "",
+          "stamp": ""
+        },
+        "actors": [
+          {
+            "id": "maire",
+            "action": "point",
+            "expr": "smug",
+            "scale": 1.0,
+            "label": "",
+            "labelColor": "#4d96ff",
+            "fx": "none"
+          },
+          {
+            "id": "rico",
+            "action": "cry",
+            "expr": "sad",
+            "scale": 1.0,
+            "label": "14 ANS",
+            "labelColor": "#ff3b5c",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Ah non hein ! J'étais un bébé, j'avais même pas de montre !",
+      "on_screen_text": "",
+      "visual_hint": "Rico proteste, furieux, en gros plan.",
+      "stage": {
+        "place": "mairie",
+        "time": "day",
+        "shot": "close",
+        "focus": "rico",
+        "weather": "rain",
+        "prop": {
+          "kind": "none",
+          "title": "",
+          "text": "",
+          "stamp": ""
+        },
+        "actors": [
+          {
+            "id": "rico",
+            "action": "jump",
+            "expr": "angry",
+            "scale": 1.0,
+            "label": "",
+            "labelColor": "#4d96ff",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Et là, je remarque une vieille affiche.",
+      "on_screen_text": "",
+      "visual_hint": "Le mot de l'affiche apparaît en géant, Rico a une idée.",
+      "stage": {
+        "place": "mairie",
+        "time": "day",
+        "shot": "medium",
+        "focus": "rico",
+        "weather": "clear",
+        "prop": {
+          "kind": "texte",
+          "title": "PISCINE !",
+          "text": "",
+          "stamp": ""
+        },
+        "actors": [
+          {
+            "id": "rico",
+            "action": "think",
+            "expr": "smug",
+            "scale": 1.0,
+            "label": "",
+            "labelColor": "#4d96ff",
+            "fx": "none"
+          },
+          {
+            "id": "maire",
+            "action": "idle",
+            "expr": "neutral",
+            "scale": 1.0,
+            "label": "",
+            "labelColor": "#4d96ff",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Monsieur le Maire, la piscine promise l'an dernier, elle est où ?",
+      "on_screen_text": "",
+      "visual_hint": "Rico pointe le Maire, qui se décompose devant tout le monde.",
+      "stage": {
+        "place": "mairie",
+        "time": "day",
+        "shot": "wide",
+        "focus": "maire",
+        "weather": "clear",
+        "prop": {
+          "kind": "none",
+          "title": "",
+          "text": "",
+          "stamp": ""
+        },
+        "actors": [
+          {
+            "id": "rico",
+            "action": "point",
+            "expr": "smug",
+            "scale": 1.0,
+            "label": "",
+            "labelColor": "#4d96ff",
+            "fx": "none"
+          },
+          {
+            "id": "maire",
+            "action": "shocked",
+            "expr": "scared",
+            "scale": 1.0,
+            "label": "+1 AN",
+            "labelColor": "#ff3b5c",
+            "fx": "none"
+          },
+          {
+            "id": "police",
+            "action": "think",
+            "expr": "shocked",
+            "scale": 1.0,
+            "label": "",
+            "labelColor": "#4d96ff",
+            "fx": "none"
+          },
+          {
+            "id": "lea",
+            "action": "shocked",
+            "expr": "shocked",
+            "scale": 1.0,
+            "label": "",
+            "labelColor": "#4d96ff",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Un an de retard, donc trois cent soixante-cinq ans de prison !",
+      "on_screen_text": "",
+      "visual_hint": "Le policier se retourne contre le Maire, qui tombe à la renverse.",
+      "stage": {
+        "place": "mairie",
+        "time": "day",
+        "shot": "low",
+        "focus": "police",
+        "weather": "clear",
+        "prop": {
+          "kind": "none",
+          "title": "",
+          "text": "",
+          "stamp": ""
+        },
+        "actors": [
+          {
+            "id": "police",
+            "action": "point",
+            "expr": "angry",
+            "scale": 1.0,
+            "label": "",
+            "labelColor": "#4d96ff",
+            "fx": "none"
+          },
+          {
+            "id": "maire",
+            "action": "fall",
+            "expr": "scared",
+            "scale": 1.0,
+            "label": "365 ANS",
+            "labelColor": "#ff3b5c",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "Paniqué, il annule la loi. Et Léa m'invite au ciné.",
+      "on_screen_text": "",
+      "visual_hint": "La loi est tamponnée ANNULÉE, Léa et Rico sautent de joie.",
+      "stage": {
+        "place": "mairie",
+        "time": "day",
+        "shot": "medium",
+        "focus": "lea",
+        "weather": "clear",
+        "prop": {
+          "kind": "loi",
+          "title": "LOI SUR LE RETARD",
+          "text": "Une minute de retard = la prison.",
+          "stamp": "ANNULÉE"
+        },
+        "actors": [
+          {
+            "id": "lea",
+            "action": "wave",
+            "expr": "love",
+            "scale": 1.0,
+            "label": "CINÉ ?",
+            "labelColor": "#2fbf71",
+            "fx": "none"
+          },
+          {
+            "id": "rico",
+            "action": "jump",
+            "expr": "love",
+            "scale": 1.0,
+            "label": "LIBRE",
+            "labelColor": "#2fbf71",
+            "fx": "none"
+          }
+        ]
+      }
+    },
+    {
+      "voiceover_text": "On est arrivés en retard. Tous les deux. Exprès.",
+      "on_screen_text": "",
+      "visual_hint": "Rico et Léa dansent dans la rue au coucher du soleil, sous le nez du policier.",
+      "stage": {
+        "place": "street",
+        "time": "sunset",
+        "shot": "wide",
+        "focus": "rico",
+        "weather": "clear",
+        "prop": {
+          "kind": "none",
+          "title": "",
+          "text": "",
+          "stamp": ""
+        },
+        "actors": [
+          {
+            "id": "rico",
+            "action": "dance",
+            "expr": "smug",
+            "scale": 1.0,
+            "label": "+1 MIN",
+            "labelColor": "#2fbf71",
+            "fx": "none"
+          },
+          {
+            "id": "lea",
+            "action": "laugh",
+            "expr": "love",
+            "scale": 1.0,
+            "label": "+1 MIN",
+            "labelColor": "#2fbf71",
+            "fx": "none"
+          },
+          {
+            "id": "police",
+            "action": "idle",
+            "expr": "shocked",
+            "scale": 1.0,
+            "label": "",
+            "labelColor": "#4d96ff",
+            "fx": "none"
+          }
+        ]
+      }
+    }
+  ],
+  "description": "Ici, une minute de retard et je finis en prison. Alors je dors en classe pour être sûr d'être à l'heure… jusqu'au jour où maman a posté ma photo de naissance 👀\n\nEt toi, tu aurais pris combien de jours de prison cette semaine ?",
+  "hashtags": [
+    "#danscetteville",
+    "#retard"
+  ]
+}

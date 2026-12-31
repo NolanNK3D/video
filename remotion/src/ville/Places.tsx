@@ -410,6 +410,58 @@ const Corridor: React.FC<{seed: number}> = ({seed}) => {
   );
 };
 
+
+/** Place de la mairie : bâtiment à colonnes, fronton, drapeaux tricolores, pavés, estrade (format « loi du Maire »). */
+const Mairie: React.FC<{seed: number; night: boolean}> = ({seed, night}) => {
+  const flag = (x: number, z: number, h = 9) => (
+    <group position={[x, 0, z]}>
+      <B s={[0.25, h, 0.25]} p={[0, h / 2, 0]} c="#d9d9d9" />
+      <B s={[0.9, 1.6, 0.08]} p={[0.6, h - 1, 0]} c="#1f4fbf" shadow={false} />
+      <B s={[0.9, 1.6, 0.08]} p={[1.5, h - 1, 0]} c="#f4f4f4" shadow={false} />
+      <B s={[0.9, 1.6, 0.08]} p={[2.4, h - 1, 0]} c="#e0263a" shadow={false} />
+    </group>
+  );
+  const paving = useMemo(() => {
+    const r = rng(seed + 9);
+    const out: {p: V3; s: V3; c: string}[] = [];
+    for (let i = 0; i < 18; i++) for (let j = 0; j < 12; j++) out.push({p: [-27 + i * 3.2, 0.02, 10 - j * 3.2], s: [3, 0.06, 3], c: r() > 0.5 ? '#c9c2b4' : '#bdb5a6'});
+    return out;
+  }, [seed]);
+  const cols = [-9, -5.4, -1.8, 1.8, 5.4, 9];
+  return (
+    <group>
+      <B s={[220, 0.2, 220]} p={[0, -0.1, -40]} c="#7cc26a" />
+      <Many items={paving} />
+      {/* mairie */}
+      <group position={[0, 0, -30]}>
+        <B s={[26, 1.2, 8]} p={[0, 0.6, 4]} c="#e9e3d6" />
+        <B s={[24, 13, 6]} p={[0, 7.2, 0]} c="#f1ece0" />
+        {cols.map((x) => <B key={x} s={[1.1, 10.5, 1.1]} p={[x, 6.4, 3.6]} c="#fbf8f0" />)}
+        <B s={[25, 1.2, 7.5]} p={[0, 12.2, 2.2]} c="#e6dfcf" />
+        <mesh position={[0, 14.2, 2.2]} rotation={[0, 0, 0]} castShadow>
+          <cylinderGeometry args={[0.01, 9, 3, 3, 1, false, Math.PI / 6]} />
+          <meshStandardMaterial color="#e6dfcf" roughness={0.85} />
+        </mesh>
+        <B s={[3, 3, 0.4]} p={[0, 14.6, 3.6]} c="#ffffff" />
+        <B s={[2.4, 2.4, 0.2]} p={[0, 14.6, 3.8]} c="#2b2b2b" />
+        <B s={[9, 1.3, 0.3]} p={[0, 11.6, 6.1]} c="#1f2a44" e={night ? '#24335a' : undefined} />
+        {[-6, 0, 6].map((x) => <B key={x} s={[2.4, 4, 0.3]} p={[x, 3.4, 3.2]} c="#5b3b24" />)}
+        {[-10, -6, 6, 10].map((x) => <B key={x} s={[2, 2.6, 0.3]} p={[x, 9, 3.1]} c={night ? '#ffd57a' : '#8fc3e8'} e={night ? '#ffcf6a' : undefined} />)}
+      </group>
+      {flag(-15, -24)}
+      {flag(12, -24)}
+      {flag(-3, -21.5, 13)}
+      {/* estrade */}
+      <B s={[10, 1, 5]} p={[-14, 0.5, -10]} c="#8a5a3a" />
+      <B s={[10, 0.6, 0.3]} p={[-14, 1.3, -7.6]} c="#e0263a" />
+      <Tree p={[22, 0, -18]} />
+      <Tree p={[-26, 0, -16]} s={1.2} />
+      <Lamp p={[9, 0, -8]} night={night} />
+      <Clouds seed={seed} />
+    </group>
+  );
+};
+
 export const SKY: Record<string, string> = {day: '#8fd3ff', sunset: '#ffb27a', night: '#14203f'};
 
 export const PlaceView: React.FC<{place: Place; seed: number; night: boolean; dark?: boolean}> = ({place, seed, night: n, dark}) => {
@@ -425,6 +477,8 @@ export const PlaceView: React.FC<{place: Place; seed: number; night: boolean; da
       return <Shop seed={seed} />;
     case 'stadium':
       return <Stadium seed={seed} night={night} />;
+    case 'mairie':
+      return <Mairie seed={seed} night={night} />;
     case 'forest':
       return <Forest seed={seed} />;
     case 'corridor':

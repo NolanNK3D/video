@@ -83,6 +83,9 @@ D. LA RÈGLE DANGEREUSE ET MYSTÉRIEUSE (sans violence) : « Ne sors JAMAIS la n
    « Les statues bougent… », « Respirer est payant ».
 E. LE MONDE ENTIER TRANSFORMÉ, titre ultra court avec « … » : « Le monde des fruits… », « Tout le monde vit dans une seule
    tour », « Chacun a sa propre planète ».
+G. LA LOI DU MAIRE (format à des millions de vues, au moins 1 sujet sur 3) : une loi absurde que la police fait
+   appliquer, et le héros est le seul hors-la-loi : « Dans cette ville, être en retard est un crime », « Dans cette ville,
+   le Maire a interdit les anniversaires ». Jamais la taille ni « être petit » (déjà fait par un concurrent).
 F. L'ÉMOTION QUI FAIT PLEURER, avec une fin qui sauve : « Il a sauvé toute son école parce qu'il était en retard ».
 Les titres SANS « Dans cette ville » sont autorisés et souvent plus forts (formats B, E, F). Les mèmes du moment
 (« chut », « Patrick », danses virales) marchent aussi en FR, mais seulement s'ils sont encore d'actualité.
@@ -142,6 +145,7 @@ type = "ville" pour tous. Évite ces sujets déjà faits :
 """
 
 COMPETITORS = [
+    "etre petit est un crime", "dans ma ville etre petit",
     "tout le monde peut voir tes mensonges", "combien de personnes vous aiment", "voir la veritable ombre de chacun",
     "ton nombre indique ta force", "emprunter le talent des autres", "traverser n'importe quoi",
     "tout ce qu'il touchait se transformait en or", "respirer est payant", "interdit de courir", "les statues bougent",

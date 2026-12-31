@@ -10,6 +10,7 @@ import {H, W} from '../common/layout';
 import type {VideoProps} from '../types';
 import {Character, CHAR_HEIGHT, fxCast, fxLook, fxPose, LookCtx, poseFor} from './Character';
 import {isIndoor, PlaceView, SKY} from './Places';
+import {PropOverlay, Rain} from './Props';
 import type {Actor, CastMember, Shot, Stage, VilleData} from './types';
 
 const FONT = 'Anton, Impact, sans-serif';
@@ -307,7 +308,7 @@ export const Ville: React.FC<VideoProps> = (props) => {
       {(() => {
         const labs = placed
           .map((p, i) => {
-            if (!p.actor.label || (horror && tl.seg.index === props.segments.length - 1)) return null; // pas d'étiquette sous la carte de vote
+            if (!p.actor.label || (horror && tl.seg.index === props.segments.length - 1) || stage?.prop?.kind === 'loi' || stage?.prop?.kind === 'jauge') return null; // pas d'étiquette sous la carte de vote
             const pose = fxPose(poseFor(p.actor.action, segT, segDur, i * 1.7), p.actor.fx, segT);
             const pt = project(cam, new THREE.Vector3(p.x + pose.dx * p.scale, (CHAR_HEIGHT + 0.5 + pose.y) * p.scale, pose.dz * p.scale));
             if (!pt.visible || pt.y < 380 || pt.x < 60 || pt.x > W - 60) return null;
@@ -333,6 +334,8 @@ export const Ville: React.FC<VideoProps> = (props) => {
         ? 'radial-gradient(ellipse 75% 60% at 50% 45%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.85) 100%)'
         : 'radial-gradient(ellipse 85% 70% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.38) 100%)'}} />
       {horror ? <Vhs frame={tl.frame} /> : null}
+      {!horror && stage?.weather === 'rain' ? <Rain frame={tl.frame} /> : null}
+      <PropOverlay p={stage?.prop} f={tl.segFrame - 3} fps={tl.fps} />
       {isHook ? <TitleBanner text={props.script.title} horror={horror} /> : null}
       {horror && !isHook && tl.seg.index === props.segments.length - 1 ? <ChoiceCard choices={(props.script as unknown as {choix?: string[]}).choix} pop={spring({frame: tl.segFrame - 4, fps: tl.fps, config: {damping: 12}})} /> : null}
       <div
@@ -340,7 +343,7 @@ export const Ville: React.FC<VideoProps> = (props) => {
           position: 'absolute',
           left: 60,
           right: 140,
-          top: 1300,
+          top: horror ? 1300 : stage?.prop?.kind === 'loi' ? 1420 : 900,
           height: 180,
           display: 'flex',
           justifyContent: 'center',
@@ -356,9 +359,9 @@ export const Ville: React.FC<VideoProps> = (props) => {
             // style des chaînes « Dans cette ville » qui marchent : un mot à la fois, jaune, minuscules
             fontFamily: 'Montserrat, sans-serif',
             fontWeight: 900,
-            fontSize: 88,
-            color: horror ? '#f4f1ea' : '#ffd84a',
-            highlight: horror ? '#ff2b2b' : '#ffd84a',
+            fontSize: horror ? 88 : 100,
+            color: horror ? '#f4f1ea' : '#ffffff',
+            highlight: horror ? '#ff2b2b' : '#ffffff',
             stroke: INK,
             uppercase: false,
             maxWords: 1,

@@ -328,6 +328,23 @@ const Accessory: React.FC<{c: CastMember}> = ({c}) => {
           ))}
         </group>
       );
+    case 'tophat': // le Maire
+      return (
+        <group position={[0, 0.84, 0]}>
+          <mesh castShadow><cylinderGeometry args={[1.0, 1.0, 0.08, 24]} /><Mat color="#15151b" /></mesh>
+          <mesh position={[0, 0.5, 0]} castShadow><cylinderGeometry args={[0.62, 0.66, 0.95, 24]} /><Mat color="#15151b" /></mesh>
+          <mesh position={[0, 0.13, 0]}><cylinderGeometry args={[0.67, 0.67, 0.16, 24]} /><Mat color="#c8102e" /></mesh>
+        </group>
+      );
+    case 'policecap':
+      return (
+        <group position={[0, 0.78, 0]}>
+          <mesh castShadow><cylinderGeometry args={[0.86, 0.8, 0.42, 24]} /><Mat color="#1c2a5a" /></mesh>
+          <mesh position={[0, 0.1, 0]}><cylinderGeometry args={[0.87, 0.87, 0.1, 24]} /><Mat color="#f2c94c" /></mesh>
+          <Box size={[1.3, 0.08, 0.55]} pos={[0, -0.16, 0.72]} color="#10162e" shadow={false} />
+          <Box size={[0.26, 0.26, 0.06]} pos={[0, 0.08, 0.86]} color="#f2c94c" shadow={false} />
+        </group>
+      );
     case 'headphones':
       return (
         <>

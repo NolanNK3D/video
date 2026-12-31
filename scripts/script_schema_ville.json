@@ -74,7 +74,9 @@
          "glasses",
          "crown",
          "headphones",
-         "mustache"
+         "mustache",
+         "tophat",
+         "policecap"
         ]
        },
        "gender": {
@@ -111,7 +113,8 @@
         "classroom",
         "house",
         "shop",
-        "stadium"
+        "stadium",
+        "mairie"
        ]
       },
       "time": {
@@ -214,6 +217,48 @@
         ],
         "additionalProperties": false
        }
+      },
+      "weather": {
+       "type": "string",
+       "enum": [
+        "clear",
+        "rain"
+       ],
+       "description": "rain pour un moment triste ou dramatique, sinon clear"
+      },
+      "prop": {
+       "type": "object",
+       "description": "Objet-texte plein écran qui raconte (comme les chaînes qui marchent) : loi = document officiel signé du Maire avec un tampon rouge ; texte = un mot ou un chiffre géant qui claque (« 1983 », « HOP ! », « 3 JOURS ») ; jauge = toise graduée avec une valeur (taille, score, niveau…) ; none = rien. 2 à 4 scènes par vidéo au maximum.",
+       "properties": {
+        "kind": {
+         "type": "string",
+         "enum": [
+          "none",
+          "loi",
+          "texte",
+          "jauge"
+         ]
+        },
+        "title": {
+         "type": "string",
+         "description": "loi : titre court (« NOUVELLE LOI ») ; texte : le mot géant ; jauge : la valeur (« 1m85 ») ; sinon vide"
+        },
+        "text": {
+         "type": "string",
+         "description": "loi : le texte de la loi en 1 phrase courte ; jauge : légende (« MINIMUM LÉGAL ») ; sinon vide"
+        },
+        "stamp": {
+         "type": "string",
+         "description": "loi : mot du tampon rouge (« INTERDIT », « APPROUVÉ ») ; sinon vide"
+        }
+       },
+       "required": [
+        "kind",
+        "title",
+        "text",
+        "stamp"
+       ],
+       "additionalProperties": false
       }
      },
      "required": [
@@ -221,7 +266,9 @@
       "time",
       "shot",
       "focus",
-      "actors"
+      "actors",
+      "weather",
+      "prop"
      ],
      "additionalProperties": false
     }
@@ -261,7 +308,8 @@
          "classroom",
          "house",
          "shop",
-         "stadium"
+         "stadium",
+         "mairie"
         ]
        },
        "time": {
@@ -364,6 +412,48 @@
          ],
          "additionalProperties": false
         }
+       },
+       "weather": {
+        "type": "string",
+        "enum": [
+         "clear",
+         "rain"
+        ],
+        "description": "rain pour un moment triste ou dramatique, sinon clear"
+       },
+       "prop": {
+        "type": "object",
+        "description": "Objet-texte plein écran qui raconte (comme les chaînes qui marchent) : loi = document officiel signé du Maire avec un tampon rouge ; texte = un mot ou un chiffre géant qui claque (« 1983 », « HOP ! », « 3 JOURS ») ; jauge = toise graduée avec une valeur (taille, score, niveau…) ; none = rien. 2 à 4 scènes par vidéo au maximum.",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "enum": [
+           "none",
+           "loi",
+           "texte",
+           "jauge"
+          ]
+         },
+         "title": {
+          "type": "string",
+          "description": "loi : titre court (« NOUVELLE LOI ») ; texte : le mot géant ; jauge : la valeur (« 1m85 ») ; sinon vide"
+         },
+         "text": {
+          "type": "string",
+          "description": "loi : le texte de la loi en 1 phrase courte ; jauge : légende (« MINIMUM LÉGAL ») ; sinon vide"
+         },
+         "stamp": {
+          "type": "string",
+          "description": "loi : mot du tampon rouge (« INTERDIT », « APPROUVÉ ») ; sinon vide"
+         }
+        },
+        "required": [
+         "kind",
+         "title",
+         "text",
+         "stamp"
+        ],
+        "additionalProperties": false
        }
       },
       "required": [
@@ -371,7 +461,9 @@
        "time",
        "shot",
        "focus",
-       "actors"
+       "actors",
+       "weather",
+       "prop"
       ],
       "additionalProperties": false
      }

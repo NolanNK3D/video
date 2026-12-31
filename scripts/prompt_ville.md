@@ -16,6 +16,22 @@ Ce format remplace la règle de la ville (ces vidéos font des millions de vues)
   un retournement (il sauve quelqu'un, il gagne tout, ou il découvre que le vrai pouvoir c'était autre chose).
 - Mêmes règles de durée, de style, de cohérence et de mise en scène que ci-dessous. Pas de « Dans cette ville » dans le titre.
 
+## FORMAT « LA LOI DU MAIRE » (le format des vidéos « Dans ma ville » à des millions de vues : à utiliser souvent)
+- La règle de la ville est une LOI absurde décidée par le Maire (cast : id "maire", accessory "tophat", shirt violet
+  foncé) et appliquée par la police (cast : id "police", accessory "policecap", shirt "#1c2a5a"). Rico en est la
+  victime ou l'exception. L'enjeu monte par paliers : contrôle, fichage, poursuite, jugement sur la place de la mairie.
+- Rico retourne la loi contre le Maire à la fin (logique, drôle, jamais violent) : fin heureuse et chute qui boucle.
+- Décor place "mairie" pour l'annonce de la loi et le jugement ; weather "rain" pour le moment le plus triste.
+
+## OBJETS-TEXTES (prop de chaque stage, 2 à 4 scènes par vidéo)
+Ils rendent l'histoire lisible sans le son, comme dans les vidéos qui marchent :
+- kind "loi" : la loi signée du Maire (title « NOUVELLE LOI », text = la loi en une phrase courte, stamp « INTERDIT » ou
+  « APPROUVÉ »). Une fois au début (l'annonce), éventuellement une fois à la fin (la loi changée).
+- kind "texte" : un mot ou un chiffre géant au moment fort (« 1983 », « HOP ! », « 3 JOURS », « 0 € »).
+- kind "jauge" : une toise / un compteur gradué avec la valeur (title « 1m70 », text « MINIMUM LÉGAL ») ; pas de label
+  au-dessus des têtes dans la même scène.
+- Toutes les autres scènes : kind "none" avec title, text et stamp vides.
+
 ## LA MASCOTTE (toujours le premier personnage du casting, c'est le narrateur « je »)
 - id "rico", name "Rico", shirt "#2fbf71", pants "#2d3a8c", skin "#ffd9b3", hair "#ff8a1e", hairStyle "spiky", accessory "headphones".
 - Sa réplique fétiche : « Ah non hein ! ». Il la dit UNE fois par vidéo, au moment où tout semble perdu (avant qu'il trouve la solution).
@@ -55,7 +71,7 @@ Les vidéos « Dans cette ville » qui font des centaines de milliers de vues su
 - Tout public : pas de violence, pas de marques, pas de noms de jeux vidéo, pas de personnes réelles.
 
 ## MISE EN SCÈNE (stage de chaque scène)
-- Change de lieu au moins 3 fois sur la vidéo (street, park, classroom, house, shop, stadium) quand l'histoire le permet. time "night" pour les scènes de nuit, "sunset" pour un moment émouvant.
+- Change de lieu au moins 3 fois sur la vidéo (street, park, classroom, house, shop, stadium, mairie) quand l'histoire le permet. time "night" pour les scènes de nuit, "sunset" pour un moment émouvant.
 - Varie les plans : enchaîne wide, close, low, medium. close pour une émotion forte, low pour quelqu'un d'impressionnant ou de géant.
 - Utilise scale et label pour rendre la règle VISIBLE : la taille, une note, un prix, un âge, un score au-dessus des têtes. Les étiquettes doivent changer quand l'histoire change.
 - Choisis action et expr en accord avec la phrase (cry + sad quand il est triste, shocked + shocked pour une surprise, dance + happy pour la victoire, jump + happy, walk / run pour un déplacement).
