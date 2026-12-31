@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "retention": true,
-  "count": 30,
+  "count": 34,
   "top": [
     "Dans cette ville, le jour de ton anniversaire, tes parents doivent t'obéir 🎂👑",
     "Dans cette ville, ta taille dépend de ta note",
@@ -9,15 +9,17 @@
     "Dans cette ville, le Père Noël ne livre que le plus sage 🎅😇",
     "Dans cette ville, chaque like sur ta photo te fait grandir d'un centimètre 📸📏",
     "Le garçon qui pouvait mettre le monde sur pause ⏸️😤",
-    "Dans cette ville, tout le monde est millionnaire… sauf moi 💸🪙"
+    "Dans cette ville, tout le monde est millionnaire… sauf moi 💸🪙",
+    "Dans cette ville, ta note au contrôle devient ton argent de poche 📝💶"
   ],
   "flop": [
-    "Dans cette ville, s'asseoir coûte cinquante euros 🪑💸",
-    "3 vœux… pas un de plus 🧞✨",
+    "Le seul garçon que personne ne voyait… a sauvé tout le monde 👻👀",
     "Ne sors jamais quand la cloche sonne trois fois… (Partie 1) 🔔👻",
     "10 fois géant 🦖🔟",
+    "Le seul garçon que personne ne voyait… a sauvé tout le monde 👀👻",
     "Ne sors jamais quand la cloche sonne trois fois… (Partie 2) 🔔👻",
     "Dans cette ville, à minuit, tout le monde échange de corps (Partie 2) 🕛🕺",
+    "Dans cette ville, le bulletin s'affiche au-dessus de ta tête toute l'année 📝😱",
     "Dans cette ville, le Père Noël a perdu sa liste magique (Partie 2) 🎅🧦"
   ],
   "best_hashtags": [
@@ -35,7 +37,7 @@
       "id": "OoxRZrn8Kjk",
       "title": "Dans cette ville, le jour de ton anniversaire, tes parents doivent t'obéir 🎂👑",
       "published": "2026-12-20",
-      "views": 26624,
+      "views": 26625,
       "likes": 415,
       "comments": 0,
       "recent": false,
@@ -49,7 +51,7 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 96,
+      "retention_pct": 96.0,
       "avg_seconds": 43,
       "subs_gained": 74
     },
@@ -257,7 +259,7 @@
       "id": "EotI71iCNgc",
       "title": "Dans cette ville, les vacances commencent quand le dernier élève rit 😂🏖️",
       "published": "2026-12-27",
-      "views": 3828,
+      "views": 3900,
       "likes": 43,
       "comments": 0,
       "recent": false,
@@ -271,8 +273,31 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 70.2,
-      "avg_seconds": 29,
+      "retention_pct": 76.0,
+      "avg_seconds": 31,
+      "subs_gained": 4
+    },
+    {
+      "id": "WAbaTOWGVsY",
+      "title": "Dans cette ville, le bulletin s'affiche au-dessus de ta tête toute l'année 📊😳",
+      "published": "2026-12-28",
+      "views": 3044,
+      "likes": 30,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#bulletin",
+        "#danscetteville",
+        "#ecole",
+        "#fyp",
+        "#histoire",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ],
+      "retention_pct": 103.0,
+      "avg_seconds": 42,
       "subs_gained": 3
     },
     {
@@ -294,7 +319,7 @@
         "#storytime",
         "#superpouvoir"
       ],
-      "retention_pct": 53.8,
+      "retention_pct": 53.7,
       "avg_seconds": 41,
       "subs_gained": 10
     },
@@ -302,7 +327,7 @@
       "id": "XzFnzkLdJDI",
       "title": "Dans cette ville, ton crush apparaît au-dessus de ta tête 😍💭",
       "published": "2026-12-17",
-      "views": 3009,
+      "views": 3011,
       "likes": 29,
       "comments": 1,
       "recent": false,
@@ -324,7 +349,7 @@
       "id": "WHdryM26uC4",
       "title": "Dans cette ville, à Noël, tu reçois ce que tu as donné toute l'année 🎁🔋",
       "published": "2026-12-15",
-      "views": 3134,
+      "views": 3135,
       "likes": 30,
       "comments": 0,
       "recent": false,
@@ -346,7 +371,7 @@
       "id": "136-evhE8aw",
       "title": "Dans cette ville, ton téléphone vibre quand ton crush pense à toi 📳💘",
       "published": "2026-12-22",
-      "views": 2794,
+      "views": 2796,
       "likes": 35,
       "comments": 0,
       "recent": false,
@@ -391,7 +416,7 @@
       "id": "XOKrsYaZZ80",
       "title": "Dans cette ville, le roi est tiré au sort chaque matin 👑🎲",
       "published": "2026-12-14",
-      "views": 2687,
+      "views": 2691,
       "likes": 38,
       "comments": 0,
       "recent": false,
@@ -436,7 +461,7 @@
       "id": "oCVR9YTllM0",
       "title": "Dans cette ville, ton argent de poche dépend de ta gentillesse 💸😇",
       "published": "2026-12-25",
-      "views": 2857,
+      "views": 2856,
       "likes": 38,
       "comments": 0,
       "recent": false,
@@ -451,7 +476,7 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 60.5,
+      "retention_pct": 60.8,
       "avg_seconds": 29,
       "subs_gained": 2
     },
@@ -473,7 +498,7 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 57.5,
+      "retention_pct": 57.4,
       "avg_seconds": 28,
       "subs_gained": 14
     },
@@ -481,7 +506,7 @@
       "id": "PL0SER6r_SM",
       "title": "Dans cette ville, à la cantine, tu manges ce que tu mérites 🍔🫥",
       "published": "2026-12-24",
-      "views": 2289,
+      "views": 2291,
       "likes": 31,
       "comments": 0,
       "recent": false,
@@ -496,7 +521,7 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 61.5,
+      "retention_pct": 61.7,
       "avg_seconds": 30,
       "subs_gained": 4
     },
@@ -504,7 +529,7 @@
       "id": "FseRJhe5XSc",
       "title": "Dans cette ville, à minuit, tout le monde échange de corps (Partie 1) 🕛🔄",
       "published": "2026-12-26",
-      "views": 2253,
+      "views": 2267,
       "likes": 28,
       "comments": 0,
       "recent": false,
@@ -518,9 +543,31 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 63.8,
+      "retention_pct": 63.6,
       "avg_seconds": 26,
       "subs_gained": 2
+    },
+    {
+      "id": "w-zlflKef14",
+      "title": "Dans cette ville, s'asseoir coûte cinquante euros 🪑💸",
+      "published": "2026-12-27",
+      "views": 2121,
+      "likes": 27,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#argent",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ],
+      "retention_pct": 68.0,
+      "avg_seconds": 31,
+      "subs_gained": 3
     },
     {
       "id": "EAxn01AFh0Q",
@@ -545,28 +592,6 @@
       "subs_gained": 6
     },
     {
-      "id": "w-zlflKef14",
-      "title": "Dans cette ville, s'asseoir coûte cinquante euros 🪑💸",
-      "published": "2026-12-27",
-      "views": 2087,
-      "likes": 27,
-      "comments": 0,
-      "recent": false,
-      "hashtags": [
-        "#animation",
-        "#argent",
-        "#danscetteville",
-        "#fyp",
-        "#histoire",
-        "#pourtoi",
-        "#roblox",
-        "#storytime"
-      ],
-      "retention_pct": 67.3,
-      "avg_seconds": 31,
-      "subs_gained": 3
-    },
-    {
       "id": "KGXLxiTzD6Y",
       "title": "3 vœux… pas un de plus 🧞✨",
       "published": "2026-12-16",
@@ -587,6 +612,28 @@
       "retention_pct": 63.0,
       "avg_seconds": 27,
       "subs_gained": 2
+    },
+    {
+      "id": "HAsiTJV8lIM",
+      "title": "Le seul garçon que personne ne voyait… a sauvé tout le monde 👻👀",
+      "published": "2026-12-28",
+      "views": 1974,
+      "likes": 29,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#invisible",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ],
+      "retention_pct": 67.2,
+      "avg_seconds": 29,
+      "subs_gained": 6
     },
     {
       "id": "CB2nULEDAmQ",
@@ -634,6 +681,28 @@
       "subs_gained": 6
     },
     {
+      "id": "xgNSdXsomlc",
+      "title": "Le seul garçon que personne ne voyait… a sauvé tout le monde 👀👻",
+      "published": "2026-12-28",
+      "views": 1594,
+      "likes": 23,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#invisible",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ],
+      "retention_pct": 53.8,
+      "avg_seconds": 30,
+      "subs_gained": 2
+    },
+    {
       "id": "pMAGBKGP5ss",
       "title": "Ne sors jamais quand la cloche sonne trois fois… (Partie 2) 🔔👻",
       "published": "2026-12-21",
@@ -659,7 +728,7 @@
       "id": "mvPMBbYdHMY",
       "title": "Dans cette ville, à minuit, tout le monde échange de corps (Partie 2) 🕛🕺",
       "published": "2026-12-26",
-      "views": 1359,
+      "views": 1369,
       "likes": 21,
       "comments": 0,
       "recent": false,
@@ -673,9 +742,31 @@
         "#roblox",
         "#storytime"
       ],
-      "retention_pct": 47.4,
+      "retention_pct": 48.2,
       "avg_seconds": 20,
       "subs_gained": 2
+    },
+    {
+      "id": "AS-OzbjFV7A",
+      "title": "Dans cette ville, le bulletin s'affiche au-dessus de ta tête toute l'année 📝😱",
+      "published": "2026-12-28",
+      "views": 1213,
+      "likes": 22,
+      "comments": 0,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#ecole",
+        "#fyp",
+        "#histoire",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ],
+      "retention_pct": 56.6,
+      "avg_seconds": 27,
+      "subs_gained": 0
     },
     {
       "id": "xtu_vqt13Pc",
@@ -702,11 +793,49 @@
   ],
   "recent": [
     {
+      "id": "9IpezLvfQOg",
+      "title": "Dans cette ville, à minuit le 31, ta pire honte s'affiche 🕛😳",
+      "published": "2026-12-30",
+      "views": 1426,
+      "likes": 26,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#fyp",
+        "#histoire",
+        "#nouvelan",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ]
+    },
+    {
+      "id": "rcAQyWjXYXE",
+      "title": "Dans cette ville, les parents passent les contrôles de leurs enfants 📝👵",
+      "published": "2026-12-30",
+      "views": 1804,
+      "likes": 33,
+      "comments": 1,
+      "recent": true,
+      "hashtags": [
+        "#animation",
+        "#danscetteville",
+        "#ecole",
+        "#fyp",
+        "#histoire",
+        "#pourtoi",
+        "#roblox",
+        "#storytime"
+      ]
+    },
+    {
       "id": "61eioLvZiYw",
       "title": "Dans cette ville, il est interdit de rire… sauf moi 🤣🧊",
       "published": "2026-12-29",
-      "views": 1340,
-      "likes": 21,
+      "views": 1679,
+      "likes": 28,
       "comments": 1,
       "recent": true,
       "hashtags": [
@@ -724,8 +853,8 @@
       "id": "6Puar_O7pLs",
       "title": "Dans cette ville, le 31 décembre, tout le monde redevient enfant… sauf moi 👶🕛",
       "published": "2026-12-29",
-      "views": 1737,
-      "likes": 25,
+      "views": 2551,
+      "likes": 30,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -738,85 +867,8 @@
         "#roblox",
         "#storytime"
       ]
-    },
-    {
-      "id": "WAbaTOWGVsY",
-      "title": "Dans cette ville, le bulletin s'affiche au-dessus de ta tête toute l'année 📊😳",
-      "published": "2026-12-28",
-      "views": 2933,
-      "likes": 29,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#animation",
-        "#bulletin",
-        "#danscetteville",
-        "#ecole",
-        "#fyp",
-        "#histoire",
-        "#pourtoi",
-        "#roblox",
-        "#storytime"
-      ]
-    },
-    {
-      "id": "AS-OzbjFV7A",
-      "title": "Dans cette ville, le bulletin s'affiche au-dessus de ta tête toute l'année 📝😱",
-      "published": "2026-12-28",
-      "views": 1139,
-      "likes": 20,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#animation",
-        "#danscetteville",
-        "#ecole",
-        "#fyp",
-        "#histoire",
-        "#pourtoi",
-        "#roblox",
-        "#storytime"
-      ]
-    },
-    {
-      "id": "HAsiTJV8lIM",
-      "title": "Le seul garçon que personne ne voyait… a sauvé tout le monde 👻👀",
-      "published": "2026-12-28",
-      "views": 1869,
-      "likes": 29,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#animation",
-        "#danscetteville",
-        "#fyp",
-        "#histoire",
-        "#invisible",
-        "#pourtoi",
-        "#roblox",
-        "#storytime"
-      ]
-    },
-    {
-      "id": "xgNSdXsomlc",
-      "title": "Le seul garçon que personne ne voyait… a sauvé tout le monde 👀👻",
-      "published": "2026-12-28",
-      "views": 1525,
-      "likes": 22,
-      "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#animation",
-        "#danscetteville",
-        "#fyp",
-        "#histoire",
-        "#invisible",
-        "#pourtoi",
-        "#roblox",
-        "#storytime"
-      ]
     }
   ],
-  "total_views": 160425,
-  "subscribers": 269
+  "total_views": 165308,
+  "subscribers": 275
 }
