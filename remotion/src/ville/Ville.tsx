@@ -308,7 +308,7 @@ export const Ville: React.FC<VideoProps> = (props) => {
       {(() => {
         const labs = placed
           .map((p, i) => {
-            if (!p.actor.label || (horror && tl.seg.index === props.segments.length - 1) || stage?.prop?.kind === 'loi' || stage?.prop?.kind === 'jauge') return null; // pas d'étiquette sous la carte de vote
+            if (!p.actor.label || (horror && tl.seg.index === props.segments.length - 1) || (stage?.prop && stage.prop.kind !== 'none' && !!(stage.prop.title || stage.prop.text))) return null; // pas d'étiquette sous un objet-texte // pas d'étiquette sous la carte de vote
             const pose = fxPose(poseFor(p.actor.action, segT, segDur, i * 1.7), p.actor.fx, segT);
             const pt = project(cam, new THREE.Vector3(p.x + pose.dx * p.scale, (CHAR_HEIGHT + 0.5 + pose.y) * p.scale, pose.dz * p.scale));
             if (!pt.visible || pt.y < 380 || pt.x < 60 || pt.x > W - 60) return null;
