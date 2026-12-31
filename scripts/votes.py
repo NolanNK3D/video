@@ -61,6 +61,17 @@ def count_votes(yt, video_id: str) -> dict:
     return {"A": sum(v == "A" for v in votes.values()), "B": sum(v == "B" for v in votes.values())}
 
 
+def comments_client(yt):
+    """Lire des commentaires demande une autorisation très large (gérer la chaîne) : on préfère une simple clé
+    d'API (lecture des données publiques seulement), secret YOUTUBE_API_KEY."""
+    import os
+    key = os.environ.get("YOUTUBE_API_KEY", "").strip()
+    if not key:
+        return yt
+    from googleapiclient.discovery import build
+    return build("youtube", "v3", developerKey=key, cache_discovery=False)
+
+
 def winner(title: str) -> str:
     from upload_youtube import youtube_client
     yt = youtube_client()
@@ -68,7 +79,7 @@ def winner(title: str) -> str:
     if not vid:
         log(f"  vote : vidéo « {title} » introuvable, option A")
         return "A"
-    c = count_votes(yt, vid)
+    c = count_votes(comments_client(yt), vid)
     log(f"  vote sur {vid} : A={c['A']} B={c['B']}")
     return "B" if c["B"] > c["A"] else "A"
 
