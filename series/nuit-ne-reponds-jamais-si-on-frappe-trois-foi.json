@@ -810,6 +810,474 @@
         "Fuir en tenant sa main"
       ],
       "horreur": true
+    },
+    {
+      "ep": 3,
+      "title": "Ne réponds jamais si on frappe trois fois après minuit (Épisode 3)",
+      "title_emojis": "🛏️👁️",
+      "thumb_text": "CE N'EST PAS ELLE",
+      "hook": "Tu tiens la main de ta sœur. Elle est aussi sous le lit.",
+      "type": "ville",
+      "ville": {
+        "cast": [
+          {
+            "id": "toi",
+            "name": "Toi",
+            "gender": "garçon",
+            "shirt": "#3b4a6b",
+            "pants": "#22252e",
+            "skin": "#e9c4a0",
+            "hair": "#2b1d14",
+            "hairStyle": "short",
+            "accessory": "none"
+          },
+          {
+            "id": "chose",
+            "name": "la chose",
+            "gender": "fille",
+            "shirt": "#111111",
+            "pants": "#0a0a0a",
+            "skin": "#1a1a1a",
+            "hair": "#000000",
+            "hairStyle": "long",
+            "accessory": "none"
+          },
+          {
+            "id": "lina",
+            "name": "Lina",
+            "gender": "fille",
+            "shirt": "#d98cb3",
+            "pants": "#6b5b8c",
+            "skin": "#e9c4a0",
+            "hair": "#4a2e1c",
+            "hairStyle": "long",
+            "accessory": "none"
+          }
+        ],
+        "hook_stage": {
+          "place": "house",
+          "time": "night",
+          "shot": "wide",
+          "focus": "toi",
+          "actors": [
+            {
+              "id": "toi",
+              "action": "sit",
+              "expr": "scared",
+              "scale": 1.0,
+              "label": "",
+              "labelColor": "#ff2b2b",
+              "fx": "none"
+            },
+            {
+              "id": "lina",
+              "action": "idle",
+              "expr": "neutral",
+              "scale": 0.75,
+              "label": "LINA ?",
+              "labelColor": "#ff2b2b",
+              "fx": "none"
+            }
+          ],
+          "weather": "clear",
+          "prop": {
+            "kind": "none",
+            "title": "",
+            "text": "",
+            "stamp": ""
+          }
+        }
+      },
+      "scenes": [
+        {
+          "voiceover_text": "Tu te penches. Deux yeux mouillés te fixent : la vraie Lina.",
+          "on_screen_text": "",
+          "visual_hint": "Vue du dessus : tu es accroupi, la vraie Lina tremble, cachée.",
+          "stage": {
+            "place": "house",
+            "time": "night",
+            "shot": "top",
+            "focus": "lina",
+            "actors": [
+              {
+                "id": "toi",
+                "action": "sit",
+                "expr": "shocked",
+                "scale": 1.0,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              },
+              {
+                "id": "lina",
+                "action": "sit",
+                "expr": "scared",
+                "scale": 0.75,
+                "label": "LINA",
+                "labelColor": "#ff9f43",
+                "fx": "none"
+              }
+            ],
+            "weather": "clear",
+            "prop": {
+              "kind": "none",
+              "title": "",
+              "text": "",
+              "stamp": ""
+            }
+          }
+        },
+        {
+          "voiceover_text": "Elle souffle : « Quand ça a frappé, je me suis cachée ici. »",
+          "on_screen_text": "",
+          "visual_hint": "Gros plan sur Lina qui chuchote, terrifiée.",
+          "stage": {
+            "place": "house",
+            "time": "night",
+            "shot": "close",
+            "focus": "lina",
+            "actors": [
+              {
+                "id": "lina",
+                "action": "sit",
+                "expr": "scared",
+                "scale": 0.75,
+                "label": "",
+                "labelColor": "#ff9f43",
+                "fx": "none"
+              }
+            ],
+            "weather": "clear",
+            "prop": {
+              "kind": "none",
+              "title": "",
+              "text": "",
+              "stamp": ""
+            }
+          }
+        },
+        {
+          "voiceover_text": "Alors celle du couloir, les yeux fermés, n'était pas Lina.",
+          "on_screen_text": "",
+          "visual_hint": "La fausse Lina immobile au bout du couloir.",
+          "stage": {
+            "place": "corridor",
+            "time": "night",
+            "shot": "wide",
+            "focus": "lina",
+            "actors": [
+              {
+                "id": "lina",
+                "action": "idle",
+                "expr": "neutral",
+                "scale": 0.75,
+                "label": "LINA ?",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              }
+            ],
+            "weather": "clear",
+            "prop": {
+              "kind": "none",
+              "title": "",
+              "text": "",
+              "stamp": ""
+            }
+          }
+        },
+        {
+          "voiceover_text": "Elle était déjà entrée. Et elle voulait ouvrir à l'autre.",
+          "on_screen_text": "",
+          "visual_hint": "La fausse Lina dans le couloir, la grande silhouette derrière elle.",
+          "stage": {
+            "place": "corridor",
+            "time": "night",
+            "shot": "wide",
+            "focus": "chose",
+            "actors": [
+              {
+                "id": "lina",
+                "action": "idle",
+                "expr": "smug",
+                "scale": 0.75,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              },
+              {
+                "id": "chose",
+                "action": "idle",
+                "expr": "neutral",
+                "scale": 1.5,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "shadow"
+              }
+            ],
+            "weather": "clear",
+            "prop": {
+              "kind": "none",
+              "title": "",
+              "text": "",
+              "stamp": ""
+            }
+          }
+        },
+        {
+          "voiceover_text": "La main glacée se referme sur la tienne. Ses yeux s'allument, rouges.",
+          "on_screen_text": "",
+          "visual_hint": "La fausse Lina devient une ombre aux yeux rouges.",
+          "stage": {
+            "place": "house",
+            "time": "night",
+            "shot": "close",
+            "focus": "lina",
+            "actors": [
+              {
+                "id": "lina",
+                "action": "idle",
+                "expr": "smug",
+                "scale": 0.75,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "shadow"
+              }
+            ],
+            "weather": "clear",
+            "prop": {
+              "kind": "none",
+              "title": "",
+              "text": "",
+              "stamp": ""
+            }
+          }
+        },
+        {
+          "voiceover_text": "Elle sourit : « Tu as crié mon nom. Tu as répondu. »",
+          "on_screen_text": "",
+          "visual_hint": "Toi face à la fausse Lina qui sourit.",
+          "stage": {
+            "place": "house",
+            "time": "night",
+            "shot": "medium",
+            "focus": "toi",
+            "actors": [
+              {
+                "id": "toi",
+                "action": "shocked",
+                "expr": "scared",
+                "scale": 1.0,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              },
+              {
+                "id": "lina",
+                "action": "idle",
+                "expr": "smug",
+                "scale": 0.75,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "shadow"
+              }
+            ],
+            "weather": "clear",
+            "prop": {
+              "kind": "none",
+              "title": "",
+              "text": "",
+              "stamp": ""
+            }
+          }
+        },
+        {
+          "voiceover_text": "L'ampoule claque. Tu t'arraches et roules sous le lit.",
+          "on_screen_text": "",
+          "visual_hint": "Vue du dessus, toi et la vraie Lina cachés dans le noir.",
+          "stage": {
+            "place": "house",
+            "time": "night",
+            "shot": "top",
+            "focus": "toi",
+            "actors": [
+              {
+                "id": "toi",
+                "action": "sit",
+                "expr": "scared",
+                "scale": 1.0,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              },
+              {
+                "id": "lina",
+                "action": "sit",
+                "expr": "scared",
+                "scale": 0.75,
+                "label": "",
+                "labelColor": "#ff9f43",
+                "fx": "none"
+              }
+            ],
+            "weather": "clear",
+            "prop": {
+              "kind": "none",
+              "title": "",
+              "text": "",
+              "stamp": ""
+            }
+          }
+        },
+        {
+          "voiceover_text": "Trois heures. La clé tourne. Maman appelle : « Les enfants ? »",
+          "on_screen_text": "",
+          "visual_hint": "L'heure s'affiche, tu écoutes, caché avec Lina.",
+          "stage": {
+            "place": "house",
+            "time": "night",
+            "shot": "medium",
+            "focus": "toi",
+            "actors": [
+              {
+                "id": "toi",
+                "action": "sit",
+                "expr": "shocked",
+                "scale": 1.0,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              },
+              {
+                "id": "lina",
+                "action": "sit",
+                "expr": "scared",
+                "scale": 0.75,
+                "label": "",
+                "labelColor": "#ff9f43",
+                "fx": "none"
+              }
+            ],
+            "weather": "clear",
+            "prop": {
+              "kind": "texte",
+              "title": "3:00",
+              "text": "",
+              "stamp": ""
+            }
+          }
+        },
+        {
+          "voiceover_text": "Tu veux hurler : « N'entre pas ! » Aucun son ne sort.",
+          "on_screen_text": "",
+          "visual_hint": "Gros plan sur ton visage, bouche muette.",
+          "stage": {
+            "place": "house",
+            "time": "night",
+            "shot": "close",
+            "focus": "toi",
+            "actors": [
+              {
+                "id": "toi",
+                "action": "shocked",
+                "expr": "scared",
+                "scale": 1.0,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              }
+            ],
+            "weather": "clear",
+            "prop": {
+              "kind": "none",
+              "title": "",
+              "text": "",
+              "stamp": ""
+            }
+          }
+        },
+        {
+          "voiceover_text": "Dans le couloir, ta voix répond : « Viens nous embrasser, maman. »",
+          "on_screen_text": "",
+          "visual_hint": "Les deux silhouettes attendent au bout du couloir.",
+          "stage": {
+            "place": "corridor",
+            "time": "night",
+            "shot": "low",
+            "focus": "chose",
+            "actors": [
+              {
+                "id": "chose",
+                "action": "wave",
+                "expr": "smug",
+                "scale": 1.5,
+                "label": "TA VOIX",
+                "labelColor": "#ff2b2b",
+                "fx": "shadow"
+              },
+              {
+                "id": "lina",
+                "action": "idle",
+                "expr": "smug",
+                "scale": 0.75,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "shadow"
+              }
+            ],
+            "weather": "clear",
+            "prop": {
+              "kind": "none",
+              "title": "",
+              "text": "",
+              "stamp": ""
+            }
+          }
+        },
+        {
+          "voiceover_text": "La porte se referme. Puis, contre le lit, on frappe trois fois.",
+          "on_screen_text": "",
+          "visual_hint": "Toi et Lina figés sous le lit, trois coups résonnent juste au-dessus.",
+          "stage": {
+            "place": "house",
+            "time": "night",
+            "shot": "close",
+            "focus": "toi",
+            "actors": [
+              {
+                "id": "toi",
+                "action": "sit",
+                "expr": "scared",
+                "scale": 1.0,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              },
+              {
+                "id": "lina",
+                "action": "sit",
+                "expr": "scared",
+                "scale": 0.75,
+                "label": "",
+                "labelColor": "#ff9f43",
+                "fx": "none"
+              }
+            ],
+            "weather": "clear",
+            "prop": {
+              "kind": "texte",
+              "title": "TOC TOC TOC",
+              "text": "",
+              "stamp": ""
+            }
+          }
+        }
+      ],
+      "description": "Je regarde sous le lit, et ma petite sœur est là, tremblante. Alors à qui appartient la main que je tiens… 👀\n\nEt toi, tu aurais fait quoi ?",
+      "hashtags": [
+        "#regles",
+        "#babysitting"
+      ],
+      "horreur": true
     }
   ]
 }
