@@ -28,7 +28,7 @@ LANG = "en" if CHANNEL == "town" else "fr"
 SUJETS_CSV = Path(os.environ.get("VF_SUJETS_CSV") or ROOT / (f"sujets_{CHANNEL}.csv" if CHANNEL else "sujets.csv"))  # surcharge pour les tests
 REMOTION = ROOT / "remotion"
 
-# Sortie UTF-8 même quand n8n lance le process avec une console cp1252.
+# Sortie UTF-8 même quand le process est lancé avec une console cp1252.
 for _s in (sys.stdout, sys.stderr):
     try:
         _s.reconfigure(encoding="utf-8")
@@ -88,7 +88,7 @@ def _which_or_glob(name: str, globs: list[str]) -> str | None:
 
 
 def ffmpeg_bin(tool: str = "ffmpeg") -> str:
-    """Chemin absolu de ffmpeg/ffprobe, même si le PATH de n8n ne le contient pas."""
+    """Chemin absolu de ffmpeg/ffprobe, même s'il n'est pas dans le PATH."""
     env = os.environ.get(f"VF_{tool.upper()}")
     if env and Path(env).exists():
         return env
