@@ -1,7 +1,7 @@
 """Utilitaires partagés : chemins absolus, outils externes, JSON, logs.
 
 Tous les scripts écrivent leurs logs sur stderr et leur résultat (JSON) sur stdout,
-pour que n8n puisse parser stdout sans être gêné par les messages de progression.
+pour que stdout reste parsable sans être gêné par les messages de progression.
 """
 from __future__ import annotations
 

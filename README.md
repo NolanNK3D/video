@@ -2,7 +2,7 @@
 
 Pipeline 100 % local et gratuit : sujet → script (Claude Code) → voix (Kokoro) → sous-titres
 mot par mot (faster-whisper) → motion design (Remotion) → musique (ffmpeg) → YouTube Shorts
-(+ dossier TikTok). Orchestré par n8n.
+(+ dossier TikTok). Orchestré par GitHub Actions (`.github/workflows/nightly.yml`).
 
 Toutes les commandes se lancent dans **PowerShell**, depuis le dossier du projet :
 
@@ -29,7 +29,6 @@ video-factory/
 ├─ assets/music/           tes musiques (YouTube Audio Library), .mp3/.wav
 ├─ assets/fonts/
 ├─ secrets/                client_secret.json + token YouTube (ne jamais partager)
-├─ n8n/workflow.json       workflow à importer (étape 7)
 └─ output/
    ├─ runs/<run_id>/       fichiers de travail de chaque vidéo
    ├─ final/               MP4 finaux
@@ -154,27 +153,11 @@ Sur GitHub : voix edge-tts (secours Piper), Whisper `small` sur CPU, sans Kokoro
 ## Pipeline complet
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\pipeline.py all                  # prochain sujet "à faire", sans n8n
+.\.venv\Scripts\python.exe scripts\pipeline.py all                  # prochain sujet "à faire"
 .\.venv\Scripts\python.exe scripts\pipeline.py render --run output\runs\X   # rejouer une seule étape
 ```
 
 Journal détaillé de chaque vidéo : `output\runs\<run_id>\pipeline.log`.
-
-## n8n (étape 7)
-
-n8n 2.x désactive le nœud Execute Command : `n8n\start_n8n.ps1` le réactive
-(`NODES_EXCLUDE=["n8n-nodes-base.localFileTrigger"]`) et n'écoute que sur 127.0.0.1.
-
-```powershell
-# 1re fois : importer le workflow puis démarrer
-powershell -NoProfile -ExecutionPolicy Bypass -File n8n\start_n8n.ps1 -Import
-# les fois suivantes
-powershell -NoProfile -ExecutionPolicy Bypass -File n8n\start_n8n.ps1
-# changer l'heure du déclenchement quotidien (ex. 18h) puis réimporter
-.\.venv\Scripts\python.exe n8n\build_workflow.py --hour 18
-```
-
-Interface : http://localhost:5678 → workflow « Video Factory - Shorts quotidiens ».
 
 Prérequis Windows : **Smart App Control doit être désactivé** (il bloque les DLL de
 ctranslate2, torch, spaCy, Remotion…). Vérification (doit afficher 0) :
