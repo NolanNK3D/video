@@ -1,18 +1,103 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "retention": true,
-  "count": 0,
+  "count": 2,
   "top": [],
   "flop": [],
   "best_hashtags": [],
-  "videos": [],
+  "videos": [
+    {
+      "id": "tleppxvx3SM",
+      "title": "Ne réponds jamais si on frappe trois fois après minuit (Épisode 1) 🚪👁️",
+      "published": "2026-12-30",
+      "views": 1175,
+      "likes": 26,
+      "comments": 3,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#babysitting",
+        "#creepy",
+        "#fyp",
+        "#histoirequifaitpeur",
+        "#horreur",
+        "#pourtoi",
+        "#regles",
+        "#storytime"
+      ],
+      "retention_pct": 44.4,
+      "avg_seconds": 27,
+      "subs_gained": 2
+    },
+    {
+      "id": "ljXrBjadB78",
+      "title": "Tu reçois un SMS de ton propre numéro (Épisode 1) 📱👁️",
+      "published": "2026-12-30",
+      "views": 921,
+      "likes": 21,
+      "comments": 1,
+      "recent": false,
+      "hashtags": [
+        "#animation",
+        "#creepy",
+        "#fyp",
+        "#histoirequifaitpeur",
+        "#horreur",
+        "#pourtoi",
+        "#sms",
+        "#storytime"
+      ],
+      "retention_pct": 23.3,
+      "avg_seconds": 15,
+      "subs_gained": 0
+    }
+  ],
   "recent": [
+    {
+      "id": "dGEkOcJ_4nM",
+      "title": "Tu reçois un SMS de ton propre numéro (Épisode 3) 📱👁️",
+      "published": "2027-01-01",
+      "views": 27,
+      "likes": 0,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animation",
+        "#creepy",
+        "#fyp",
+        "#histoirequifaitpeur",
+        "#horreur",
+        "#pourtoi",
+        "#sms",
+        "#storytime"
+      ]
+    },
+    {
+      "id": "Ujp8nwidaA8",
+      "title": "Ne réponds jamais si on frappe trois fois après minuit (Épisode 3) 🛏️👁️",
+      "published": "2027-01-01",
+      "views": 473,
+      "likes": 6,
+      "comments": 0,
+      "recent": true,
+      "hashtags": [
+        "#animation",
+        "#babysitting",
+        "#creepy",
+        "#fyp",
+        "#histoirequifaitpeur",
+        "#horreur",
+        "#pourtoi",
+        "#regles",
+        "#storytime"
+      ]
+    },
     {
       "id": "763wr3qXmWY",
       "title": "Tu reçois un SMS de ton propre numéro (Épisode 2) 📱🌑",
       "published": "2026-12-31",
-      "views": 108,
-      "likes": 2,
+      "views": 181,
+      "likes": 4,
       "comments": 0,
       "recent": true,
       "hashtags": [
@@ -30,48 +115,9 @@
       "id": "eCJkQqQHxLA",
       "title": "Ne réponds jamais si on frappe trois fois après minuit (Épisode 2) 🚪👁️",
       "published": "2026-12-31",
-      "views": 88,
-      "likes": 3,
+      "views": 553,
+      "likes": 11,
       "comments": 0,
-      "recent": true,
-      "hashtags": [
-        "#animation",
-        "#babysitting",
-        "#creepy",
-        "#fyp",
-        "#histoirequifaitpeur",
-        "#horreur",
-        "#pourtoi",
-        "#regles",
-        "#storytime"
-      ]
-    },
-    {
-      "id": "ljXrBjadB78",
-      "title": "Tu reçois un SMS de ton propre numéro (Épisode 1) 📱👁️",
-      "published": "2026-12-30",
-      "views": 477,
-      "likes": 9,
-      "comments": 1,
-      "recent": true,
-      "hashtags": [
-        "#animation",
-        "#creepy",
-        "#fyp",
-        "#histoirequifaitpeur",
-        "#horreur",
-        "#pourtoi",
-        "#sms",
-        "#storytime"
-      ]
-    },
-    {
-      "id": "tleppxvx3SM",
-      "title": "Ne réponds jamais si on frappe trois fois après minuit (Épisode 1) 🚪👁️",
-      "published": "2026-12-30",
-      "views": 1042,
-      "likes": 25,
-      "comments": 3,
       "recent": true,
       "hashtags": [
         "#animation",
@@ -86,6 +132,6 @@
       ]
     }
   ],
-  "total_views": 1715,
-  "subscribers": 7
+  "total_views": 3330,
+  "subscribers": 14
 }

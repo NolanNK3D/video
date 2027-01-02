@@ -1,0 +1,458 @@
+{
+  "episodes": [
+    {
+      "ep": 1,
+      "title": "Le dernier bus ne s'arrête jamais à ton arrêt (Épisode 1)",
+      "title_emojis": "🚌🌑",
+      "thumb_text": "NE MONTE PAS",
+      "hook": "Le dernier bus ne s'arrête jamais à ton arrêt. Sauf cette nuit.",
+      "type": "ville",
+      "ville": {
+        "cast": [
+          {
+            "id": "toi",
+            "name": "Toi",
+            "gender": "garçon",
+            "shirt": "#3b4a6b",
+            "pants": "#22252e",
+            "skin": "#e9c4a0",
+            "hair": "#2b1d14",
+            "hairStyle": "short",
+            "accessory": "none"
+          },
+          {
+            "id": "chose",
+            "name": "la chose",
+            "gender": "garçon",
+            "shirt": "#0b0b0f",
+            "pants": "#0b0b0f",
+            "skin": "#111116",
+            "hair": "#000000",
+            "hairStyle": "bald",
+            "accessory": "none"
+          }
+        ],
+        "hook_stage": {
+          "place": "street",
+          "time": "night",
+          "shot": "wide",
+          "focus": "toi",
+          "weather": "clear",
+          "prop": {
+            "kind": "none",
+            "title": "",
+            "text": "",
+            "stamp": ""
+          },
+          "actors": [
+            {
+              "id": "toi",
+              "action": "idle",
+              "expr": "neutral",
+              "scale": 1.0,
+              "label": "",
+              "labelColor": "#ff2b2b",
+              "fx": "none"
+            },
+            {
+              "id": "chose",
+              "action": "idle",
+              "expr": "neutral",
+              "scale": 1.6,
+              "label": "",
+              "labelColor": "#ff2b2b",
+              "fx": "shadow"
+            }
+          ]
+        }
+      },
+      "scenes": [
+        {
+          "voiceover_text": "Trois heures du matin. Au-dessus de toi, le lampadaire grésille.",
+          "on_screen_text": "",
+          "visual_hint": "Toi seul dans la rue, la nuit, sous le lampadaire.",
+          "stage": {
+            "place": "street",
+            "time": "night",
+            "shot": "wide",
+            "focus": "toi",
+            "weather": "clear",
+            "prop": {
+              "kind": "texte",
+              "title": "3:00",
+              "text": "",
+              "stamp": ""
+            },
+            "actors": [
+              {
+                "id": "toi",
+                "action": "idle",
+                "expr": "neutral",
+                "scale": 1.0,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Ta mère te l'a juré : s'il s'arrête, ne monte jamais.",
+          "on_screen_text": "",
+          "visual_hint": "Un document avec la règle.",
+          "stage": {
+            "place": "street",
+            "time": "night",
+            "shot": "medium",
+            "focus": "toi",
+            "weather": "clear",
+            "prop": {
+              "kind": "loi",
+              "title": "RÈGLE 1",
+              "text": "Si le dernier bus s'arrête ici, ne monte jamais.",
+              "stamp": "INTERDIT"
+            },
+            "actors": [
+              {
+                "id": "toi",
+                "action": "think",
+                "expr": "neutral",
+                "scale": 1.0,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Des freins hurlent. Le bus s'arrête juste devant toi.",
+          "on_screen_text": "",
+          "visual_hint": "Toi, sursautant face au bruit des freins.",
+          "stage": {
+            "place": "street",
+            "time": "night",
+            "shot": "medium",
+            "focus": "toi",
+            "weather": "clear",
+            "prop": {
+              "kind": "texte",
+              "title": "KRIIII !",
+              "text": "",
+              "stamp": ""
+            },
+            "actors": [
+              {
+                "id": "toi",
+                "action": "shocked",
+                "expr": "shocked",
+                "scale": 1.0,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Les portes s'ouvrent. Aucun passager. Et personne au volant.",
+          "on_screen_text": "",
+          "visual_hint": "Toi figé devant les portes ouvertes.",
+          "stage": {
+            "place": "street",
+            "time": "night",
+            "shot": "wide",
+            "focus": "toi",
+            "weather": "clear",
+            "prop": {
+              "kind": "none",
+              "title": "",
+              "text": "",
+              "stamp": ""
+            },
+            "actors": [
+              {
+                "id": "toi",
+                "action": "idle",
+                "expr": "scared",
+                "scale": 1.0,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Dans le noir, une voix souffle ton prénom.",
+          "on_screen_text": "",
+          "visual_hint": "Gros plan sur ton visage effrayé.",
+          "stage": {
+            "place": "street",
+            "time": "night",
+            "shot": "close",
+            "focus": "toi",
+            "weather": "clear",
+            "prop": {
+              "kind": "none",
+              "title": "",
+              "text": "",
+              "stamp": ""
+            },
+            "actors": [
+              {
+                "id": "toi",
+                "action": "idle",
+                "expr": "scared",
+                "scale": 1.0,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Ton téléphone vibre. Un message de ta mère.",
+          "on_screen_text": "",
+          "visual_hint": "Toi, immobile, un message reçu.",
+          "stage": {
+            "place": "street",
+            "time": "night",
+            "shot": "medium",
+            "focus": "toi",
+            "weather": "clear",
+            "prop": {
+              "kind": "none",
+              "title": "",
+              "text": "",
+              "stamp": ""
+            },
+            "actors": [
+              {
+                "id": "toi",
+                "action": "idle",
+                "expr": "scared",
+                "scale": 1.0,
+                "label": "1 MESSAGE",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "« Je suis dans le bus. Monte, vite. »",
+          "on_screen_text": "",
+          "visual_hint": "Le message en grand.",
+          "stage": {
+            "place": "street",
+            "time": "night",
+            "shot": "close",
+            "focus": "toi",
+            "weather": "clear",
+            "prop": {
+              "kind": "texte",
+              "title": "MONTE, VITE",
+              "text": "",
+              "stamp": ""
+            },
+            "actors": [
+              {
+                "id": "toi",
+                "action": "shocked",
+                "expr": "shocked",
+                "scale": 1.0,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Le lampadaire s'éteint. En face, une silhouette immense te fixe.",
+          "on_screen_text": "",
+          "visual_hint": "Une silhouette noire immense, immobile, de l'autre côté de la rue.",
+          "stage": {
+            "place": "street",
+            "time": "night",
+            "shot": "wide",
+            "focus": "chose",
+            "weather": "clear",
+            "prop": {
+              "kind": "none",
+              "title": "",
+              "text": "",
+              "stamp": ""
+            },
+            "actors": [
+              {
+                "id": "toi",
+                "action": "idle",
+                "expr": "scared",
+                "scale": 1.0,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              },
+              {
+                "id": "chose",
+                "action": "idle",
+                "expr": "neutral",
+                "scale": 1.6,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "shadow"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Il se rallume. Elle n'est plus en face.",
+          "on_screen_text": "",
+          "visual_hint": "Toi seul sous la lumière, la rue est vide.",
+          "stage": {
+            "place": "street",
+            "time": "night",
+            "shot": "wide",
+            "focus": "toi",
+            "weather": "clear",
+            "prop": {
+              "kind": "none",
+              "title": "",
+              "text": "",
+              "stamp": ""
+            },
+            "actors": [
+              {
+                "id": "toi",
+                "action": "shocked",
+                "expr": "scared",
+                "scale": 1.0,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Un souffle glacé glisse sur ta nuque.",
+          "on_screen_text": "",
+          "visual_hint": "La silhouette immense se tient tout près de toi, en contre-plongée.",
+          "stage": {
+            "place": "street",
+            "time": "night",
+            "shot": "low",
+            "focus": "chose",
+            "weather": "clear",
+            "prop": {
+              "kind": "none",
+              "title": "",
+              "text": "",
+              "stamp": ""
+            },
+            "actors": [
+              {
+                "id": "toi",
+                "action": "idle",
+                "expr": "scared",
+                "scale": 1.0,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              },
+              {
+                "id": "chose",
+                "action": "idle",
+                "expr": "neutral",
+                "scale": 1.6,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "shadow"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Les portes se referment. Il te reste deux secondes.",
+          "on_screen_text": "",
+          "visual_hint": "Gros plan sur toi, paniqué.",
+          "stage": {
+            "place": "street",
+            "time": "night",
+            "shot": "close",
+            "focus": "toi",
+            "weather": "clear",
+            "prop": {
+              "kind": "none",
+              "title": "",
+              "text": "",
+              "stamp": ""
+            },
+            "actors": [
+              {
+                "id": "toi",
+                "action": "shocked",
+                "expr": "scared",
+                "scale": 1.0,
+                "label": "2 SECONDES",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              }
+            ]
+          }
+        },
+        {
+          "voiceover_text": "Tu montes dans le bus… ou tu cours ? Écris A ou B en commentaire.",
+          "on_screen_text": "",
+          "visual_hint": "Toi entre le bus et la silhouette toute proche.",
+          "stage": {
+            "place": "street",
+            "time": "night",
+            "shot": "wide",
+            "focus": "toi",
+            "weather": "clear",
+            "prop": {
+              "kind": "none",
+              "title": "",
+              "text": "",
+              "stamp": ""
+            },
+            "actors": [
+              {
+                "id": "toi",
+                "action": "idle",
+                "expr": "scared",
+                "scale": 1.0,
+                "label": "A OU B ?",
+                "labelColor": "#ff2b2b",
+                "fx": "none"
+              },
+              {
+                "id": "chose",
+                "action": "idle",
+                "expr": "neutral",
+                "scale": 1.6,
+                "label": "",
+                "labelColor": "#ff2b2b",
+                "fx": "shadow"
+              }
+            ]
+          }
+        }
+      ],
+      "description": "J'attends à mon arrêt à trois heures du matin, et ma mère m'a fait jurer de ne jamais monter dans le dernier bus. Cette nuit, il s'arrête devant moi, vide… et elle m'écrit qu'elle est à l'intérieur… 👀\n\nEt toi, tu montes (A) ou tu cours (B) ?",
+      "hashtags": [
+        "#dernierbus",
+        "#histoirequifaitpeur"
+      ],
+      "choix": [
+        "Monter dans le bus",
+        "Fuir à pied dans la nuit"
+      ],
+      "horreur": true
+    }
+  ]
+}
